@@ -21,7 +21,12 @@ from dbfread import DBF
 
 URL = "ftp://ftp.datasus.gov.br/dissemin/publicos/IBGE/POPSVS/POPSBR{aa}.zip"
 RAW = Path("data/raw/popsvs")
-SAIDA = Path("results/series/populacao_uf_ano_sexo_faixa_2010_2023.csv")
+SAIDA_DIR = Path("results/series")
+
+
+def saida(ini: int, fim: int) -> Path:
+    """Nome do CSV segue o intervalo pedido, para --years diferente nao sobrescrever o versionado."""
+    return SAIDA_DIR / f"populacao_uf_ano_sexo_faixa_{ini}_{fim}.csv"
 
 COD_UF = {
     11: "RO", 12: "AC", 13: "AM", 14: "RR", 15: "PA", 16: "AP", 17: "TO",
@@ -96,9 +101,10 @@ def main() -> int:
     ordem = {"<60": 0, "60-79": 1, "80+": 2, "total": 3}
     out = out.sort_values(["ano", "cod_uf", "sexo", "faixa"], key=lambda s: s.map(ordem) if s.name == "faixa" else s)
     out = out[["ano", "cod_uf", "uf", "sexo", "faixa", "populacao"]]
-    SAIDA.parent.mkdir(parents=True, exist_ok=True)
-    out.to_csv(SAIDA, index=False)
-    print(f"{len(out)} linhas em {SAIDA}")
+    destino = saida(ini, fim)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    out.to_csv(destino, index=False)
+    print(f"{len(out)} linhas em {destino}")
     return 0
 
 
