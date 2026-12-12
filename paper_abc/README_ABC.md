@@ -26,10 +26,9 @@ sugeridas, 8 tabelas, figuras e vídeos, título até 150 caracteres (PT e EN), 
 - [ ] Carta de apresentação (por que a ABC) e suplementar com Table S1 etc.
 - [ ] Checklist de relato (STROBE ou TRIPOD+AI) citado no texto
 - [ ] Contagem eletrônica de palavras incluindo tudo
-- [ ] Preencher o [OPEN] da introdução, definir interlocutor da vigilância
+- [ ] Preencher o [OPEN] da introdução (interlocutor da vigilância da v2 decidido em 12/12: SES-SP)
 - [ ] Submissão em https://mc04.manuscriptcentral.com/abc-scielo com ORCID vinculado
 
 ## Decisões abertas com F
-- Confirmar que a revista é o ABC Cardiol.
-- Mandar a v1b ou esperar a v2 de 27 UFs.
+- [decidido 12/12/2026] Revista: ABC Cardiol. A v1b vai agora, sem esperar a v2 de 27 UFs.
 - Autoria e ORCID de Isa, Victor e Alexandre.
