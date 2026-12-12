@@ -44,45 +44,35 @@ Alexandre Chiavegatto Filho\footnotemark[1]}
 \section{Introduction}
 
 Cardiovascular diseases cause about 17.9 million deaths a year worldwide \citep{roth2020}
-and have been the leading cause of death in Brazil since the 1960s, around 30\% of all
-deaths in recent decades \citep{oliveira2020, brant2017}. Age-standardised rates have fallen
-since the 1990s \citep{ribeiro2016}, but population growth and ageing keep the absolute
-number rising \citep{brant2025}: in S\~ao Paulo, the most populous state, annual
-cardiovascular deaths went from 79{,}933 in 2010 to 95{,}538 in 2023. The burden is also
-seasonal. Mortality from myocardial infarction in the city of S\~ao Paulo rises in winter
-\citep{sharovsky2002}, and among six Brazilian micro-regions studied by \citet{ferreira2019},
-S\~ao Paulo had the largest number of deaths from myocardial infarction attributed to cold. Coronary and stroke beds, emergency staff
-and drug supply have to be arranged before that peak, which is the use a monthly forecast
-of deaths serves. \aberto{one or two sentences from the authors on how forecasts of this
-series are, or could be, used in state planning}
+and around 30\% of all deaths in Brazil \citep{oliveira2020, brant2017}. Age-standardised
+rates have fallen since the 1990s \citep{ribeiro2016}, but population growth and ageing keep
+the absolute number rising \citep{brant2025}: in S\~ao Paulo, the most populous state,
+annual cardiovascular deaths went from 79{,}933 in 2010 to 95{,}538 in 2023. Mortality also
+peaks in winter \citep{sharovsky2002, ferreira2019}, and coronary and stroke beds, emergency
+staff and drug supply have to be arranged before that peak, which is the use a monthly
+forecast of deaths serves. \aberto{one or two sentences from the authors on how forecasts of
+this series are, or could be, used in state planning}
 
-Forecasts of cardiovascular mortality in Brazil have addressed long-range trends:
-\citet{siqueira2020}, for example, projected mortality from myocardial
-infarction, stroke and heart failure to 2030 in five-year intervals. Monthly forecasting
-over a horizon of a few months is a different problem, and the methods on offer for it have
-changed. Seasonal ARIMA \citep{box2015} and Prophet \citep{taylor2018} estimate a model from
-the target series itself. Foundation models such as TimesFM \citep{das2024} and Chronos
-\citep{ansari2024} are pre-trained on large collections of series and forecast a new one
-without task-specific training, and health-specific variants are appearing \citep{li2025}.
-Gradient boosting, which dominated the M5 competition \citep{makridakis2022}, is the usual choice
-when forecasting is posed as a tabular problem.
+Forecasts of cardiovascular mortality in Brazil have addressed long-range trends, such as
+projections to 2030 in five-year intervals \citep{siqueira2020}. Forecasting a few months
+ahead is a different problem. Seasonal ARIMA \citep{box2015} and Prophet \citep{taylor2018}
+estimate a model from the target series; foundation models such as TimesFM \citep{das2024}
+and Chronos \citep{ansari2024} are pre-trained on large collections of series and forecast a
+new one without task-specific training \citep{li2025}; and gradient boosting, which dominated
+the M5 competition \citep{makridakis2022}, treats forecasting as a tabular problem.
 
-How these families compare on one health series is less settled than benchmark leaderboards
-suggest. Foundation models are evaluated on archives of thousands of series
-\citep{godahewa2021, aksu2024}, and an average rank across an archive does not say which
-model to use for a particular indicator. Backtesting a single series produces forecasts from
-overlapping windows that share training data, so aggregate errors carry wide intervals, and
-differences of a few tenths of a percentage point are easily within them
-\citep{hewamalage2023}. The question for a surveillance team is therefore twofold: whether
-any of these models is measurably better on its own series, and what else affects accuracy
-that the team can control.
+Foundation models are ranked on archives of thousands of series \citep{godahewa2021,
+aksu2024}, and an average rank does not say which model to use for a particular indicator.
+On a single series, backtest windows share training data, so aggregate errors carry wide
+intervals that easily contain differences of a few tenths of a percentage point
+\citep{hewamalage2023}.
 
-We addressed both on the monthly series of cardiovascular deaths in S\~ao Paulo state from
-2010 to 2023. We compared five models and three naive references on identical rolling
-origin windows, with paired intervals for every comparison. We then varied the amount of
-training history while holding the test months fixed, measured the coverage of the
-prediction intervals that two of the models produce, and tested monthly temperature as a
-covariate.
+The primary objective was to test whether any of five models (SARIMA, Prophet, TimesFM,
+XGBoost and CatBoost) was measurably more accurate than the others and than naive references
+on the monthly series of cardiovascular deaths in S\~ao Paulo state from 2010 to 2023. The
+secondary objectives were to measure the effect of the length of training history with the
+test months held fixed, the coverage of the prediction intervals, and the contribution of
+monthly temperature as a covariate.
 
 \section{Methods}\label{sec:metodos}
 
@@ -222,8 +212,7 @@ three leading models reduced the error of the seasonal naive by about a quarter 
 to 0.887). CatBoost (6.59\%) and XGBoost (6.88\%) did not improve on it. For CatBoost the
 paired interval against the seasonal naive was $[-0.056, +0.716]$, and for XGBoost the
 interval excluded zero but no Diebold-Mariano cell did, so neither is established as worse
-than the reference. The naive method that ignores the annual cycle reached 10.74\%. Most of
-what there is to forecast in this series is the annual cycle.
+than the reference. The naive method that ignores the annual cycle reached 10.74\%.
 
 \subsection{Boosting configurations and a tabular foundation model}
 
@@ -238,8 +227,7 @@ moved CatBoost from 6.59\% to 6.42\% and XGBoost from 6.88\% to 7.02\%.
 TabPFN reached 5.85\%, the best of the tabular models. Its advantage over the seasonal
 naive (0.42 points, interval $[-0.698, -0.128]$) was significant only at the one-month
 horizon ($p=0.0012$), so it does not meet the criterion over the six-month horizon. It
-remained 1.14 points behind Prophet. Because TabPFN was run through a hosted API, its result
-is tied to the service version: an earlier client release gave 6.04\%.
+remained 1.14 points behind Prophet.
 
 \subsection{Removing the pandemic period}
 
@@ -288,8 +276,7 @@ Temperature reduced the error of SARIMA (0.136 points), CatBoost (0.258) and XGB
 (0.368), with intervals excluding zero, and increased the error of Prophet by 0.035 points,
 within its interval (Table~\ref{tab:temperatura}). Only XGBoost met the established
 criterion, with 3 of 6 significant horizons, and this verdict depended on the computing
-environment: on a second machine it had 4 of 6, and with an earlier, unpinned library
-version 2 of 6. When calendar terms and seasonal differencing were added to the boosting
+environment (Supplementary Section~\ref{sec:s-repro}). When calendar terms and seasonal differencing were added to the boosting
 models, the gain from temperature fell to 0.076 points for CatBoost and disappeared for
 XGBoost ($-0.010$) (Supplementary Table~\ref{tab:tempdiffcal}). Replacing the climatological
 covariate with the observed future temperature improved SARIMA by a further 0.03 points.
@@ -309,15 +296,13 @@ their nominal level.
 
 \subsection{Comparison with other studies}
 
-The order of the model families agrees with the large forecasting competitions. In M4, with
-100{,}000 series of several frequencies, combinations of statistical methods were among the
-most accurate, and none of the six pure machine learning methods beat the combination
-benchmark \citep{makridakis2018, makridakis2020}. In M5 most methods, the winner included, were built on LightGBM
-\citep{makridakis2022}, but there the task was 42{,}840 related series of Walmart unit sales with calendar and price
-information, the setting in which a single model learns across series. Our boosting models had
-one series and twelve lags. They improved when given the calendar, through calendar terms,
-seasonal differencing or temperature, which in this series acts as a proxy for the month of
-the year. The similarity between TimesFM and the classical models also fits evidence that
+The order of the model families agrees with the large forecasting competitions. In M4,
+combinations of statistical methods were among the most accurate and no pure machine learning
+method beat the combination benchmark \citep{makridakis2018, makridakis2020}. In M5 the
+winners were built on LightGBM \citep{makridakis2022}, but on 42{,}840 related series with
+calendar and price information, where a single model learns across series. Our boosting
+models had one series and twelve lags, and improved when given the calendar through calendar
+terms, seasonal differencing or temperature. The similarity between TimesFM and the classical models also fits evidence that
 simple models remain competitive with transformer architectures on standard forecasting
 benchmarks \citep{zeng2023}.
 
@@ -326,15 +311,12 @@ Foundation model benchmarks summarise performance across archives of many series
 series cannot. It shows that the difference between models on one series can be much
 smaller than the uncertainty of the comparison, one of the ways in which, as
 \citet{hewamalage2023} show, evaluation practice produces spurious conclusions about
-forecasting methods. In
-our case, the point ordering on the shorter series placed TimesFM first by 0.38 points
-inside intervals of 2.45 points, and with more data Prophet had the lowest error. Neither
-ordering is informative.
+forecasting methods. The point orderings on the short and the long series
+(Training history) are examples.
 
 The July peak agrees with the winter excess in myocardial infarction mortality reported for
 the city of S\~ao Paulo \citep{sharovsky2002}, and the stability of the seasonal shape over
-fourteen years, the pandemic included, is what makes a seasonal model sufficient here. Unlike the long-range projections of \citet{siqueira2020},
-our horizon is six months, which is what capacity planning for a winter needs.
+fourteen years, the pandemic included, is what makes a seasonal model sufficient here.
 
 \subsection{Interpretation}
 
@@ -347,9 +329,8 @@ more years give a better estimate of the seasonal shape and of the trend, which 
 absolute counts includes population growth and ageing.
 
 TimesFM was insensitive to history length because it does not estimate its parameters from
-the target series. It brings its prior from pre-training and reads a bounded context. That
-is a disadvantage on a long, clean series, where the classical models can learn the same
-structure, and an advantage on a short one.
+the target series. It brings its prior from pre-training, which helps on a short series
+and not on a long, clean one.
 
 Temperature at monthly resolution added little beyond the calendar: the gain disappeared
 once the boosting models had calendar terms, and a perfect future temperature improved

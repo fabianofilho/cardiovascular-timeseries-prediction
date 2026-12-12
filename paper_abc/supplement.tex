@@ -24,7 +24,9 @@ environment. On a second machine with a different processor architecture, the sa
 and one thread gave 6.83\% for XGBoost and 6.41\% for its temperature variant (6.51\% in
 the pinned environment). This
 difference is small against every comparison between models in the paper, but it changes
-the count of significant horizons for the temperature gain of XGBoost (main text, Temperature).
+the count of significant horizons for the temperature gain of XGBoost (main text, Temperature):
+3 of 6 in the pinned environment, 4 of 6 on the second machine, and 2 of 6 with an earlier,
+unpinned library version.
 
 Prophet derives its interval bounds from a finite sample of posterior draws, which we seeded
 at every window. Without the seed the bounds moved by 34 to 53 deaths between two fits of
