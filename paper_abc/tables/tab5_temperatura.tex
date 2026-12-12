@@ -19,6 +19,7 @@ XGBoost & 6.88 & 6.51 & $+0.368$ & $[+0.190, +0.548]$ & 3 of 6 & 6.53 \\
 \vspace{0.5em}
 \begin{minipage}{\textwidth}
 \footnotesize
-With temp.: the future covariate is the month-of-year mean of temperature computed from data up to each window's training end, so no future value is used. Ceiling: the observed future temperature, which no real forecast could use; it bounds what a perfect weather forecast could add. Gain is positive when temperature reduces error. DM as in Table~\ref{tab:pares}.
+With temp.: month-of-year mean temperature up to each window's training end. Ceiling: observed future temperature, an upper bound no real forecast can reach. Gain is positive when temperature reduces error. CI: confidence interval; DM: Diebold-Mariano test; pp: percentage points; sMAPE: symmetric mean absolute percentage error; temp.: temperature.\\
+Source: Mortality Information System (SIM/DATASUS) and National Institute of Meteorology, S\~ao Paulo, 2010 to 2023.
 \end{minipage}
 \end{table}

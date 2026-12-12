@@ -21,33 +21,21 @@ TABELAS = {
         "Accuracy of five forecasting models and three naive references for monthly "
         "cardiovascular deaths in S\\~ao Paulo state, 618 out-of-sample forecasts from 103 "
         "rolling origin windows with a 6-month horizon.",
-        "MAE and RMSE in deaths per month; sMAPE, symmetric mean absolute percentage error. "
-        "MASE divides MAE by the in-sample one-step MAE of the seasonal naive method (412.9 "
-        "deaths); since the scored forecasts are out of sample and up to six steps ahead, the "
-        "seasonal naive row (1.148) is the benchmark, not the value 1. Bold, best value among "
-        "the five models. The 95\\% CI is a percentile bootstrap over whole windows "
-        "($B=10{,}000$), and Width is its span in percentage points. The interval describes "
-        "uncertainty about the metric, not about an individual forecast.",
+        "MAE and RMSE in deaths per month. MASE is scaled by the in-sample one-step MAE of the seasonal naive method, so the benchmark is the seasonal naive row (1.148), not 1. Bold, best among the five models. 95\\% CI, percentile bootstrap over whole windows; Width, its span in pp.",
         [], {},
     ),
     "tab2_pares": (
         "tab2_pares", "tab:pares",
         "Paired differences in sMAPE among the three most accurate models. A positive "
         "difference means the first model has the larger error.",
-        "pp, percentage points. Bootstrap differences are computed within each replicate on "
-        "the same resampled windows. DM, Diebold-Mariano test with the Harvey-Leybourne-Newbold "
-        "correction, run separately at each of the six horizons; the column counts horizons "
-        "with $p<0.05$.",
+        "Differences computed within each bootstrap replicate on the same windows. DM column: horizons with $p<0.05$ out of six.",
         [], {},
     ),
     "tab3_serie": (
         "tab3_serie", "tab:serie",
         "sMAPE on the same 36 target months (January 2021 to December 2023) with short and "
         "long training history.",
-        "The short-history column comes from a run on 2019--2023 data, in which each window "
-        "had 24 to 54 months of training ($n=186$ forecasts per model); the long-history "
-        "column is the subset of the main analysis that falls on the same target months "
-        "($n=201$). Only the amount of training data differs.",
+        "Short history: run on 2019 to 2023 data, 24 to 54 training months per window ($n=186$ forecasts per model). Long history: main analysis on the same target months ($n=201$).",
         [], {},
     ),
     "tab4_janela": (
@@ -55,29 +43,21 @@ TABELAS = {
         "sMAPE with an expanding training window and with a window limited to the most "
         "recent 60 months, on identical test origins. A negative difference means the "
         "expanding window is more accurate.",
-        "The expanding window uses 60 to 162 months of training; the sliding window uses the "
-        "last 60. The bootstrap is paired by window. DM as in Table~\\ref{tab:pares}.",
-        ["enriched"], {},
+        "Expanding window: 60 to 162 training months; sliding window: the last 60. Bootstrap paired by window.",
+        ["enriched"], {"& 0.000 &": "& $<0.001$ &"},
     ),
     "tab5_temperatura": (
         "tab5_temperatura", "tab:temperatura",
         "sMAPE with and without monthly minimum temperature as a covariate. TimesFM has no "
         "covariate interface in the version used and is not included.",
-        "With temp.: the future covariate is the month-of-year mean of temperature computed "
-        "from data up to each window's training end, so no future value is used. Ceiling: "
-        "the observed future temperature, which no real forecast could use; it bounds what a "
-        "perfect weather forecast could add. Gain is positive when temperature reduces error. "
-        "DM as in Table~\\ref{tab:pares}.",
+        "With temp.: month-of-year mean temperature up to each window's training end. Ceiling: observed future temperature, an upper bound no real forecast can reach. Gain is positive when temperature reduces error.",
         [], {},
     ),
     "tab6_calibracao": (
         "tab6_calibracao", "tab:calibracao",
         "Empirical coverage and interval score of the nominal 95\\% prediction intervals of "
         "SARIMA and Prophet, by forecast horizon, over the 103 windows.",
-        "Coverage is the fraction of observed values inside the interval (target 0.950). "
-        "MPIW, mean interval width in deaths per month. Interval score as in "
-        "\\citet{gneiting2007}: width plus a penalty for each observation outside the "
-        "interval, proportional to the miss; lower is better.",
+        "Coverage, fraction of observations inside the interval (target 0.950). MPIW in deaths per month. Interval score\\citep{gneiting2007}: width plus a penalty proportional to each miss; lower is better.",
         [], {},
     ),
     # Suplemento
@@ -86,8 +66,8 @@ TABELAS = {
         "Feature engineering variants for the two gradient boosting models, under the "
         "protocol of Table~\\ref{tab:desempenho}. The last two columns compare each CatBoost "
         "variant with the seasonal naive method.",
-        "$\\Delta$, CatBoost minus seasonal naive sMAPE, with a paired bootstrap 95\\% CI. DM, "
-        "horizons with $p<0.05$ out of six. Direct multi-step fits one model per horizon.",
+        "$\\Delta$, CatBoost minus seasonal naive sMAPE, with a paired bootstrap 95\\% CI. DM "
+        "column: horizons with $p<0.05$ out of six. Direct multi-step fits one model per horizon.",
         [], {},
     ),
     "s2_optuna": (
@@ -118,6 +98,37 @@ TABELAS = {
         [], {},
     ),
 }
+
+
+# Normas do ABC: título acima, notas, siglas em ordem alfabética e fonte abaixo da tabela.
+SIGLAS = {
+    "CI": "confidence interval", "DM": "Diebold-Mariano test", "MAE": "mean absolute error",
+    "MASE": "mean absolute scaled error", "MPIW": "mean prediction interval width",
+    "pp": "percentage points", "RMSE": "root mean squared error",
+    "sMAPE": "symmetric mean absolute percentage error", "temp.": "temperature",
+}
+USA = {
+    "tab1_desempenho": ["CI", "MAE", "MASE", "RMSE", "sMAPE"],
+    "tab2_pares": ["CI", "DM", "pp", "sMAPE"],
+    "tab3_serie": ["pp", "sMAPE"],
+    "tab4_janela": ["CI", "DM", "pp", "sMAPE"],
+    "tab5_temperatura": ["CI", "DM", "pp", "sMAPE", "temp."],
+    "tab6_calibracao": ["MPIW"],
+    "s1_variantes": ["CI", "DM", "MASE", "sMAPE"],
+    "s2_optuna": ["pp", "sMAPE"],
+    "s3_covid": ["DM", "sMAPE"],
+    "s4_temp_calendario": ["pp", "temp."],
+}
+FONTE = "Source: Mortality Information System (SIM/DATASUS), S\\~ao Paulo state, 2010 to 2023."
+FONTE_TEMP = ("Source: Mortality Information System (SIM/DATASUS) and National Institute of "
+              "Meteorology, S\\~ao Paulo, 2010 to 2023.")
+
+
+def rodape(destino: str, nota: str) -> str:
+    siglas = sorted(USA[destino], key=str.lower)
+    lista = "; ".join(f"{s}: {SIGLAS[s]}" for s in siglas)
+    fonte = FONTE_TEMP if "temp" in destino else FONTE
+    return f"{nota} {lista}.\\\\\n{fonte}"
 
 
 def tabular(texto: str) -> tuple[str, str]:
@@ -156,7 +167,7 @@ def main() -> None:
             + (sep + "\n" if sep else "")
             + f"\\caption{{{caption}}}\n\\label{{{label}}}\n{bloco}\n\n"
             "\\vspace{0.5em}\n\\begin{minipage}{\\textwidth}\n\\footnotesize\n"
-            f"{nota}\n\\end{{minipage}}\n\\end{{table}}\n"
+            f"{rodape(destino, nota)}\n\\end{{minipage}}\n\\end{{table}}\n"
         )
         (DESTINO / f"{destino}.tex").write_text(saida, encoding="utf-8")
         print(f"{destino}.tex <- {origem}.tex")

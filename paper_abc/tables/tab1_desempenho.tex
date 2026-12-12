@@ -24,6 +24,7 @@ Naive & 810.7 & 1003.0 & 10.74 & $[9.81, 11.68]$ & 1.87 & 1.964 \\
 \vspace{0.5em}
 \begin{minipage}{\textwidth}
 \footnotesize
-MAE and RMSE in deaths per month; sMAPE, symmetric mean absolute percentage error. MASE divides MAE by the in-sample one-step MAE of the seasonal naive method (412.9 deaths); since the scored forecasts are out of sample and up to six steps ahead, the seasonal naive row (1.148) is the benchmark, not the value 1. Bold, best value among the five models. The 95\% CI is a percentile bootstrap over whole windows ($B=10{,}000$), and Width is its span in percentage points. The interval describes uncertainty about the metric, not about an individual forecast.
+MAE and RMSE in deaths per month. MASE is scaled by the in-sample one-step MAE of the seasonal naive method, so the benchmark is the seasonal naive row (1.148), not 1. Bold, best among the five models. 95\% CI, percentile bootstrap over whole windows; Width, its span in pp. CI: confidence interval; MAE: mean absolute error; MASE: mean absolute scaled error; RMSE: root mean squared error; sMAPE: symmetric mean absolute percentage error.\\
+Source: Mortality Information System (SIM/DATASUS), S\~ao Paulo state, 2010 to 2023.
 \end{minipage}
 \end{table}
