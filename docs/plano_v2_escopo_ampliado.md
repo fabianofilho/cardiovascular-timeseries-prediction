@@ -40,7 +40,8 @@ O que a v2 tem que um agente não faz em um dia com os mesmos dados:
    previsão de mortalidade no Brasil. Ler e citar antes de escrever a Discussion.
 5. **Voz de quem usa o dado.** Falta um coautor ou interlocutor da vigilância (SES ou
    Ministério) que diga qual horizonte e qual granularidade a decisão usa. Sem isso o
-   item 1 continua sendo um benchmark maior. **Risco aberto**: decidir com quem falar.
+   item 1 continua sendo um benchmark maior. **Decidido em 12/12/2026: SES-SP**; falta
+   identificar a pessoa e fazer o primeiro contato.
 
 O que não conta como contribuição e não será vendido como tal: mais modelos, Optuna,
 código aberto, intervalos de confiança no ranking.
@@ -84,6 +85,5 @@ código aberto, intervalos de confiança no ranking.
 
 ## Decisões em aberto
 
-- Interlocutor da vigilância (item 5 da barra).
 - Piso de volume para entrar na análise principal.
 - Se a v2 mantém a temperatura (só faz sentido com resolução semanal, que o SIM permite).
