@@ -7,6 +7,10 @@ Limites do Artigo Original: texto até 5.000 palavras (título, página de títu
 referências, legendas e tabelas contam), resumo estruturado de até 250 palavras, 40 referências
 sugeridas, 8 tabelas, figuras e vídeos, título até 150 caracteres (PT e EN), título curto até 50.
 
+## Como gerar
+`cd paper_abc && python build_docx.py` gera `../build_abc/manuscript_abc.docx` e
+`../build_abc/supplement_abc.docx` (separados, como o ABC pede) e confere os limites.
+
 ## Feito neste branch
 - [x] Cópia do paper_v1b, números intactos
 - [x] Título em inglês sem a localização; título curto; descritores provisórios
@@ -17,15 +21,21 @@ sugeridas, 8 tabelas, figuras e vídeos, título até 150 caracteres (PT e EN), 
 - [ ] Valor de p ou estatística do teste pareado no resumo e nos Resultados
 - [ ] Introdução em até 350 palavras e objetivos primário e secundário no último parágrafo
 - [ ] Conclusões como seção própria, só com o que os dados sustentam
-- [ ] Referências em Vancouver, sobrescrito numérico (hoje unsrtnat), até 6 autores e "et al."
-- [ ] Cortar para 8 tabelas e figuras no total (hoje 6 tabelas e 6 figuras no corpo); resto vai ao suplementar
+- [x] Referências em Vancouver, sobrescrito numérico, até 6 autores e "et al." (12/12): o .docx usa
+      `refs/vancouver-superscript.csl` (NLM, pai do estilo do ABC no repositório CSL); autores
+      completados pelo Crossref em 7 entradas; nomes brasileiros no padrão NLM; abreviaturas NLM/ISO 4
+      em `shortjournal`. Falta: li2025 (arXiv), ansari2024 (TMLR) e aksu2024 (misc), sem DOI, seguem
+      com 3 autores e "et al."; conferir as abreviaturas no NLM Catalog.
+- [x] 8 tabelas e figuras no corpo (12/12): 6 tabelas + Figuras 1 e 2. A Figura 4 (janela) foi ao
+      suplementar como Figura S2, porque repetia a Tabela 4, que tem IC e p.
 - [ ] Tabelas editáveis, título acima e fonte abaixo, siglas em ordem alfabética nas notas
 - [ ] Ilustração Central (obrigatória)
 - [ ] Página de título separada (ORCID de todos) e documento principal anônimo
 - [ ] Formulário obrigatório: direitos, conflitos, ética, uso de IA, ciência aberta, contribuições nas 7 categorias ABC
 - [ ] Carta de apresentação (por que a ABC) e suplementar com Table S1 etc.
 - [ ] Checklist de relato (STROBE ou TRIPOD+AI) citado no texto
-- [ ] Contagem eletrônica de palavras incluindo tudo
+- [x] Contagem eletrônica de palavras incluindo tudo (12/12): `python build_docx.py` conta e sai com
+      erro acima do limite. Hoje: **5.243 palavras, 243 acima de 5.000**; a Introdução tem 440 (limite 350).
 - [ ] Preencher o [OPEN] da introdução (interlocutor da vigilância da v2 decidido em 12/12: SES-SP)
 - [ ] Submissão em https://mc04.manuscriptcentral.com/abc-scielo com ORCID vinculado
 

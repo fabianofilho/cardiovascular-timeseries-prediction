@@ -263,18 +263,10 @@ width of 2.45 points.
 
 Limiting training to the most recent 60 months cost SARIMA 0.66 points, meeting the
 established criterion, and Prophet 0.69 points, with an interval that excluded zero and no
-significant Diebold-Mariano cell (Table~\ref{tab:janela}, Figure~\ref{fig:janela}). TimesFM
+significant Diebold-Mariano cell (Table~\ref{tab:janela}, Supplementary Figure~\ref{fig:janela}). TimesFM
 did not change ($+0.09$, $p=0.42$). With five years of history, TimesFM had 4.74\% against
 5.46\% for SARIMA.
 
-\begin{figure}[htbp]
-\centering
-\input{../paper/figures/fig4_janela}
-\caption{sMAPE with an expanding training window and with the last 60 months only, on
-identical test origins. The annotation on each row is sliding minus expanding sMAPE, so a
-positive value is the accuracy lost by discarding older history.}
-\label{fig:janela}
-\end{figure}
 
 \subsection{Prediction intervals}
 

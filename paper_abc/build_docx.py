@@ -1,8 +1,15 @@
-"""Gera o .docx da v1b para coautores (pandoc, bibliografia por citeproc, figuras em PNG).
+"""Gera os .docx da submissao ao ABC Cardiol (pandoc, citeproc, figuras em PNG).
 
-Rodar de dentro de paper_v1b/:
+Rodar de dentro de paper_abc/:
 
-    python build_docx.py            -> ../build_v1b/manuscript_v1b.docx
+    python build_docx.py   -> ../build_abc/manuscript_abc.docx e ../build_abc/supplement_abc.docx
+
+Diferencas em relacao ao gerador da v1b:
+- referencias em Vancouver com numero sobrescrito (refs/vancouver-superscript.csl, NLM Citing
+  Medicine, ate 6 autores e "et al."; e o estilo-pai do ABC no repositorio CSL);
+- manuscrito e suplementar em arquivos separados, como o ABC pede;
+- conta palavras e itens visuais do manuscrito contra os limites do Artigo Original
+  (5.000 palavras contando tudo, 8 tabelas e figuras somadas) e sai com erro se passar.
 
 O .tex passa por um pre-processamento antes do pandoc: tira o preambulo e o ramo cego,
 troca as figuras pgfplots pelo PNG gerado junto e transforma \\aberto e \\missing em texto
@@ -15,7 +22,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-SAIDA = Path("../build_v1b/manuscript_v1b.docx")
+SAIDA = Path("../build_abc")
+CSL = "refs/vancouver-superscript.csl"
+LIMITE_PALAVRAS = 5000
+LIMITE_VISUAIS = 8
 
 
 def preprocessar(tex: str) -> str:
@@ -26,24 +36,82 @@ def preprocessar(tex: str) -> str:
     tex = re.sub(r"\\input\{\.\./paper/figures/(\w+)\}",
                  r"\\includegraphics[width=\\textwidth]{../paper/figures/\1.png}", tex)
     tex = re.sub(r"\\(aberto|missing)\{([^}]*)\}", r"\\textbf{[OPEN: \2]}", tex)
-    tex = tex.replace("\\input{supplement}", Path("supplement.tex").read_text(encoding="utf-8"))
-    tex = re.sub(r"\\input\{\.\./paper/figures/(\w+)\}",
-                 r"\\includegraphics[width=\\textwidth]{../paper/figures/\1.png}", tex)
+    tex = re.sub(r"\\input\{(tables/\w+)\}",
+                 lambda m: Path(m.group(1) + ".tex").read_text(encoding="utf-8"), tex)
     return tex
 
 
-def main() -> int:
-    tex = preprocessar(Path("manuscript.tex").read_text(encoding="utf-8"))
-    tmp = Path("../build_v1b/_docx_src.tex")
-    tmp.parent.mkdir(exist_ok=True)
-    tmp.write_text(tex, encoding="utf-8")
-    cmd = ["pandoc", str(tmp), "-o", str(SAIDA), "--from=latex", "--citeproc",
-           "--bibliography=refs/references.bib", "--resource-path=.:..:../paper",
-           "--number-sections"]
+def numerar(tex: str, prefixo: str = "") -> dict[str, str]:
+    """Numero de cada tabela e figura pela ordem no .tex (S1, S2... no suplementar)."""
+    tex = preprocessar(tex)
+    tex = re.sub(r"\\input\{\.\./paper/figures/(\w+)\}",
+                 lambda m: Path(f"../paper/figures/{m.group(1)}.tex").read_text(encoding="utf-8"),
+                 tex)
+    numeros: dict[str, str] = {}
+    for env in ("table", "figure"):
+        blocos = re.findall(rf"\\begin\{{{env}\}}(.*?)\\end\{{{env}\}}", tex, flags=re.S)
+        for i, bloco in enumerate(blocos, 1):
+            for rotulo in re.findall(r"\\label\{([^}]+)\}", bloco):
+                numeros[rotulo] = f"{prefixo}{i}"
+    for i, rotulo in enumerate(re.findall(r"\\section\{[^}]*\}\\label\{([^}]+)\}", tex), 1):
+        numeros[rotulo] = f"{prefixo}{i}"
+    return numeros
+
+
+def resolver_refs_externas(tex: str, numeros: dict[str, str]) -> str:
+    """Troca \\ref de rotulos do outro arquivo pelo numero, ja que o pandoc nao os ve."""
+    return re.sub(r"\\ref\{([^}]+)\}",
+                  lambda m: numeros.get(m.group(1), m.group(0)), tex)
+
+
+def pandoc(src: Path, out: Path, extra: list[str] | None = None) -> int:
+    cmd = ["pandoc", str(src), "-o", str(out), "--from=latex", "--citeproc",
+           "--bibliography=refs/references.bib", f"--csl={CSL}",
+           "--resource-path=.:..:../paper", *(extra or [])]
     r = subprocess.run(cmd, capture_output=True, text=True)
-    print(r.stderr.strip()[:2000])
-    print(f"{SAIDA} ({SAIDA.stat().st_size // 1024} KB)" if SAIDA.exists() else "falhou")
+    if r.stderr.strip():
+        print(r.stderr.strip()[:2000])
     return r.returncode
+
+
+def contar(docx: Path) -> tuple[int, int, int]:
+    """Palavras de tudo o que o Word mostra (texto, legendas, tabelas, referencias)."""
+    txt = subprocess.run(["pandoc", str(docx), "-t", "plain", "--wrap=none"],
+                         capture_output=True, text=True, check=True).stdout
+    palavras = len(re.findall(r"\S+", txt))
+    xml = subprocess.run(["unzip", "-p", str(docx), "word/document.xml"],
+                         capture_output=True, text=True, check=True).stdout
+    return palavras, xml.count("<w:tbl>"), xml.count("<pic:pic")
+
+
+def main() -> int:
+    SAIDA.mkdir(exist_ok=True)
+    principal = Path("manuscript.tex").read_text(encoding="utf-8")
+    principal = principal.replace("\\input{supplement}", "")
+    supl = Path("supplement.tex").read_text(encoding="utf-8")
+
+    # cada arquivo cita tabelas e figuras do outro: resolve esses \ref pelo numero; no
+    # suplementar resolve tambem os proprios, porque o pandoc numeraria 1, 2... sem o S
+    num_principal = numerar(principal)
+    num_supl = numerar(supl, "S")
+    src_m = SAIDA / "_manuscript_src.tex"
+    src_m.write_text(resolver_refs_externas(preprocessar(principal), num_supl), encoding="utf-8")
+    src_s = SAIDA / "_supplement_src.tex"
+    src_s.write_text(resolver_refs_externas(preprocessar(supl), {**num_principal, **num_supl}), encoding="utf-8")
+
+    rc = pandoc(src_m, SAIDA / "manuscript_abc.docx", ["--number-sections"])
+    rc |= pandoc(src_s, SAIDA / "supplement_abc.docx")
+    if rc:
+        print("pandoc falhou")
+        return rc
+
+    palavras, tabelas, figuras = contar(SAIDA / "manuscript_abc.docx")
+    visuais = tabelas + figuras
+    print(f"manuscript_abc.docx: {palavras} palavras (limite {LIMITE_PALAVRAS}), "
+          f"{tabelas} tabelas + {figuras} figuras = {visuais} (limite {LIMITE_VISUAIS})")
+    ok = palavras <= LIMITE_PALAVRAS and visuais <= LIMITE_VISUAIS
+    print("dentro dos limites" if ok else "ACIMA DO LIMITE")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
