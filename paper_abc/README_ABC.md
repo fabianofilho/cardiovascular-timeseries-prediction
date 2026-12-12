@@ -19,7 +19,7 @@ sugeridas, 8 tabelas, figuras e vídeos, título até 150 caracteres (PT e EN), 
 ## Falta
 - [ ] Título em português (até 150 caracteres) e descritores conferidos no DeCS/MeSH
 - [ ] Valor de p ou estatística do teste pareado no resumo e nos Resultados
-- [ ] Introdução em até 350 palavras e objetivos primário e secundário no último parágrafo
+- [x] Introdução em até 350 palavras e objetivos primário e secundário no último parágrafo (12/12)
 - [ ] Conclusões como seção própria, só com o que os dados sustentam
 - [x] Referências em Vancouver, sobrescrito numérico, até 6 autores e "et al." (12/12): o .docx usa
       `refs/vancouver-superscript.csl` (NLM, pai do estilo do ABC no repositório CSL); autores
@@ -35,7 +35,8 @@ sugeridas, 8 tabelas, figuras e vídeos, título até 150 caracteres (PT e EN), 
 - [ ] Carta de apresentação (por que a ABC) e suplementar com Table S1 etc.
 - [ ] Checklist de relato (STROBE ou TRIPOD+AI) citado no texto
 - [x] Contagem eletrônica de palavras incluindo tudo (12/12): `python build_docx.py` conta e sai com
-      erro acima do limite. Hoje: **5.243 palavras, 243 acima de 5.000**; a Introdução tem 440 (limite 350).
+      erro acima do limite. Depois dos cortes aprovados em 12/12: **4.973 palavras**; Introdução com 326 (limite 350).
+      Folga de 27 palavras para o p do resumo e o [OPEN] da Introdução.
 - [ ] Preencher o [OPEN] da introdução (interlocutor da vigilância da v2 decidido em 12/12: SES-SP)
 - [ ] Submissão em https://mc04.manuscriptcentral.com/abc-scielo com ORCID vinculado
 
