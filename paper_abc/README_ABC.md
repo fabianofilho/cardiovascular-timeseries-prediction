@@ -33,12 +33,15 @@ sugeridas, 8 tabelas, figuras e vídeos, título até 150 caracteres (PT e EN), 
 - [ ] Tabelas editáveis, título acima e fonte abaixo, siglas em ordem alfabética nas notas
 - [ ] Ilustração Central (obrigatória)
 - [ ] Página de título separada (ORCID de todos) e documento principal anônimo
-- [ ] Formulário obrigatório: direitos, conflitos, ética, uso de IA, ciência aberta, contribuições nas 7 categorias ABC
+- [ ] Formulário obrigatório: direitos, conflitos, ética, uso de IA, ciência aberta, contribuições nas 7 categorias ABC.
+      12/12: Declarações saíram do texto (decisão do Fabiano); rascunho dos campos em
+      `formulario_abc.md`, com as contribuições a conferir com cada autor. Ética nos Métodos, IA
+      na análise em Reproducibility, financiamento nos agradecimentos da página de título.
 - [ ] Carta de apresentação (por que a ABC) e suplementar com Table S1 etc.
 - [ ] Checklist de relato (STROBE ou TRIPOD+AI) citado no texto
 - [x] Contagem eletrônica de palavras incluindo tudo (12/12): `python build_docx.py` conta e sai com
-      erro acima do limite. Depois dos cortes aprovados em 12/12, contando título e autores (o contador antes os deixava
-      de fora): **5.034 palavras, 34 acima**; Introdução com 326 (limite 350).
+      erro acima do limite. Depois dos cortes aprovados e das Declarações irem ao formulário (12/12), contando título e
+      autores: **4.898 palavras**, folga de 102; Introdução com 326 (limite 350).
 - [ ] Preencher o [OPEN] da introdução (interlocutor da vigilância da v2 decidido em 12/12: SES-SP)
 - [ ] Submissão em https://mc04.manuscriptcentral.com/abc-scielo com ORCID vinculado
 
