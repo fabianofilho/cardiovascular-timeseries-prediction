@@ -8,8 +8,9 @@ referências, legendas e tabelas contam), resumo estruturado de até 250 palavra
 sugeridas, 8 tabelas, figuras e vídeos, título até 150 caracteres (PT e EN), título curto até 50.
 
 ## Como gerar
-`cd paper_abc && python build_docx.py` gera `../build_abc/manuscript_abc.docx` e
-`../build_abc/supplement_abc.docx` (separados, como o ABC pede) e confere os limites.
+`cd paper_abc && python build_docx.py` gera em `../build_abc/` o manuscrito anônimo, o suplementar,
+a página de título e a carta, confere os limites (manuscrito mais página de título) e troca
+travessões, meias-riscas e aspas tipográficas por hífen e aspas retas.
 
 ## Feito neste branch
 - [x] Cópia do paper_v1b, números intactos
@@ -32,12 +33,21 @@ sugeridas, 8 tabelas, figuras e vídeos, título até 150 caracteres (PT e EN), 
       suplementar como Figura S2, porque repetia a Tabela 4, que tem IC e p.
 - [ ] Tabelas editáveis, título acima e fonte abaixo, siglas em ordem alfabética nas notas
 - [ ] Ilustração Central (obrigatória)
-- [ ] Página de título separada (ORCID de todos) e documento principal anônimo
+- [x] Página de título separada e documento principal anônimo (12/12): `title_page_abc.tex` gera
+      `title_page_abc.docx` com títulos, autores, afiliação, correspondência, total de palavras e
+      agradecimentos; o manuscrito sai do ramo BLIND, sem autores nem agradecimentos (conferido:
+      nenhum nome, CAPES, e-mail ou GitHub no texto nem nos metadados). O total de 5.000 conta
+      manuscrito mais página de título: **4.990** (4.847 + 143). Para caber, palavras-chave e
+      disponibilidade de dados ficaram só no manuscrito e no formulário. Falta o ORCID de Isa,
+      Victor e Alexandre.
 - [ ] Formulário obrigatório: direitos, conflitos, ética, uso de IA, ciência aberta, contribuições nas 7 categorias ABC.
       12/12: Declarações saíram do texto (decisão do Fabiano); rascunho dos campos em
       `formulario_abc.md`, com as contribuições a conferir com cada autor. Ética nos Métodos, IA
       na análise em Reproducibility, financiamento nos agradecimentos da página de título.
-- [ ] Carta de apresentação (por que a ABC) e suplementar com Table S1 etc.
+- [x] Carta de apresentação (12/12): `cover_letter_abc.tex` gera `cover_letter_abc.docx`. Números do
+      resumo; por que a ABC: leitores que planejam o pico de inverno e continuidade de Sharovsky
+      2002 e das Estatísticas Cardiovasculares 2020, ambos na ABC. Falta a data e o aval de todos.
+- [x] Suplementar com Table S1 etc. (12/12, arquivo separado)
 - [ ] Checklist de relato (STROBE ou TRIPOD+AI) citado no texto
 - [x] Contagem eletrônica de palavras incluindo tudo (12/12): `python build_docx.py` conta e sai com
       erro acima do limite. Depois dos cortes aprovados e das Declarações irem ao formulário (12/12), contando título e
