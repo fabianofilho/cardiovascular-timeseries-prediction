@@ -17,8 +17,10 @@ sugeridas, 8 tabelas, figuras e vídeos, título até 150 caracteres (PT e EN), 
 - [x] Resumo em 5 partes, sem referências
 
 ## Falta
-- [ ] Título em português (até 150 caracteres) e descritores conferidos no DeCS/MeSH
-- [ ] Valor de p ou estatística do teste pareado no resumo e nos Resultados
+- [x] Título em português (150 caracteres, no limite), título resumido em português e descritores
+      MeSH e DeCS (12/12; termos de memória, conferir em decs.bvsalud.org antes de submeter)
+- [x] Valor de p no resumo (12/12): bootstrap pareado de 0,171 a 0,768, da Tabela 2; os Resultados
+      já citam a Tabela 2 com os p
 - [x] Introdução em até 350 palavras e objetivos primário e secundário no último parágrafo (12/12)
 - [ ] Conclusões como seção própria, só com o que os dados sustentam
 - [x] Referências em Vancouver, sobrescrito numérico, até 6 autores e "et al." (12/12): o .docx usa
@@ -35,8 +37,8 @@ sugeridas, 8 tabelas, figuras e vídeos, título até 150 caracteres (PT e EN), 
 - [ ] Carta de apresentação (por que a ABC) e suplementar com Table S1 etc.
 - [ ] Checklist de relato (STROBE ou TRIPOD+AI) citado no texto
 - [x] Contagem eletrônica de palavras incluindo tudo (12/12): `python build_docx.py` conta e sai com
-      erro acima do limite. Depois dos cortes aprovados em 12/12: **4.973 palavras**; Introdução com 326 (limite 350).
-      Folga de 27 palavras para o p do resumo e o [OPEN] da Introdução.
+      erro acima do limite. Depois dos cortes aprovados em 12/12, contando título e autores (o contador antes os deixava
+      de fora): **5.034 palavras, 34 acima**; Introdução com 326 (limite 350).
 - [ ] Preencher o [OPEN] da introdução (interlocutor da vigilância da v2 decidido em 12/12: SES-SP)
 - [ ] Submissão em https://mc04.manuscriptcentral.com/abc-scielo com ORCID vinculado
 

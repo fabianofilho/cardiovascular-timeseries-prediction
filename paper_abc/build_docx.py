@@ -75,8 +75,9 @@ def pandoc(src: Path, out: Path, extra: list[str] | None = None) -> int:
 
 
 def contar(docx: Path) -> tuple[int, int, int]:
-    """Palavras de tudo o que o Word mostra (texto, legendas, tabelas, referencias)."""
-    txt = subprocess.run(["pandoc", str(docx), "-t", "plain", "--wrap=none"],
+    """Palavras de tudo o que o Word mostra (titulo, autores, texto, legendas, tabelas,
+    referencias). --standalone faz o pandoc incluir o bloco de titulo, que ele le como metadado."""
+    txt = subprocess.run(["pandoc", str(docx), "-t", "plain", "--wrap=none", "--standalone"],
                          capture_output=True, text=True, check=True).stdout
     palavras = len(re.findall(r"\S+", txt))
     xml = subprocess.run(["unzip", "-p", str(docx), "word/document.xml"],

@@ -2,7 +2,8 @@
 
 \title{\vspace{-2em}\large\bfseries Training history and model choice in forecasting monthly
 cardiovascular mortality: foundation, classical and boosting models compared\\[0.4em]
-\normalsize\mdseries T\'itulo em portugu\^es: \aberto{traduzir, at\'e 150 caracteres}}
+\normalsize\mdseries T\'itulo em portugu\^es: Hist\'orico de treinamento e escolha do modelo na previs\~ao mensal da
+mortalidade cardiovascular: modelos de funda\c{c}\~ao, cl\'assicos e de boosting comparados}
 
 \ifdefined\BLIND
 \author{}
@@ -20,7 +21,9 @@ Alexandre Chiavegatto Filho\footnotemark[1]}
 \maketitle
 
 \noindent\textbf{Short title (ABC, up to 50 characters):} Forecasting cardiovascular mortality \\
-\textbf{Keywords:} cardiovascular diseases; mortality; forecasting; machine learning; Brazil \aberto{check against DeCS/MeSH and add Portuguese}
+\textbf{T\'itulo resumido:} Previs\~ao da mortalidade cardiovascular \\
+\textbf{Keywords (MeSH):} Cardiovascular Diseases; Mortality; Forecasting; Machine Learning; Brazil \\
+\textbf{Descritores (DeCS):} Doen\c{c}as Cardiovasculares; Mortalidade; Previs\~oes; Aprendizado de M\'aquina; Brasil
 
 \vspace{1em}
 \hrule
@@ -34,7 +37,7 @@ Alexandre Chiavegatto Filho\footnotemark[1]}
 
 \textbf{Methods:} SARIMA, Prophet, the TimesFM foundation model, XGBoost and CatBoost were evaluated on the monthly count of cardiovascular deaths in S\~ao Paulo state, Brazil, 2010 to 2023 (1{,}217{,}427 deaths), using 103 rolling origin windows with a 6-month horizon and paired block bootstrap intervals.
 
-\textbf{Results:} Prophet, SARIMA and TimesFM reached sMAPE between 4.70\% and 4.83\%, and none of the three pairwise differences was distinguishable from zero \aberto{add p-values or the paired test statistic, ABC requires them}. Both boosting models were worse than all three and did not improve on repeating the same month of the previous year. On identical target months, nine additional years of training reduced error by 1.23 to 1.71 percentage points, about ten times the spread among the three leading models. With only the last five years, SARIMA and Prophet lost accuracy and TimesFM did not. The native 95\% intervals of SARIMA and Prophet covered 84.5\% and 77.2\% of observations.
+\textbf{Results:} Prophet, SARIMA and TimesFM reached sMAPE between 4.70\% and 4.83\%, and none of the three pairwise differences was distinguishable from zero (paired bootstrap $p$ from 0.171 to 0.768). Both boosting models were worse than all three and did not improve on repeating the same month of the previous year. On identical target months, nine additional years of training reduced error by 1.23 to 1.71 percentage points, about ten times the spread among the three leading models. With only the last five years, SARIMA and Prophet lost accuracy and TimesFM did not. The native 95\% intervals of SARIMA and Prophet covered 84.5\% and 77.2\% of observations.
 
 \textbf{Conclusions:} For one indicator with a long record, the length of the series and the calibration of the intervals matter more than the choice among the three leading models.
 
