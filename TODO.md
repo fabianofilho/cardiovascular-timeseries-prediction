@@ -18,7 +18,12 @@ v2 como desfecho principal; LAB-127 perde o sentido.
 - [x] SIM 2010-2023 das 27 UFs baixado (PR #41, 378/378)
 - [ ] paper_v1b (v1 reescrita com a voz nova): preencher o [OPEN] da introdução, mandar aos coautores em .docx (build_docx.py ainda não lê a v1b) e escolher revista pela /journal
 - [ ] Definir interlocutor da vigilância (item 5 da barra)
-- [ ] Denominadores por UF, ano, sexo e idade
+- [x] Denominadores por UF, ano, sexo e idade (PR #45, POPSVS 2010-2023)
+- [x] Fonte do denominador: **POPSVS** (decisão do Fabiano, 11/12/2026). Já baixada e conferida,
+      padrão do DataSUS. A POPSVS fica acima dos Censos (194,7 mi em 2010 e 210,9 mi em 2022,
+      contra cerca de 190,8 e 203,1 mi, valores do Censo não conferidos): declarar nas Limitações
+      que o nível absoluto das taxas depende dessa escolha. Censo fica fora, nem como sensibilidade.
+- [ ] Painel de séries (UF x causa x estrato) com a taxa por 100 mil (LAB-300, passo 3)
 
 ## Submissao ao IJF (v1, estado em 24/10/2026: desk reject)
 
