@@ -16,8 +16,14 @@ v2 como desfecho principal; LAB-127 perde o sentido.
 
 - [x] Avisar Isa e Victor da rejeição e do plano (Visa Papers, 24/10); Alexandre na quarta 28/10
 - [x] SIM 2010-2023 das 27 UFs baixado (PR #41, 378/378)
-- [ ] paper_v1b (v1 reescrita com a voz nova): preencher o [OPEN] da introdução, mandar aos coautores em .docx (build_docx.py ainda não lê a v1b) e escolher revista pela /journal
-- [ ] Definir interlocutor da vigilância (item 5 da barra)
+- [x] Revista da v1b: **ABC Cardiol** (decisão do Fabiano, 12/12/2026). A v1b segue em paralelo
+      à v2, que terá de citá-la e se diferenciar dela. Trabalho no PR #44 (branch `abc-cardiol`).
+- [ ] paper_v1b no ABC Cardiol: fechar a lista "Falta" de `paper_abc/README_ABC.md` (branch
+      `abc-cardiol`), mandar aos coautores em .docx e submeter
+- [x] Interlocutor da vigilância: **SES-SP** (decisão do Fabiano, 12/12/2026). Contato mais próximo
+      do grupo e retorno mais rápido. Custo declarado: a validação vale com mais força para SP,
+      e o painel cobre as 27 UFs; dizer isso nas Limitações.
+- [ ] Identificar a pessoa na SES-SP (vigilância de óbitos/DCNT) e fazer o primeiro contato
 - [x] Denominadores por UF, ano, sexo e idade (PR #45, POPSVS 2010-2023)
 - [x] Fonte do denominador: **POPSVS** (decisão do Fabiano, 11/12/2026). Já baixada e conferida,
       padrão do DataSUS. A POPSVS fica acima dos Censos (194,7 mi em 2010 e 210,9 mi em 2022,
