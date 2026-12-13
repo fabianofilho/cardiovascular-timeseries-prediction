@@ -53,7 +53,7 @@ travessões, meias-riscas e aspas tipográficas por hífen e aspas retas.
 - [x] Suplementar com Table S1 etc. (12/12, arquivo separado)
 - [x] Checklist de relato citado no texto (13/12): RECORD, extensão do STROBE para dados de rotina,
       em `checklist_record_abc.md`, gerado como `checklist_record_abc.docx`. TRIPOD+AI ficou de fora
-      (a escolha está explicada no PR). Para fechar os itens, o resumo ganhou o desenho e o nome do SIM,
+      (é para risco individual; aqui a previsão é de contagem populacional). Para fechar os itens, o resumo ganhou o desenho e o nome do SIM,
       os Dados dizem que nenhum registro foi excluído e os Métodos citam o RECORD. A frase da
       variância HAC foi para o suplementar e a mediana saiu, para caber.
 - [x] Contagem eletrônica de palavras incluindo tudo (12/12): `python build_docx.py` conta e sai com
