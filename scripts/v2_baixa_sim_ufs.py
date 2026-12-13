@@ -30,15 +30,34 @@ def parse_args() -> argparse.Namespace:
 
 
 def baixa(uf: str, ano: int, retries: int) -> Path:
+    """Mirror HTTP primeiro, FTP do DataSUS depois, cada um com `retries` tentativas.
+
+    O mirror nao tem 2010 a 2012 (404 para as 27 UFs em 12/12/2026): 404 vai direto ao
+    FTP, sem esperar. O FTP oscila (trava ou deixa arquivo vazio), por isso tambem tem
+    retry, e todo arquivo parcial sai do cache antes da tentativa seguinte.
+    """
+    destino = CACHE / f"DO{uf}{ano}.dbc"
     for tentativa in range(1, retries + 1):
         try:
             return download_via_http_mirror(uf, ano, CACHE)
         except Exception as exc:
-            print(f"[WARN] mirror {uf}-{ano} tentativa {tentativa}: {exc}")
-            (CACHE / f"DO{uf}{ano}.dbc").unlink(missing_ok=True)
+            print(f"[WARN] mirror {uf}-{ano} tentativa {tentativa}: {exc}", flush=True)
+            destino.unlink(missing_ok=True)
+            if getattr(getattr(exc, "response", None), "status_code", None) == 404:
+                break
             time.sleep(5 * tentativa)
-    print(f"[INFO] {uf}-{ano}: tentando FTP do DataSUS")
-    return download_via_ftp_direct(uf, ano, CACHE)
+    for tentativa in range(1, retries + 1):
+        try:
+            print(f"[INFO] {uf}-{ano}: FTP do DataSUS, tentativa {tentativa}", flush=True)
+            caminho = download_via_ftp_direct(uf, ano, CACHE)
+            if caminho.stat().st_size == 0:
+                raise ValueError("arquivo vazio")
+            return caminho
+        except Exception as exc:
+            print(f"[WARN] FTP {uf}-{ano} tentativa {tentativa}: {exc}", flush=True)
+            destino.unlink(missing_ok=True)
+            time.sleep(10 * tentativa)
+    raise RuntimeError(f"mirror e FTP falharam para {uf}-{ano} depois de {retries} tentativas cada")
 
 
 def main() -> int:
@@ -63,11 +82,12 @@ def main() -> int:
                     "mb": round(caminho.stat().st_size / 2**20, 1),
                     "circulatorio": int(df["CAUSABAS"].astype(str).str.startswith("I").sum()),
                 }
-                print(f"[OK] {chave}: {len(df)} obitos, {manifesto[chave]['circulatorio']} capitulo IX")
+                print(f"[OK] {chave}: {len(df)} obitos, {manifesto[chave]['circulatorio']} capitulo IX", flush=True)
             except Exception as exc:
                 manifesto[chave] = {"ok": False, "erro": str(exc)[:200]}
                 falhas.append(chave)
-                print(f"[ERRO] {chave}: {exc}")
+                (CACHE / f"DO{uf}{ano}.dbc").unlink(missing_ok=True)  # nao reaproveita arquivo que nao decodificou
+                print(f"[ERRO] {chave}: {exc}", flush=True)
             MANIFESTO.write_text(json.dumps(manifesto, indent=1, sort_keys=True))
 
     print(f"\n{len(ufs) * len(anos) - len(falhas)} de {len(ufs) * len(anos)} arquivos ok; falhas: {falhas or 'nenhuma'}")
