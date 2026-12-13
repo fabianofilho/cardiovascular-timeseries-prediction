@@ -23,7 +23,8 @@ travessões, meias-riscas e aspas tipográficas por hífen e aspas retas.
 - [x] Valor de p no resumo (12/12): bootstrap pareado de 0,171 a 0,768, da Tabela 2; os Resultados
       já citam a Tabela 2 com os p
 - [x] Introdução em até 350 palavras e objetivos primário e secundário no último parágrafo (12/12)
-- [ ] Conclusões como seção própria, só com o que os dados sustentam
+- [x] Conclusões como seção própria, só com o que os dados sustentam (13/12): a seção já existia;
+      renomeada para Conclusions, texto conferido contra os Resultados
 - [x] Referências em Vancouver, sobrescrito numérico, até 6 autores e "et al." (12/12): o .docx usa
       `refs/vancouver-superscript.csl` (NLM, pai do estilo do ABC no repositório CSL); autores
       completados pelo Crossref em 7 entradas; nomes brasileiros no padrão NLM; abreviaturas NLM/ISO 4
@@ -31,7 +32,9 @@ travessões, meias-riscas e aspas tipográficas por hífen e aspas retas.
       com 3 autores e "et al."; conferir as abreviaturas no NLM Catalog.
 - [x] 8 tabelas e figuras no corpo (12/12): 6 tabelas + Figuras 1 e 2. A Figura 4 (janela) foi ao
       suplementar como Figura S2, porque repetia a Tabela 4, que tem IC e p.
-- [ ] Tabelas editáveis, título acima e fonte abaixo, siglas em ordem alfabética nas notas
+- [x] Tabelas editáveis, título acima e fonte abaixo, siglas em ordem alfabética nas notas (13/12):
+      build_tables.py gera nota, siglas e fonte (SIM/DATASUS; INMET nas de temperatura); notas
+      enxugadas e títulos resumidos só na página de título para caber em 5.000 palavras
 - [ ] Ilustração Central (obrigatória)
 - [x] Página de título separada e documento principal anônimo (12/12): `title_page_abc.tex` gera
       `title_page_abc.docx` com títulos, autores, afiliação, correspondência, total de palavras e
