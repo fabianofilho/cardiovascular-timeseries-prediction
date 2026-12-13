@@ -19,7 +19,8 @@ travessões, meias-riscas e aspas tipográficas por hífen e aspas retas.
 
 ## Falta
 - [x] Título em português (150 caracteres, no limite), título resumido em português e descritores
-      MeSH e DeCS (12/12; termos de memória, conferir em decs.bvsalud.org antes de submeter)
+      MeSH e DeCS (12/12; conferidos em 13/12: os 5 MeSH na API da NLM, D002318, D009026,
+      D005544, D000069550 e D001938; os 5 DeCS na busca de decs.bvsalud.org, edição 2026, iguais)
 - [x] Valor de p no resumo (12/12): bootstrap pareado de 0,171 a 0,768, da Tabela 2; os Resultados
       já citam a Tabela 2 com os p
 - [x] Introdução em até 350 palavras e objetivos primário e secundário no último parágrafo (12/12)
@@ -65,3 +66,7 @@ travessões, meias-riscas e aspas tipográficas por hífen e aspas retas.
 ## Decisões abertas com F
 - [decidido 12/12/2026] Revista: ABC Cardiol. A v1b vai agora, sem esperar a v2 de 27 UFs.
 - Autoria e ORCID de Isa, Victor e Alexandre.
+
+- [x] Abreviaturas dos periódicos no NLM Catalog (13/12, API do NCBI): 15 de 16 conferem; TMLR
+      corrigido para Transact Mach Learn Res. Found Trends Mach Learn não está no NLM e fica na
+      forma ISO 4.
