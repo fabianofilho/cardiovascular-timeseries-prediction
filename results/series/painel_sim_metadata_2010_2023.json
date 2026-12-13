@@ -1,0 +1,3067 @@
+{
+ "source": "SIM",
+ "synthetic": false,
+ "gerado_utc": "2026-12-13T23:08:45.900454+00:00",
+ "anos": [
+  2010,
+  2023
+ ],
+ "ufs": 27,
+ "causas": {
+  "isquemica": "I20-I25",
+  "cerebrovascular": "I60-I69",
+  "insuf_cardiaca": "I50-I50",
+  "hipertensiva": "I10-I15"
+ },
+ "estratos": [
+  "total",
+  "sexo_M",
+  "sexo_F",
+  "faixa_<60",
+  "faixa_60-79",
+  "faixa_80+"
+ ],
+ "denominador": "results/series/populacao_uf_ano_sexo_faixa_2010_2023.csv",
+ "series": 648,
+ "linhas_painel": 108864,
+ "controle_total": {
+  "linhas_arquivo": 18878605,
+  "obitos_4causas": 4129707,
+  "data_invalida": 0,
+  "ano_diferente": 0,
+  "sexo_ignorado": 405,
+  "idade_ignorada": 2523
+ },
+ "obitos_por_causa": {
+  "cerebrovascular": 1419881,
+  "hipertensiva": 750849,
+  "insuf_cardiaca": 396526,
+  "isquemica": 1562451
+ },
+ "controle_por_uf_ano": {
+  "AC-2010": {
+   "linhas_arquivo": 3009,
+   "obitos_4causas": 530,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AC-2011": {
+   "linhas_arquivo": 3157,
+   "obitos_4causas": 610,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AC-2012": {
+   "linhas_arquivo": 3293,
+   "obitos_4causas": 567,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AC-2013": {
+   "linhas_arquivo": 3318,
+   "obitos_4causas": 619,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AC-2014": {
+   "linhas_arquivo": 3476,
+   "obitos_4causas": 646,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AC-2015": {
+   "linhas_arquivo": 3517,
+   "obitos_4causas": 760,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AC-2016": {
+   "linhas_arquivo": 3763,
+   "obitos_4causas": 728,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AC-2017": {
+   "linhas_arquivo": 3832,
+   "obitos_4causas": 757,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AC-2018": {
+   "linhas_arquivo": 4094,
+   "obitos_4causas": 818,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AC-2019": {
+   "linhas_arquivo": 4098,
+   "obitos_4causas": 825,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AC-2020": {
+   "linhas_arquivo": 4860,
+   "obitos_4causas": 682,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AC-2021": {
+   "linhas_arquivo": 5496,
+   "obitos_4causas": 754,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "AC-2022": {
+   "linhas_arquivo": 4159,
+   "obitos_4causas": 751,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AC-2023": {
+   "linhas_arquivo": 4189,
+   "obitos_4causas": 786,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AL-2010": {
+   "linhas_arquivo": 17737,
+   "obitos_4causas": 4098,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AL-2011": {
+   "linhas_arquivo": 18645,
+   "obitos_4causas": 4557,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AL-2012": {
+   "linhas_arquivo": 18376,
+   "obitos_4causas": 4569,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "AL-2013": {
+   "linhas_arquivo": 19243,
+   "obitos_4causas": 4716,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AL-2014": {
+   "linhas_arquivo": 19065,
+   "obitos_4causas": 4540,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AL-2015": {
+   "linhas_arquivo": 19756,
+   "obitos_4causas": 5068,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AL-2016": {
+   "linhas_arquivo": 20769,
+   "obitos_4causas": 5376,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 4,
+   "idade_ignorada": 0
+  },
+  "AL-2017": {
+   "linhas_arquivo": 20673,
+   "obitos_4causas": 5390,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AL-2018": {
+   "linhas_arquivo": 19411,
+   "obitos_4causas": 5107,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AL-2019": {
+   "linhas_arquivo": 20287,
+   "obitos_4causas": 5389,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AL-2020": {
+   "linhas_arquivo": 24148,
+   "obitos_4causas": 5253,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AL-2021": {
+   "linhas_arquivo": 25090,
+   "obitos_4causas": 5384,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AL-2022": {
+   "linhas_arquivo": 23122,
+   "obitos_4causas": 5865,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AL-2023": {
+   "linhas_arquivo": 21965,
+   "obitos_4causas": 5764,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AM-2010": {
+   "linhas_arquivo": 13300,
+   "obitos_4causas": 2082,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "AM-2011": {
+   "linhas_arquivo": 14227,
+   "obitos_4causas": 2219,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 4
+  },
+  "AM-2012": {
+   "linhas_arquivo": 14847,
+   "obitos_4causas": 2290,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 3
+  },
+  "AM-2013": {
+   "linhas_arquivo": 15129,
+   "obitos_4causas": 2368,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 3
+  },
+  "AM-2014": {
+   "linhas_arquivo": 15879,
+   "obitos_4causas": 2627,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 3
+  },
+  "AM-2015": {
+   "linhas_arquivo": 16675,
+   "obitos_4causas": 2773,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 4
+  },
+  "AM-2016": {
+   "linhas_arquivo": 16799,
+   "obitos_4causas": 2787,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 3
+  },
+  "AM-2017": {
+   "linhas_arquivo": 17281,
+   "obitos_4causas": 2815,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 3
+  },
+  "AM-2018": {
+   "linhas_arquivo": 17710,
+   "obitos_4causas": 2807,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "AM-2019": {
+   "linhas_arquivo": 18327,
+   "obitos_4causas": 3025,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AM-2020": {
+   "linhas_arquivo": 24765,
+   "obitos_4causas": 3198,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "AM-2021": {
+   "linhas_arquivo": 29080,
+   "obitos_4causas": 3610,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "AM-2022": {
+   "linhas_arquivo": 20155,
+   "obitos_4causas": 3559,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "AM-2023": {
+   "linhas_arquivo": 20385,
+   "obitos_4causas": 3868,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AP-2010": {
+   "linhas_arquivo": 2172,
+   "obitos_4causas": 287,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AP-2011": {
+   "linhas_arquivo": 2495,
+   "obitos_4causas": 395,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "AP-2012": {
+   "linhas_arquivo": 2601,
+   "obitos_4causas": 374,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AP-2013": {
+   "linhas_arquivo": 2680,
+   "obitos_4causas": 375,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AP-2014": {
+   "linhas_arquivo": 2852,
+   "obitos_4causas": 497,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AP-2015": {
+   "linhas_arquivo": 2946,
+   "obitos_4causas": 476,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AP-2016": {
+   "linhas_arquivo": 2995,
+   "obitos_4causas": 510,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AP-2017": {
+   "linhas_arquivo": 3158,
+   "obitos_4causas": 555,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "AP-2018": {
+   "linhas_arquivo": 3345,
+   "obitos_4causas": 607,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "AP-2019": {
+   "linhas_arquivo": 3524,
+   "obitos_4causas": 618,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AP-2020": {
+   "linhas_arquivo": 4617,
+   "obitos_4causas": 680,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AP-2021": {
+   "linhas_arquivo": 4750,
+   "obitos_4causas": 647,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AP-2022": {
+   "linhas_arquivo": 3846,
+   "obitos_4causas": 733,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "AP-2023": {
+   "linhas_arquivo": 3926,
+   "obitos_4causas": 742,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "BA-2010": {
+   "linhas_arquivo": 76337,
+   "obitos_4causas": 16341,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 23
+  },
+  "BA-2011": {
+   "linhas_arquivo": 78046,
+   "obitos_4causas": 16363,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 4,
+   "idade_ignorada": 16
+  },
+  "BA-2012": {
+   "linhas_arquivo": 80311,
+   "obitos_4causas": 16861,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 12
+  },
+  "BA-2013": {
+   "linhas_arquivo": 81423,
+   "obitos_4causas": 16960,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 4,
+   "idade_ignorada": 14
+  },
+  "BA-2014": {
+   "linhas_arquivo": 83630,
+   "obitos_4causas": 17384,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 10
+  },
+  "BA-2015": {
+   "linhas_arquivo": 87083,
+   "obitos_4causas": 17670,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 11
+  },
+  "BA-2016": {
+   "linhas_arquivo": 88094,
+   "obitos_4causas": 17410,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 9
+  },
+  "BA-2017": {
+   "linhas_arquivo": 90915,
+   "obitos_4causas": 18766,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 4
+  },
+  "BA-2018": {
+   "linhas_arquivo": 90134,
+   "obitos_4causas": 18968,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 4
+  },
+  "BA-2019": {
+   "linhas_arquivo": 93365,
+   "obitos_4causas": 19190,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 9
+  },
+  "BA-2020": {
+   "linhas_arquivo": 107194,
+   "obitos_4causas": 20941,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 5
+  },
+  "BA-2021": {
+   "linhas_arquivo": 115392,
+   "obitos_4causas": 21537,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 4
+  },
+  "BA-2022": {
+   "linhas_arquivo": 107641,
+   "obitos_4causas": 22839,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 5,
+   "idade_ignorada": 3
+  },
+  "BA-2023": {
+   "linhas_arquivo": 103081,
+   "obitos_4causas": 22747,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "CE-2010": {
+   "linhas_arquivo": 43847,
+   "obitos_4causas": 10797,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "CE-2011": {
+   "linhas_arquivo": 47886,
+   "obitos_4causas": 11786,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 6
+  },
+  "CE-2012": {
+   "linhas_arquivo": 48712,
+   "obitos_4causas": 11662,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "CE-2013": {
+   "linhas_arquivo": 51638,
+   "obitos_4causas": 11975,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 2
+  },
+  "CE-2014": {
+   "linhas_arquivo": 51950,
+   "obitos_4causas": 11939,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "CE-2015": {
+   "linhas_arquivo": 55258,
+   "obitos_4causas": 12987,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 3
+  },
+  "CE-2016": {
+   "linhas_arquivo": 54276,
+   "obitos_4causas": 12214,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 7
+  },
+  "CE-2017": {
+   "linhas_arquivo": 59263,
+   "obitos_4causas": 12970,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "CE-2018": {
+   "linhas_arquivo": 57028,
+   "obitos_4causas": 12793,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "CE-2019": {
+   "linhas_arquivo": 56580,
+   "obitos_4causas": 12842,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "CE-2020": {
+   "linhas_arquivo": 69512,
+   "obitos_4causas": 12518,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "CE-2021": {
+   "linhas_arquivo": 73683,
+   "obitos_4causas": 13073,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "CE-2022": {
+   "linhas_arquivo": 64664,
+   "obitos_4causas": 13498,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "CE-2023": {
+   "linhas_arquivo": 60635,
+   "obitos_4causas": 12463,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "DF-2010": {
+   "linhas_arquivo": 10851,
+   "obitos_4causas": 2182,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 5
+  },
+  "DF-2011": {
+   "linhas_arquivo": 11253,
+   "obitos_4causas": 2189,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 8
+  },
+  "DF-2012": {
+   "linhas_arquivo": 11308,
+   "obitos_4causas": 2221,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 4
+  },
+  "DF-2013": {
+   "linhas_arquivo": 11408,
+   "obitos_4causas": 2340,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 7
+  },
+  "DF-2014": {
+   "linhas_arquivo": 12018,
+   "obitos_4causas": 2413,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "DF-2015": {
+   "linhas_arquivo": 11975,
+   "obitos_4causas": 2384,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 3
+  },
+  "DF-2016": {
+   "linhas_arquivo": 12050,
+   "obitos_4causas": 2424,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "DF-2017": {
+   "linhas_arquivo": 12514,
+   "obitos_4causas": 2779,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "DF-2018": {
+   "linhas_arquivo": 12157,
+   "obitos_4causas": 2575,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "DF-2019": {
+   "linhas_arquivo": 12804,
+   "obitos_4causas": 2526,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "DF-2020": {
+   "linhas_arquivo": 16218,
+   "obitos_4causas": 2645,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "DF-2021": {
+   "linhas_arquivo": 19079,
+   "obitos_4causas": 2661,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "DF-2022": {
+   "linhas_arquivo": 14457,
+   "obitos_4causas": 2647,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 0
+  },
+  "DF-2023": {
+   "linhas_arquivo": 14079,
+   "obitos_4causas": 2567,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "ES-2010": {
+   "linhas_arquivo": 21205,
+   "obitos_4causas": 5636,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 5
+  },
+  "ES-2011": {
+   "linhas_arquivo": 21403,
+   "obitos_4causas": 5491,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 5
+  },
+  "ES-2012": {
+   "linhas_arquivo": 21616,
+   "obitos_4causas": 5347,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 4
+  },
+  "ES-2013": {
+   "linhas_arquivo": 21651,
+   "obitos_4causas": 5388,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "ES-2014": {
+   "linhas_arquivo": 22030,
+   "obitos_4causas": 5319,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "ES-2015": {
+   "linhas_arquivo": 22332,
+   "obitos_4causas": 5384,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "ES-2016": {
+   "linhas_arquivo": 22868,
+   "obitos_4causas": 5609,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "ES-2017": {
+   "linhas_arquivo": 24112,
+   "obitos_4causas": 5842,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 3
+  },
+  "ES-2018": {
+   "linhas_arquivo": 23500,
+   "obitos_4causas": 5681,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "ES-2019": {
+   "linhas_arquivo": 24431,
+   "obitos_4causas": 5818,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 2
+  },
+  "ES-2020": {
+   "linhas_arquivo": 29111,
+   "obitos_4causas": 5898,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 3
+  },
+  "ES-2021": {
+   "linhas_arquivo": 32801,
+   "obitos_4causas": 5960,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 2
+  },
+  "ES-2022": {
+   "linhas_arquivo": 27992,
+   "obitos_4causas": 6278,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 6,
+   "idade_ignorada": 0
+  },
+  "ES-2023": {
+   "linhas_arquivo": 27315,
+   "obitos_4causas": 6215,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "GO-2010": {
+   "linhas_arquivo": 32656,
+   "obitos_4causas": 6973,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 9
+  },
+  "GO-2011": {
+   "linhas_arquivo": 34154,
+   "obitos_4causas": 7305,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 6
+  },
+  "GO-2012": {
+   "linhas_arquivo": 36000,
+   "obitos_4causas": 8019,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "GO-2013": {
+   "linhas_arquivo": 36254,
+   "obitos_4causas": 7882,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 6
+  },
+  "GO-2014": {
+   "linhas_arquivo": 37808,
+   "obitos_4causas": 8003,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 7,
+   "idade_ignorada": 7
+  },
+  "GO-2015": {
+   "linhas_arquivo": 38854,
+   "obitos_4causas": 8206,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "GO-2016": {
+   "linhas_arquivo": 38074,
+   "obitos_4causas": 7779,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 3
+  },
+  "GO-2017": {
+   "linhas_arquivo": 39973,
+   "obitos_4causas": 8478,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 3
+  },
+  "GO-2018": {
+   "linhas_arquivo": 39507,
+   "obitos_4causas": 8364,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 3
+  },
+  "GO-2019": {
+   "linhas_arquivo": 41025,
+   "obitos_4causas": 8615,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 5
+  },
+  "GO-2020": {
+   "linhas_arquivo": 48358,
+   "obitos_4causas": 8967,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "GO-2021": {
+   "linhas_arquivo": 60712,
+   "obitos_4causas": 9872,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 3
+  },
+  "GO-2022": {
+   "linhas_arquivo": 47270,
+   "obitos_4causas": 10055,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 4
+  },
+  "GO-2023": {
+   "linhas_arquivo": 45041,
+   "obitos_4causas": 9834,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "MA-2010": {
+   "linhas_arquivo": 26091,
+   "obitos_4causas": 7495,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 3
+  },
+  "MA-2011": {
+   "linhas_arquivo": 28970,
+   "obitos_4causas": 8439,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 7
+  },
+  "MA-2012": {
+   "linhas_arquivo": 28838,
+   "obitos_4causas": 8340,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 3
+  },
+  "MA-2013": {
+   "linhas_arquivo": 30919,
+   "obitos_4causas": 8658,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "MA-2014": {
+   "linhas_arquivo": 32101,
+   "obitos_4causas": 8948,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 5,
+   "idade_ignorada": 3
+  },
+  "MA-2015": {
+   "linhas_arquivo": 33666,
+   "obitos_4causas": 9428,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 2
+  },
+  "MA-2016": {
+   "linhas_arquivo": 34362,
+   "obitos_4causas": 9642,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 4
+  },
+  "MA-2017": {
+   "linhas_arquivo": 35275,
+   "obitos_4causas": 9801,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 1
+  },
+  "MA-2018": {
+   "linhas_arquivo": 34525,
+   "obitos_4causas": 9319,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 3
+  },
+  "MA-2019": {
+   "linhas_arquivo": 35128,
+   "obitos_4causas": 9572,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 6
+  },
+  "MA-2020": {
+   "linhas_arquivo": 43271,
+   "obitos_4causas": 10099,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "MA-2021": {
+   "linhas_arquivo": 44654,
+   "obitos_4causas": 9854,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 5
+  },
+  "MA-2022": {
+   "linhas_arquivo": 39936,
+   "obitos_4causas": 10316,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "MA-2023": {
+   "linhas_arquivo": 38747,
+   "obitos_4causas": 10040,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "MG-2010": {
+   "linhas_arquivo": 120803,
+   "obitos_4causas": 27017,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 14
+  },
+  "MG-2011": {
+   "linhas_arquivo": 122653,
+   "obitos_4causas": 27312,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 4,
+   "idade_ignorada": 10
+  },
+  "MG-2012": {
+   "linhas_arquivo": 125074,
+   "obitos_4causas": 26947,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 6
+  },
+  "MG-2013": {
+   "linhas_arquivo": 125850,
+   "obitos_4causas": 26813,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 4,
+   "idade_ignorada": 5
+  },
+  "MG-2014": {
+   "linhas_arquivo": 127703,
+   "obitos_4causas": 26746,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 34,
+   "idade_ignorada": 3
+  },
+  "MG-2015": {
+   "linhas_arquivo": 131274,
+   "obitos_4causas": 26837,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 16,
+   "idade_ignorada": 2
+  },
+  "MG-2016": {
+   "linhas_arquivo": 135257,
+   "obitos_4causas": 27606,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 6,
+   "idade_ignorada": 3
+  },
+  "MG-2017": {
+   "linhas_arquivo": 138118,
+   "obitos_4causas": 28468,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "MG-2018": {
+   "linhas_arquivo": 135619,
+   "obitos_4causas": 28055,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "MG-2019": {
+   "linhas_arquivo": 141022,
+   "obitos_4causas": 28878,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "MG-2020": {
+   "linhas_arquivo": 152128,
+   "obitos_4causas": 29323,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 4,
+   "idade_ignorada": 0
+  },
+  "MG-2021": {
+   "linhas_arquivo": 190085,
+   "obitos_4causas": 30822,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "MG-2022": {
+   "linhas_arquivo": 162615,
+   "obitos_4causas": 31888,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 3
+  },
+  "MG-2023": {
+   "linhas_arquivo": 157603,
+   "obitos_4causas": 30673,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 2
+  },
+  "MS-2010": {
+   "linhas_arquivo": 14471,
+   "obitos_4causas": 3793,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "MS-2011": {
+   "linhas_arquivo": 14291,
+   "obitos_4causas": 3719,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "MS-2012": {
+   "linhas_arquivo": 14634,
+   "obitos_4causas": 3619,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "MS-2013": {
+   "linhas_arquivo": 14921,
+   "obitos_4causas": 3888,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "MS-2014": {
+   "linhas_arquivo": 15063,
+   "obitos_4causas": 3868,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "MS-2015": {
+   "linhas_arquivo": 15457,
+   "obitos_4causas": 4010,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "MS-2016": {
+   "linhas_arquivo": 16749,
+   "obitos_4causas": 4272,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 2
+  },
+  "MS-2017": {
+   "linhas_arquivo": 15954,
+   "obitos_4causas": 3929,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "MS-2018": {
+   "linhas_arquivo": 16600,
+   "obitos_4causas": 4228,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "MS-2019": {
+   "linhas_arquivo": 16815,
+   "obitos_4causas": 4167,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "MS-2020": {
+   "linhas_arquivo": 19051,
+   "obitos_4causas": 4319,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "MS-2021": {
+   "linhas_arquivo": 25049,
+   "obitos_4causas": 4586,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "MS-2022": {
+   "linhas_arquivo": 20434,
+   "obitos_4causas": 4679,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 3
+  },
+  "MS-2023": {
+   "linhas_arquivo": 19638,
+   "obitos_4causas": 4693,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "MT-2010": {
+   "linhas_arquivo": 14986,
+   "obitos_4causas": 3423,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "MT-2011": {
+   "linhas_arquivo": 15239,
+   "obitos_4causas": 3301,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 4
+  },
+  "MT-2012": {
+   "linhas_arquivo": 15901,
+   "obitos_4causas": 3284,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 4
+  },
+  "MT-2013": {
+   "linhas_arquivo": 16137,
+   "obitos_4causas": 3326,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 1
+  },
+  "MT-2014": {
+   "linhas_arquivo": 16969,
+   "obitos_4causas": 3360,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "MT-2015": {
+   "linhas_arquivo": 17095,
+   "obitos_4causas": 3368,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "MT-2016": {
+   "linhas_arquivo": 17535,
+   "obitos_4causas": 3565,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "MT-2017": {
+   "linhas_arquivo": 17709,
+   "obitos_4causas": 3604,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "MT-2018": {
+   "linhas_arquivo": 18205,
+   "obitos_4causas": 3717,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "MT-2019": {
+   "linhas_arquivo": 18341,
+   "obitos_4causas": 3750,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "MT-2020": {
+   "linhas_arquivo": 23397,
+   "obitos_4causas": 3911,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "MT-2021": {
+   "linhas_arquivo": 28623,
+   "obitos_4causas": 4060,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "MT-2022": {
+   "linhas_arquivo": 21731,
+   "obitos_4causas": 4178,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "MT-2023": {
+   "linhas_arquivo": 21790,
+   "obitos_4causas": 4463,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "PA-2010": {
+   "linhas_arquivo": 31600,
+   "obitos_4causas": 6103,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 5
+  },
+  "PA-2011": {
+   "linhas_arquivo": 32638,
+   "obitos_4causas": 6537,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 5
+  },
+  "PA-2012": {
+   "linhas_arquivo": 33898,
+   "obitos_4causas": 6848,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 13
+  },
+  "PA-2013": {
+   "linhas_arquivo": 34150,
+   "obitos_4causas": 6964,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 4,
+   "idade_ignorada": 15
+  },
+  "PA-2014": {
+   "linhas_arquivo": 35575,
+   "obitos_4causas": 7278,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 13
+  },
+  "PA-2015": {
+   "linhas_arquivo": 37365,
+   "obitos_4causas": 7789,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 16
+  },
+  "PA-2016": {
+   "linhas_arquivo": 38557,
+   "obitos_4causas": 8001,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 8
+  },
+  "PA-2017": {
+   "linhas_arquivo": 39980,
+   "obitos_4causas": 8258,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 17
+  },
+  "PA-2018": {
+   "linhas_arquivo": 40513,
+   "obitos_4causas": 8446,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 12
+  },
+  "PA-2019": {
+   "linhas_arquivo": 40599,
+   "obitos_4causas": 8543,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 17
+  },
+  "PA-2020": {
+   "linhas_arquivo": 51643,
+   "obitos_4causas": 9062,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 14
+  },
+  "PA-2021": {
+   "linhas_arquivo": 52166,
+   "obitos_4causas": 9025,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 12
+  },
+  "PA-2022": {
+   "linhas_arquivo": 45499,
+   "obitos_4causas": 9161,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 6
+  },
+  "PA-2023": {
+   "linhas_arquivo": 43780,
+   "obitos_4causas": 9466,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 5
+  },
+  "PB-2010": {
+   "linhas_arquivo": 23407,
+   "obitos_4causas": 6417,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "PB-2011": {
+   "linhas_arquivo": 24579,
+   "obitos_4causas": 6700,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 2
+  },
+  "PB-2012": {
+   "linhas_arquivo": 25168,
+   "obitos_4causas": 6918,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "PB-2013": {
+   "linhas_arquivo": 25926,
+   "obitos_4causas": 6876,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 4,
+   "idade_ignorada": 2
+  },
+  "PB-2014": {
+   "linhas_arquivo": 25240,
+   "obitos_4causas": 6583,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "PB-2015": {
+   "linhas_arquivo": 26422,
+   "obitos_4causas": 6581,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "PB-2016": {
+   "linhas_arquivo": 28041,
+   "obitos_4causas": 7040,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "PB-2017": {
+   "linhas_arquivo": 26975,
+   "obitos_4causas": 6715,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "PB-2018": {
+   "linhas_arquivo": 26644,
+   "obitos_4causas": 6605,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "PB-2019": {
+   "linhas_arquivo": 27378,
+   "obitos_4causas": 6615,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "PB-2020": {
+   "linhas_arquivo": 31107,
+   "obitos_4causas": 6589,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "PB-2021": {
+   "linhas_arquivo": 34678,
+   "obitos_4causas": 7032,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 1
+  },
+  "PB-2022": {
+   "linhas_arquivo": 32405,
+   "obitos_4causas": 7362,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "PB-2023": {
+   "linhas_arquivo": 28773,
+   "obitos_4causas": 6773,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "PE-2010": {
+   "linhas_arquivo": 54570,
+   "obitos_4causas": 14456,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 7,
+   "idade_ignorada": 10
+  },
+  "PE-2011": {
+   "linhas_arquivo": 57219,
+   "obitos_4causas": 14927,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 11
+  },
+  "PE-2012": {
+   "linhas_arquivo": 57132,
+   "obitos_4causas": 14764,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 9,
+   "idade_ignorada": 17
+  },
+  "PE-2013": {
+   "linhas_arquivo": 58209,
+   "obitos_4causas": 14382,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 9
+  },
+  "PE-2014": {
+   "linhas_arquivo": 57823,
+   "obitos_4causas": 14189,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 11
+  },
+  "PE-2015": {
+   "linhas_arquivo": 62556,
+   "obitos_4causas": 15002,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 4,
+   "idade_ignorada": 10
+  },
+  "PE-2016": {
+   "linhas_arquivo": 66928,
+   "obitos_4causas": 15697,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 4,
+   "idade_ignorada": 10
+  },
+  "PE-2017": {
+   "linhas_arquivo": 64364,
+   "obitos_4causas": 15262,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 11
+  },
+  "PE-2018": {
+   "linhas_arquivo": 62011,
+   "obitos_4causas": 14438,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 9
+  },
+  "PE-2019": {
+   "linhas_arquivo": 64295,
+   "obitos_4causas": 15025,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 14
+  },
+  "PE-2020": {
+   "linhas_arquivo": 76574,
+   "obitos_4causas": 14473,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 8
+  },
+  "PE-2021": {
+   "linhas_arquivo": 80717,
+   "obitos_4causas": 14836,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 14
+  },
+  "PE-2022": {
+   "linhas_arquivo": 72011,
+   "obitos_4causas": 14571,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 14
+  },
+  "PE-2023": {
+   "linhas_arquivo": 68527,
+   "obitos_4causas": 15151,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 11
+  },
+  "PI-2010": {
+   "linhas_arquivo": 15614,
+   "obitos_4causas": 5098,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "PI-2011": {
+   "linhas_arquivo": 17052,
+   "obitos_4causas": 5465,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "PI-2012": {
+   "linhas_arquivo": 17449,
+   "obitos_4causas": 5499,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "PI-2013": {
+   "linhas_arquivo": 17985,
+   "obitos_4causas": 5586,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "PI-2014": {
+   "linhas_arquivo": 18565,
+   "obitos_4causas": 5536,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "PI-2015": {
+   "linhas_arquivo": 19366,
+   "obitos_4causas": 5929,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 1
+  },
+  "PI-2016": {
+   "linhas_arquivo": 19187,
+   "obitos_4causas": 5656,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "PI-2017": {
+   "linhas_arquivo": 19850,
+   "obitos_4causas": 5860,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "PI-2018": {
+   "linhas_arquivo": 19983,
+   "obitos_4causas": 5689,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "PI-2019": {
+   "linhas_arquivo": 20528,
+   "obitos_4causas": 5772,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "PI-2020": {
+   "linhas_arquivo": 23646,
+   "obitos_4causas": 6149,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "PI-2021": {
+   "linhas_arquivo": 26212,
+   "obitos_4causas": 6104,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 1
+  },
+  "PI-2022": {
+   "linhas_arquivo": 24343,
+   "obitos_4causas": 6508,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "PI-2023": {
+   "linhas_arquivo": 22529,
+   "obitos_4causas": 5999,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 1
+  },
+  "PR-2010": {
+   "linhas_arquivo": 66969,
+   "obitos_4causas": 16678,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 10
+  },
+  "PR-2011": {
+   "linhas_arquivo": 68598,
+   "obitos_4causas": 17027,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 8
+  },
+  "PR-2012": {
+   "linhas_arquivo": 68637,
+   "obitos_4causas": 16638,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 7
+  },
+  "PR-2013": {
+   "linhas_arquivo": 69930,
+   "obitos_4causas": 16986,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 6
+  },
+  "PR-2014": {
+   "linhas_arquivo": 69348,
+   "obitos_4causas": 16996,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 5
+  },
+  "PR-2015": {
+   "linhas_arquivo": 70839,
+   "obitos_4causas": 17196,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 5
+  },
+  "PR-2016": {
+   "linhas_arquivo": 74740,
+   "obitos_4causas": 17967,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 4
+  },
+  "PR-2017": {
+   "linhas_arquivo": 71633,
+   "obitos_4causas": 16998,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "PR-2018": {
+   "linhas_arquivo": 73848,
+   "obitos_4causas": 17084,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 3
+  },
+  "PR-2019": {
+   "linhas_arquivo": 74566,
+   "obitos_4causas": 16908,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "PR-2020": {
+   "linhas_arquivo": 82573,
+   "obitos_4causas": 17012,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "PR-2021": {
+   "linhas_arquivo": 112606,
+   "obitos_4causas": 18555,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 5
+  },
+  "PR-2022": {
+   "linhas_arquivo": 89808,
+   "obitos_4causas": 19590,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 3
+  },
+  "PR-2023": {
+   "linhas_arquivo": 83465,
+   "obitos_4causas": 18194,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "RJ-2010": {
+   "linhas_arquivo": 127536,
+   "obitos_4causas": 30946,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 105
+  },
+  "RJ-2011": {
+   "linhas_arquivo": 127095,
+   "obitos_4causas": 30491,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 5,
+   "idade_ignorada": 105
+  },
+  "RJ-2012": {
+   "linhas_arquivo": 126261,
+   "obitos_4causas": 30344,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 76
+  },
+  "RJ-2013": {
+   "linhas_arquivo": 130032,
+   "obitos_4causas": 30685,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 84
+  },
+  "RJ-2014": {
+   "linhas_arquivo": 131044,
+   "obitos_4causas": 29256,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 7,
+   "idade_ignorada": 98
+  },
+  "RJ-2015": {
+   "linhas_arquivo": 132714,
+   "obitos_4causas": 29676,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 5,
+   "idade_ignorada": 75
+  },
+  "RJ-2016": {
+   "linhas_arquivo": 141089,
+   "obitos_4causas": 32287,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 98
+  },
+  "RJ-2017": {
+   "linhas_arquivo": 136709,
+   "obitos_4causas": 31003,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 39
+  },
+  "RJ-2018": {
+   "linhas_arquivo": 140706,
+   "obitos_4causas": 31476,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 54
+  },
+  "RJ-2019": {
+   "linhas_arquivo": 144600,
+   "obitos_4causas": 32211,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 29
+  },
+  "RJ-2020": {
+   "linhas_arquivo": 172185,
+   "obitos_4causas": 31766,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 4,
+   "idade_ignorada": 30
+  },
+  "RJ-2021": {
+   "linhas_arquivo": 189232,
+   "obitos_4causas": 33258,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 4,
+   "idade_ignorada": 24
+  },
+  "RJ-2022": {
+   "linhas_arquivo": 150806,
+   "obitos_4causas": 32303,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 25
+  },
+  "RJ-2023": {
+   "linhas_arquivo": 145148,
+   "obitos_4causas": 31261,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 4,
+   "idade_ignorada": 23
+  },
+  "RN-2010": {
+   "linhas_arquivo": 16090,
+   "obitos_4causas": 4222,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "RN-2011": {
+   "linhas_arquivo": 17802,
+   "obitos_4causas": 4597,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 4
+  },
+  "RN-2012": {
+   "linhas_arquivo": 17923,
+   "obitos_4causas": 4581,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "RN-2013": {
+   "linhas_arquivo": 18921,
+   "obitos_4causas": 4681,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RN-2014": {
+   "linhas_arquivo": 19137,
+   "obitos_4causas": 4592,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RN-2015": {
+   "linhas_arquivo": 20153,
+   "obitos_4causas": 4843,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RN-2016": {
+   "linhas_arquivo": 21922,
+   "obitos_4causas": 5077,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "RN-2017": {
+   "linhas_arquivo": 21409,
+   "obitos_4causas": 4798,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RN-2018": {
+   "linhas_arquivo": 21209,
+   "obitos_4causas": 4916,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "RN-2019": {
+   "linhas_arquivo": 21767,
+   "obitos_4causas": 5324,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "RN-2020": {
+   "linhas_arquivo": 24674,
+   "obitos_4causas": 5328,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RN-2021": {
+   "linhas_arquivo": 26771,
+   "obitos_4causas": 5304,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RN-2022": {
+   "linhas_arquivo": 24219,
+   "obitos_4causas": 5739,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "RN-2023": {
+   "linhas_arquivo": 22302,
+   "obitos_4causas": 5250,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 2
+  },
+  "RO-2010": {
+   "linhas_arquivo": 7225,
+   "obitos_4causas": 1505,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 4
+  },
+  "RO-2011": {
+   "linhas_arquivo": 7014,
+   "obitos_4causas": 1477,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 2
+  },
+  "RO-2012": {
+   "linhas_arquivo": 7602,
+   "obitos_4causas": 1605,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 2
+  },
+  "RO-2013": {
+   "linhas_arquivo": 7500,
+   "obitos_4causas": 1638,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 2
+  },
+  "RO-2014": {
+   "linhas_arquivo": 7655,
+   "obitos_4causas": 1598,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "RO-2015": {
+   "linhas_arquivo": 7948,
+   "obitos_4causas": 1696,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "RO-2016": {
+   "linhas_arquivo": 8344,
+   "obitos_4causas": 1692,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "RO-2017": {
+   "linhas_arquivo": 8219,
+   "obitos_4causas": 1724,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "RO-2018": {
+   "linhas_arquivo": 8165,
+   "obitos_4causas": 1795,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "RO-2019": {
+   "linhas_arquivo": 8338,
+   "obitos_4causas": 1691,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "RO-2020": {
+   "linhas_arquivo": 10278,
+   "obitos_4causas": 1795,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "RO-2021": {
+   "linhas_arquivo": 14042,
+   "obitos_4causas": 1939,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RO-2022": {
+   "linhas_arquivo": 10277,
+   "obitos_4causas": 1950,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RO-2023": {
+   "linhas_arquivo": 9974,
+   "obitos_4causas": 2020,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RR-2010": {
+   "linhas_arquivo": 1640,
+   "obitos_4causas": 291,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 5
+  },
+  "RR-2011": {
+   "linhas_arquivo": 1599,
+   "obitos_4causas": 336,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "RR-2012": {
+   "linhas_arquivo": 1783,
+   "obitos_4causas": 313,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "RR-2013": {
+   "linhas_arquivo": 1947,
+   "obitos_4causas": 330,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "RR-2014": {
+   "linhas_arquivo": 1954,
+   "obitos_4causas": 341,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RR-2015": {
+   "linhas_arquivo": 2091,
+   "obitos_4causas": 342,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RR-2016": {
+   "linhas_arquivo": 2157,
+   "obitos_4causas": 346,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "RR-2017": {
+   "linhas_arquivo": 2461,
+   "obitos_4causas": 418,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "RR-2018": {
+   "linhas_arquivo": 2787,
+   "obitos_4causas": 494,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "RR-2019": {
+   "linhas_arquivo": 2779,
+   "obitos_4causas": 501,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RR-2020": {
+   "linhas_arquivo": 3580,
+   "obitos_4causas": 526,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RR-2021": {
+   "linhas_arquivo": 4306,
+   "obitos_4causas": 545,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "RR-2022": {
+   "linhas_arquivo": 3246,
+   "obitos_4causas": 590,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RR-2023": {
+   "linhas_arquivo": 3311,
+   "obitos_4causas": 591,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RS-2010": {
+   "linhas_arquivo": 77985,
+   "obitos_4causas": 20011,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RS-2011": {
+   "linhas_arquivo": 80148,
+   "obitos_4causas": 20228,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 4
+  },
+  "RS-2012": {
+   "linhas_arquivo": 79456,
+   "obitos_4causas": 19108,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 4
+  },
+  "RS-2013": {
+   "linhas_arquivo": 83016,
+   "obitos_4causas": 19812,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "RS-2014": {
+   "linhas_arquivo": 82166,
+   "obitos_4causas": 19408,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 2
+  },
+  "RS-2015": {
+   "linhas_arquivo": 82349,
+   "obitos_4causas": 19070,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RS-2016": {
+   "linhas_arquivo": 87583,
+   "obitos_4causas": 20473,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RS-2017": {
+   "linhas_arquivo": 86241,
+   "obitos_4causas": 19306,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "RS-2018": {
+   "linhas_arquivo": 88618,
+   "obitos_4causas": 19499,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 16,
+   "idade_ignorada": 1
+  },
+  "RS-2019": {
+   "linhas_arquivo": 89238,
+   "obitos_4causas": 18910,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RS-2020": {
+   "linhas_arquivo": 92791,
+   "obitos_4causas": 17929,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RS-2021": {
+   "linhas_arquivo": 117722,
+   "obitos_4causas": 19776,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 4,
+   "idade_ignorada": 1
+  },
+  "RS-2022": {
+   "linhas_arquivo": 104096,
+   "obitos_4causas": 21524,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "RS-2023": {
+   "linhas_arquivo": 93516,
+   "obitos_4causas": 19467,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "SC-2010": {
+   "linhas_arquivo": 34474,
+   "obitos_4causas": 8284,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SC-2011": {
+   "linhas_arquivo": 35912,
+   "obitos_4causas": 8699,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "SC-2012": {
+   "linhas_arquivo": 35435,
+   "obitos_4causas": 8356,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "SC-2013": {
+   "linhas_arquivo": 36285,
+   "obitos_4causas": 8469,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 1
+  },
+  "SC-2014": {
+   "linhas_arquivo": 37000,
+   "obitos_4causas": 8530,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SC-2015": {
+   "linhas_arquivo": 37984,
+   "obitos_4causas": 8686,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "SC-2016": {
+   "linhas_arquivo": 40270,
+   "obitos_4causas": 9487,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "SC-2017": {
+   "linhas_arquivo": 39919,
+   "obitos_4causas": 8856,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SC-2018": {
+   "linhas_arquivo": 41268,
+   "obitos_4causas": 9141,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SC-2019": {
+   "linhas_arquivo": 42282,
+   "obitos_4causas": 9149,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 1
+  },
+  "SC-2020": {
+   "linhas_arquivo": 46444,
+   "obitos_4causas": 9169,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "SC-2021": {
+   "linhas_arquivo": 59898,
+   "obitos_4causas": 10309,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SC-2022": {
+   "linhas_arquivo": 51317,
+   "obitos_4causas": 10799,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SC-2023": {
+   "linhas_arquivo": 48589,
+   "obitos_4causas": 10477,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "SE-2010": {
+   "linhas_arquivo": 10942,
+   "obitos_4causas": 2666,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SE-2011": {
+   "linhas_arquivo": 11397,
+   "obitos_4causas": 2598,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SE-2012": {
+   "linhas_arquivo": 11837,
+   "obitos_4causas": 2597,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SE-2013": {
+   "linhas_arquivo": 12151,
+   "obitos_4causas": 2658,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SE-2014": {
+   "linhas_arquivo": 12237,
+   "obitos_4causas": 2650,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SE-2015": {
+   "linhas_arquivo": 13453,
+   "obitos_4causas": 2831,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SE-2016": {
+   "linhas_arquivo": 13516,
+   "obitos_4causas": 2776,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 0
+  },
+  "SE-2017": {
+   "linhas_arquivo": 13321,
+   "obitos_4causas": 2709,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SE-2018": {
+   "linhas_arquivo": 13024,
+   "obitos_4causas": 2638,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SE-2019": {
+   "linhas_arquivo": 13473,
+   "obitos_4causas": 2618,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SE-2020": {
+   "linhas_arquivo": 15793,
+   "obitos_4causas": 2715,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SE-2021": {
+   "linhas_arquivo": 16675,
+   "obitos_4causas": 2881,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SE-2022": {
+   "linhas_arquivo": 14791,
+   "obitos_4causas": 2930,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SE-2023": {
+   "linhas_arquivo": 14087,
+   "obitos_4causas": 2858,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "SP-2010": {
+   "linhas_arquivo": 264951,
+   "obitos_4causas": 63191,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 66
+  },
+  "SP-2011": {
+   "linhas_arquivo": 270367,
+   "obitos_4causas": 64140,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 71
+  },
+  "SP-2012": {
+   "linhas_arquivo": 270432,
+   "obitos_4causas": 63164,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 66
+  },
+  "SP-2013": {
+   "linhas_arquivo": 276980,
+   "obitos_4causas": 64734,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 79
+  },
+  "SP-2014": {
+   "linhas_arquivo": 281624,
+   "obitos_4causas": 64671,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 69
+  },
+  "SP-2015": {
+   "linhas_arquivo": 287645,
+   "obitos_4causas": 66270,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 6,
+   "idade_ignorada": 90
+  },
+  "SP-2016": {
+   "linhas_arquivo": 296359,
+   "obitos_4causas": 69074,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 5,
+   "idade_ignorada": 61
+  },
+  "SP-2017": {
+   "linhas_arquivo": 294753,
+   "obitos_4causas": 68049,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 5,
+   "idade_ignorada": 59
+  },
+  "SP-2018": {
+   "linhas_arquivo": 298313,
+   "obitos_4causas": 67710,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 1,
+   "idade_ignorada": 42
+  },
+  "SP-2019": {
+   "linhas_arquivo": 306190,
+   "obitos_4causas": 69027,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 41
+  },
+  "SP-2020": {
+   "linhas_arquivo": 349635,
+   "obitos_4causas": 68296,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 5,
+   "idade_ignorada": 28
+  },
+  "SP-2021": {
+   "linhas_arquivo": 431616,
+   "obitos_4causas": 74001,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 4,
+   "idade_ignorada": 33
+  },
+  "SP-2022": {
+   "linhas_arquivo": 354056,
+   "obitos_4causas": 76230,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 3,
+   "idade_ignorada": 29
+  },
+  "SP-2023": {
+   "linhas_arquivo": 334303,
+   "obitos_4causas": 72822,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 23
+  },
+  "TO-2010": {
+   "linhas_arquivo": 6479,
+   "obitos_4causas": 1765,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "TO-2011": {
+   "linhas_arquivo": 6659,
+   "obitos_4causas": 1815,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "TO-2012": {
+   "linhas_arquivo": 6642,
+   "obitos_4causas": 1750,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "TO-2013": {
+   "linhas_arquivo": 6871,
+   "obitos_4causas": 1851,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "TO-2014": {
+   "linhas_arquivo": 7127,
+   "obitos_4causas": 1846,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "TO-2015": {
+   "linhas_arquivo": 7402,
+   "obitos_4causas": 1843,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "TO-2016": {
+   "linhas_arquivo": 7490,
+   "obitos_4causas": 2020,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "TO-2017": {
+   "linhas_arquivo": 8052,
+   "obitos_4causas": 2159,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  },
+  "TO-2018": {
+   "linhas_arquivo": 7795,
+   "obitos_4causas": 1942,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "TO-2019": {
+   "linhas_arquivo": 8021,
+   "obitos_4causas": 1990,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 2,
+   "idade_ignorada": 0
+  },
+  "TO-2020": {
+   "linhas_arquivo": 9271,
+   "obitos_4causas": 2077,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "TO-2021": {
+   "linhas_arquivo": 11514,
+   "obitos_4causas": 2223,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "TO-2022": {
+   "linhas_arquivo": 9370,
+   "obitos_4causas": 2244,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 0
+  },
+  "TO-2023": {
+   "linhas_arquivo": 8912,
+   "obitos_4causas": 2189,
+   "data_invalida": 0,
+   "ano_diferente": 0,
+   "sexo_ignorado": 0,
+   "idade_ignorada": 1
+  }
+ }
+}
