@@ -147,7 +147,11 @@ def main() -> int:
     palavras = palavras_m + palavras_t
     src_t.write_text(titulo.replace("PALAVRASTOTAL", f"{palavras:,}"), encoding="utf-8")
     pandoc(src_t, SAIDA / "title_page_abc.docx")
-    for nome in ("manuscript_abc", "supplement_abc", "title_page_abc", "cover_letter_abc"):
+    # checklist RECORD: arquivo à parte, fora da contagem de palavras
+    subprocess.run(["pandoc", "checklist_record_abc.md", "-o",
+                    str(SAIDA / "checklist_record_abc.docx")], check=True)
+    for nome in ("manuscript_abc", "supplement_abc", "title_page_abc", "cover_letter_abc",
+                 "checklist_record_abc"):
         limpar_tipografia(SAIDA / f"{nome}.docx")
 
     visuais = tabelas + figuras

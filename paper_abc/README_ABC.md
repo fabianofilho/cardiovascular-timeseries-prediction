@@ -51,7 +51,11 @@ travessões, meias-riscas e aspas tipográficas por hífen e aspas retas.
       resumo; por que a ABC: leitores que planejam o pico de inverno e continuidade de Sharovsky
       2002 e das Estatísticas Cardiovasculares 2020, ambos na ABC. Falta a data e o aval de todos.
 - [x] Suplementar com Table S1 etc. (12/12, arquivo separado)
-- [ ] Checklist de relato (STROBE ou TRIPOD+AI) citado no texto
+- [x] Checklist de relato citado no texto (13/12): RECORD, extensão do STROBE para dados de rotina,
+      em `checklist_record_abc.md`, gerado como `checklist_record_abc.docx`. TRIPOD+AI ficou de fora
+      (a escolha está explicada no PR). Para fechar os itens, o resumo ganhou o desenho e o nome do SIM,
+      os Dados dizem que nenhum registro foi excluído e os Métodos citam o RECORD. A frase da
+      variância HAC foi para o suplementar e a mediana saiu, para caber.
 - [x] Contagem eletrônica de palavras incluindo tudo (12/12): `python build_docx.py` conta e sai com
       erro acima do limite. Depois dos cortes aprovados e das Declarações irem ao formulário (12/12), contando título e
       autores: **4.898 palavras**, folga de 102; Introdução com 326 (limite 350).
