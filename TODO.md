@@ -19,7 +19,7 @@ Previsão de mortalidade cardiovascular (SIM/DataSUS, CID I). A v1 (SP, 168 mese
 
 ### EM PROGRESSO (parado aqui, para retomar)
 - [ ] **paper_v1b no ABC Cardiol**: fechar a lista "Falta" de `paper_abc/README_ABC.md` (existe só na branch `abc-cardiol`, PR #44, ainda não mergeado em main), mandar aos coautores em .docx e submeter. Na branch, restam, entre outros, a Ilustração Central, o formulário obrigatório e os ORCID de Isa, Victor e Alexandre (lido em 15/12/2026, não reconferido).
-  - **Como retomar:** `cd ~/Projetos/cardiovascular-timeseries-prediction && git switch abc-cardiol && sed -n 1,80p paper_abc/README_ABC.md`
+  - **Como retomar:** na raiz do repositório, `git switch abc-cardiol && sed -n 1,80p paper_abc/README_ABC.md`
 
 ### PROXIMOS PASSOS NA ORDEM
 - [ ] **Identificar a pessoa na SES-SP** (vigilância de óbitos/DCNT) e fazer o primeiro contato. Fonte: `docs/plano_v2_escopo_ampliado.md` e decisão de 12/12/2026.
