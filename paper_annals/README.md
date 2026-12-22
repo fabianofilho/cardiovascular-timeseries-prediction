@@ -7,7 +7,10 @@ fontes em `revista.md`.
     cd paper_annals && tectonic -X compile manuscript.tex --outdir ../build_annals
 
 As tabelas e o `.bib` são os de `paper_abc/`. `tests/test_annals.py` garante que o corpo só difere do
-ABC na frase nova das Limitações.
+ABC na frase nova das Limitações e nas trocas de `revisao_linguagem.json`.
+
+`revisao_linguagem.md` traz o antes e depois da passada de registro científico (47 trocas), que espera a
+conferência do Fabiano.
 
 ## Decisões do Fabiano em 22/12/2026
 - Revista: Annals of Epidemiology, pelo acordo da CAPES. Substitui o ABC Cardiol (12/12), que fica em `paper_abc/`.

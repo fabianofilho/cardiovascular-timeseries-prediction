@@ -7,16 +7,16 @@
 
 | Exigência | Valor | Situação em 22/12 | Fonte |
 |---|---|---|---|
-| Palavras no texto | até 3.000; o guia não diz o que conta | 2.751, da Introdução às Conclusões, sem tabelas, legendas e notas | [1] |
-| Abstract | até 200, com Purpose, Methods, Results, Conclusions | 194 | [1] |
+| Palavras no texto | até 3.000; o guia não diz o que conta | 2.801, da Introdução às Conclusões, sem tabelas, legendas e notas | [1] |
+| Abstract | até 200, com Purpose, Methods, Results, Conclusions | 199 | [1] |
 | Tabelas e figuras | até 6 | 5 tabelas e 1 figura | [1] |
 | Palavras-chave | 3 a 10, evitar termos com "and" ou "of" | 6 | [1] |
-| Highlights (incentivado) | 3 a 5 itens, até 85 caracteres, arquivo próprio | 5, o maior com 77 | [1] |
+| Highlights (incentivado) | 3 a 5 itens, até 85 caracteres, arquivo próprio | 5, o maior com 78 | [1] |
 | Referências | número entre colchetes; na submissão vale qualquer estilo consistente | 34, NLM com colchetes | [1] |
 | Lista de abreviaturas | obrigatória | na primeira página | [1] |
 | Página de título | nomes, afiliação com letra sobrescrita e endereço, e-mail do correspondente; sem agradecimentos | feita | [1] |
 | Revisão | autores visíveis para os revisores (single anonymized) | texto identificado | [1] |
-| Carta | menos de uma página, sem financiamento, declarações nem revisores sugeridos | 272 palavras | [1] |
+| Carta | menos de uma página, sem financiamento, declarações nem revisores sugeridos | 266 palavras | [1] |
 | Declarações | conflitos (declarations tool da Elsevier), financiamento e papel do financiador, uso de IA, dados | no fim do manuscrito; o declarations tool é na submissão | [1] |
 | Figuras | também em arquivo separado | gerar na submissão | [1] |
 | Custo | assinatura: sem taxa; acesso aberto: US$ 3.490 | zero se a CAPES aprovar | [2] |

@@ -25,9 +25,15 @@ def frases(tex: str) -> set[str]:
     return {" ".join(f.split()) for f in re.split(r"(?<=[.?])\s+", corpo) if f.strip()}
 
 
-def test_o_corpo_so_difere_do_abc_na_limitacao_do_sim():
-    assert frases(MS) - frases(ABC) == SO_NA_ANNALS
-    assert frases(ABC) - frases(MS) == set()
+def test_o_corpo_so_difere_do_abc_na_limitacao_do_sim_e_na_revisao_de_linguagem():
+    """Desfazendo as trocas registradas, sobra o texto do ABC mais a frase do SIM."""
+    pares = json.loads((RAIZ / "paper_annals/revisao_linguagem.json").read_text("utf-8"))
+    tex = MS
+    for secao, antes, depois in pares["manuscript.tex"]:
+        tex, n = re.subn(r"\s+".join(map(re.escape, depois.split())), lambda _: antes, tex)
+        assert n == 1, depois
+    assert frases(tex) - frases(ABC) == SO_NA_ANNALS
+    assert frases(ABC) - frases(tex) == set()
 
 
 def test_todo_ref_tem_label_e_nada_sumiu_na_mudanca_para_o_suplementar():
