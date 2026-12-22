@@ -48,7 +48,9 @@ travessões, meias-riscas e aspas tipográficas por hífen e aspas retas.
 - [x] Tabelas editáveis, título acima e fonte abaixo, siglas em ordem alfabética nas notas (13/12):
       build_tables.py gera nota, siglas e fonte (SIM/DATASUS; INMET nas de temperatura); notas
       enxugadas e títulos resumidos só na página de título para caber em 5.000 palavras
-- [ ] Ilustração Central (obrigatória)
+- [ ] Ilustração Central (obrigatória): **rascunho** de 21/12/2026 em `figures/ilustracao_central.png`
+      (600 dpi) e `.pdf`, gerado por `build_ilustracao_central.py`; falta a aprovação do Fabiano e dos
+      coautores. Se ela conta no limite de 8 tabelas e figuras: `[NÃO VERIFICADO]`, a norma não diz.
 - [x] Página de título separada e documento principal anônimo (12/12): `title_page_abc.tex` gera
       `title_page_abc.docx` com títulos, autores, afiliação, correspondência, total de palavras e
       agradecimentos; o manuscrito sai do ramo BLIND, sem autores nem agradecimentos (conferido:
