@@ -16,6 +16,10 @@ pelo Fabiano em 22/12/2026.
 - Revista: Annals of Epidemiology, pelo acordo da CAPES. Substitui o ABC Cardiol (12/12), que fica em `paper_abc/`.
 - Avisar os três coautores juntos, com a versão pronta. Substitui a decisão de 21/12, de esperar Isa e Victor antes do Alexandre.
 - Incluir nas Limitações que o SIM consolida os óbitos com atraso.
+- Cobrar os coautores que não responderem em 05/01/2027.
+- Figura 1: o rótulo da área cinza passa a "36 target months", como na legenda. Trocado depois do envio.
+- Merge na main só depois da aprovação dos três.
+- Tirar do repositório público os e-mails de Isa e Victor, mantendo os nomes. Continuam no histórico do Git.
 
 ## Escolhas técnicas, a confirmar com ele
 - Foram ao suplementar a figura do sMAPE com intervalos, que repete a Tabela 1, e a tabela da temperatura, que é análise secundária.
@@ -31,8 +35,8 @@ pelo Fabiano em 22/12/2026.
 - [x] Revista na lista oficial do acordo CAPES-Elsevier: conferida em 22/12/2026 (ver `revista.md`)
 - [ ] Cobrança por página extra ou cor impressa: o guia só diz que a cor online é incluída e não cita taxa; confirmar com a revista só se ela cobrar
 - [ ] Confirmar com os coautores se "research group" está certo ou se a bolsa foi de um ou dois autores, junto com as contribuições
-- [ ] Avisar os três da frase nova do financiamento, junto com as correções que pedirem
+- [ ] Avisar os três da frase nova do financiamento e do rótulo da Figura 1, junto com as correções que pedirem
 - [x] Figura 1 em arquivo separado: `Figure_1.tex`, que gera `../build_annals/Figure_1.pdf`
-- [ ] Antes de submeter: levar a branch à main, porque o artigo diz que todo o código está no repositório e o pareamento de histórico (`scripts/compara_historico.py`) só existe na `abc-cardiol`; há conflito só em `TODO.md`
+- [ ] Com o ok dos três: push, merge do PR #44 na main (ok do Fabiano) e só então submeter, porque o artigo diz que o código está no repositório e `scripts/compara_historico.py` só existe na `abc-cardiol`. O conflito do `TODO.md` já foi resolvido na branch
 - [ ] Data na carta, no dia da submissão, e declarations tool da Elsevier
 - [ ] Submissão pelo Fabiano, com o e-mail da USP
