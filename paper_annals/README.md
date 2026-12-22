@@ -29,8 +29,10 @@ pelo Fabiano em 22/12/2026.
 ## Falta
 - [ ] ORCID de Isa, Victor e Alexandre, contribuições, conflitos e aprovação dos três
 - [x] Revista na lista oficial do acordo CAPES-Elsevier: conferida em 22/12/2026 (ver `revista.md`)
-- [ ] Cobrança por cor ou página extra, que o acordo não cobre
+- [ ] Cobrança por página extra ou cor impressa: o guia só diz que a cor online é incluída e não cita taxa; confirmar com a revista só se ela cobrar
 - [ ] Confirmar com os coautores se "research group" está certo ou se a bolsa foi de um ou dois autores, junto com as contribuições
 - [ ] Avisar os três da frase nova do financiamento, junto com as correções que pedirem
-- [ ] Data na carta, declarations tool da Elsevier e figura em arquivo separado
+- [x] Figura 1 em arquivo separado: `Figure_1.tex`, que gera `../build_annals/Figure_1.pdf`
+- [ ] Antes de submeter: levar a branch à main, porque o artigo diz que todo o código está no repositório e o pareamento de histórico (`scripts/compara_historico.py`) só existe na `abc-cardiol`; há conflito só em `TODO.md`
+- [ ] Data na carta, no dia da submissão, e declarations tool da Elsevier
 - [ ] Submissão pelo Fabiano, com o e-mail da USP
