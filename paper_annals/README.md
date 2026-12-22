@@ -1,0 +1,26 @@
+# paper_annals
+
+Versão para a Annals of Epidemiology, feita em 22/12/2026 a partir de `paper_abc/`. Exigências e
+fontes em `revista.md`.
+
+    cd paper_annals && python build_docx.py                         # .docx em ../build_annals/
+    cd paper_annals && tectonic -X compile manuscript.tex --outdir ../build_annals
+
+As tabelas e o `.bib` são os de `paper_abc/`. `tests/test_annals.py` garante que o corpo só difere do
+ABC na frase nova das Limitações.
+
+## Decisões do Fabiano em 22/12/2026
+- Revista: Annals of Epidemiology, pelo acordo da CAPES. Substitui o ABC Cardiol (12/12), que fica em `paper_abc/`.
+- Avisar os três coautores juntos, com a versão pronta. Substitui a decisão de 21/12, de esperar Isa e Victor antes do Alexandre.
+- Incluir nas Limitações que o SIM consolida os óbitos com atraso.
+
+## Escolhas técnicas, a confirmar com ele
+- Foram ao suplementar a figura do sMAPE com intervalos, que repete a Tabela 1, e a tabela da temperatura, que é análise secundária.
+- A Ilustração Central não entra: era exigência do ABC.
+- A frase "The funder had no role..." entrou porque a revista pede o papel do financiador.
+
+## Falta
+- [ ] ORCID de Isa, Victor e Alexandre, contribuições, conflitos e aprovação dos três
+- [ ] Conferir a revista na lista oficial do acordo e a cobrança por cor ou página
+- [ ] Data na carta, declarations tool da Elsevier e figura em arquivo separado
+- [ ] Submissão pelo Fabiano, com o e-mail da USP

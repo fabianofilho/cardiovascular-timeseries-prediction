@@ -85,6 +85,8 @@ travessões, meias-riscas e aspas tipográficas por hífen e aspas retas.
 
 ## Decisões abertas com F
 - [decidido 12/12/2026] Revista: ABC Cardiol. A v1b vai agora, sem esperar a v2 de 27 UFs.
+- [decidido 22/12/2026] Revista trocada para a Annals of Epidemiology, pelo acordo da CAPES: ver `paper_annals/`.
+  Esta pasta fica como estava.
 - Autoria e ORCID de Isa, Victor e Alexandre.
 
 - [x] Abreviaturas dos periódicos no NLM Catalog (13/12, API do NCBI): 15 de 16 conferem; TMLR

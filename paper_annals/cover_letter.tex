@@ -1,0 +1,42 @@
+% Carta à Annals of Epidemiology. O guia pede menos de uma página, sem financiamento,
+% declarações dos autores nem revisores sugeridos. Números copiados do resumo de manuscript.tex.
+\documentclass[11pt]{article}
+\begin{document}
+
+Faculdade de Sa\'ude P\'ublica, Universidade de S\~ao Paulo, S\~ao Paulo, Brazil
+
+\aberto{date of submission}
+
+To the Editor-in-Chief, \emph{Annals of Epidemiology}
+
+Dear Editor,
+
+We submit the manuscript \emph{Training history and model choice in forecasting monthly
+cardiovascular mortality: foundation, classical and boosting models compared} as an Original
+Article.
+
+Health services that prepare beds, staff and drug supply for the winter rise in cardiovascular
+deaths need monthly forecasts, and a growing number of studies propose pre-trained foundation
+models for this task. We compared SARIMA, Prophet, the TimesFM foundation model, XGBoost and
+CatBoost on the monthly count of cardiovascular deaths in S\~ao Paulo state, Brazil, from 2010 to
+2023: 1,217,427 deaths, 103 rolling origin windows and paired block bootstrap intervals.
+
+The three leading models, Prophet, SARIMA and TimesFM, had errors between 4.70\% and 4.83\%, and no
+pairwise difference among them was distinguishable from zero. On the same 186 forecasts, nine
+additional years of training reduced error by 1.19 to 1.55 percentage points, but no gain met the
+criterion we had set for an established difference. The native 95\% intervals of SARIMA and Prophet
+covered only 84.5\% and 77.2\% of observations.
+
+The study fits the interest of the \emph{Annals} in methods and in the assessment of state public
+health data. It tests recent forecasting models on a statewide death registry and reports the
+uncertainty of every comparison. For a health department that forecasts one
+indicator with a long record, the message is to check interval coverage before spending effort on
+the choice of model and, with SARIMA, to keep more than five years of data.
+
+Sincerely,
+
+Fabiano Novaes Barcellos Filho, on behalf of the authors
+
+fabiano.filho@usp.br
+
+\end{document}

@@ -17,6 +17,8 @@ v2 como desfecho principal; LAB-127 perde o sentido.
 - [x] Avisar Isa e Victor da rejeição e do plano (Visa Papers, 24/10); Alexandre na quarta 28/10
 - [x] SIM 2010-2023 das 27 UFs baixado (PR #41, 378/378)
 - [ ] paper_v1b (v1 reescrita com a voz nova): preencher o [OPEN] da introdução, mandar aos coautores em .docx (build_docx.py ainda não lê a v1b) e escolher revista pela /journal
+- [ ] paper_annals: versão para a Annals of Epidemiology pronta em 22/12/2026 (acordo CAPES); faltam ORCID,
+      contribuições, conflitos e aprovação dos coautores, e a submissão pelo Fabiano. Ver paper_annals/README.md
 - [ ] Definir interlocutor da vigilância (item 5 da barra)
 - [ ] Denominadores por UF, ano, sexo e idade
 
