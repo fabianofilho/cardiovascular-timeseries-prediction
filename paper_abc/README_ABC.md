@@ -74,7 +74,10 @@ travessões, meias-riscas e aspas tipográficas por hífen e aspas retas.
 - [x] Contagem eletrônica de palavras incluindo tudo (12/12): `python build_docx.py` conta e sai com
       erro acima do limite. Depois dos cortes aprovados e das Declarações irem ao formulário (12/12), contando título e
       autores: **4.898 palavras**, folga de 102; Introdução com 326 (limite 350).
-- [ ] Preencher o [OPEN] da introdução (interlocutor da vigilância da v2 decidido em 12/12: SES-SP)
+- [x] Frase da Introdução sobre planejamento estadual (22/12), escolhida pelo Fabiano: previsão emitida em
+      março cobre o pico de julho; uso possível ("could"), não uso real. Total de **4.998** palavras
+      (limite 5.000), Introdução com 316 (limite 350). A versão que Isa e Victor receberam em 21/12
+      ainda tem o marcador [OPEN].
 - [ ] Retorno dos coautores (ORCID, contribuições, conflitos, aprovação). Isa e Victor: pacote mandado ao
       grupo Visa Papers em 21/12 às 21:42, versão do commit cfba943. Alexandre: rascunho de e-mail pronto,
       ainda não enviado.
