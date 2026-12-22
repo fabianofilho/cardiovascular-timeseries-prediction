@@ -28,8 +28,8 @@ travessões, meias-riscas e aspas tipográficas por hífen e aspas retas.
       página de título, as duas na carta e no formulário, com versões e revisão humana.
 
 ## Falta
-- [ ] **Acima do limite:** com a declaração de IA o total passou de 5.000 palavras. Cortes propostos ao
-      Fabiano em 21/12, ainda sem aprovação.
+- [x] Cinco cortes aprovados pelo Fabiano em 21/12: total de **4.994** palavras (limite 5.000), já
+      contando o marcador [OPEN] da Introdução.
 - [x] Título em português (150 caracteres, no limite), título resumido em português e descritores
       MeSH e DeCS (12/12; conferidos em 13/12: os 5 MeSH na API da NLM, D002318, D009026,
       D005544, D000069550 e D001938; os 5 DeCS na busca de decs.bvsalud.org, edição 2026, iguais)

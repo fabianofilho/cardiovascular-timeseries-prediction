@@ -177,7 +177,6 @@ feature engineering variants, a Bayesian hyperparameter search of 40 trials rest
 the first 60 months, and TabPFN, a pre-trained tabular transformer, under the same protocol.
 We also repeated the main comparison excluding the COVID-19 period, dropping whole windows
 whose test months overlap March 2020 to December 2021, or January 2020 to December 2022.
-Details are in the Supplementary Material.
 
 \subsection{Reproducibility}\label{sec:repro}
 
@@ -199,8 +198,7 @@ individual identification is exempt from ethics committee review.
 \input{tables/tab1_desempenho}
 
 Prophet, SARIMA and TimesFM reached sMAPE of 4.70\%, 4.80\% and 4.83\% (Table~\ref{tab:desempenho},
-Figure~\ref{fig:smape}). With about 7{,}250 deaths a month, the best MAE of 355 deaths is an
-error near 4.9\%. The three are separated by 0.13 percentage points, while the mean width of
+Figure~\ref{fig:smape}). The three are separated by 0.13 percentage points, while the mean width of
 their individual intervals is 1.07 points. None of the three paired differences excluded
 zero, and none of the 18 Diebold-Mariano cells reached significance (Table~\ref{tab:pares}).
 
@@ -273,8 +271,7 @@ At a nominal 95\%, SARIMA intervals covered 84.5\% of observations and Prophet i
 interval nineteen times in twenty would see it fall inside about seventeen times with SARIMA
 and fifteen with Prophet. Prophet had the narrower intervals (1{,}045 against 1{,}288 deaths
 a month) and the worse interval score (4{,}468 against 3{,}500), and its coverage fell from
-0.796 at one month to 0.748 at six; SARIMA stayed between 0.854 and 0.835. The model with
-the lowest sMAPE had the worse intervals.
+0.796 at one month to 0.748 at six; SARIMA stayed between 0.854 and 0.835.
 
 \subsection{Temperature}
 
@@ -319,8 +316,7 @@ Foundation model benchmarks summarise performance across archives of many series
 series cannot. It shows that the difference between models on one series can be much
 smaller than the uncertainty of the comparison, one of the ways in which, as
 \citet{hewamalage2023} show, evaluation practice produces spurious conclusions about
-forecasting methods. The point orderings on the short and the long series
-(Training history) are examples.
+forecasting methods.
 
 The July peak agrees with the winter excess in myocardial infarction mortality reported for
 the city of S\~ao Paulo \citep{sharovsky2002}, and the stability of the seasonal shape over
