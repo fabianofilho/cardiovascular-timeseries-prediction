@@ -2,17 +2,21 @@
 
 O miolo numerico (o bloco tabular) sai de paper/tables, gerado por
 scripts/build_paper_assets.py, e nao e tocado aqui alem de cortar linhas e trocar rotulos de
-coluna. So a legenda e a nota de rodape sao reescritas. Rodar de dentro de paper_v1b/:
+coluna. So a legenda e a nota de rodape sao reescritas. A excecao e a Tabela 3 (tab3_serie),
+que sai de results/revisao/historico_pareado.json, gerado por scripts/compara_historico.py:
+a versao da v1 comparava 186 previsoes com 201, sem intervalo. Rodar de dentro de paper_abc/:
 
     python build_tables.py
 """
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
 ORIGEM = Path("../paper/tables")
 DESTINO = Path("tables")
+HISTORICO = Path("../results/revisao/historico_pareado.json")
 
 TABELAS = {
     # destino: (origem, label, caption, nota, linhas a cortar, trocas no cabecalho)
@@ -33,9 +37,9 @@ TABELAS = {
     ),
     "tab3_serie": (
         "tab3_serie", "tab:serie",
-        "sMAPE on the same 36 target months (January 2021 to December 2023) with short and "
-        "long training history.",
-        "Short history: run on 2019 to 2023 data, 24 to 54 training months per window ($n=186$ forecasts per model). Long history: main analysis on the same target months ($n=201$).",
+        "sMAPE of the same 186 forecasts per model with short and long training history, "
+        "January 2021 to December 2023.",
+        "Same origins and horizons (31 windows); bootstrap paired by window.",
         [], {},
     ),
     "tab4_janela": (
@@ -110,7 +114,7 @@ SIGLAS = {
 USA = {
     "tab1_desempenho": ["CI", "MAE", "MASE", "RMSE", "sMAPE"],
     "tab2_pares": ["CI", "DM", "pp", "sMAPE"],
-    "tab3_serie": ["pp", "sMAPE"],
+    "tab3_serie": ["CI", "DM", "pp", "sMAPE"],
     "tab4_janela": ["CI", "DM", "pp", "sMAPE"],
     "tab5_temperatura": ["CI", "DM", "pp", "sMAPE", "temp."],
     "tab6_calibracao": ["MPIW"],
@@ -138,6 +142,24 @@ def tabular(texto: str) -> tuple[str, str]:
     return bloco, sep.group(0) if sep else ""
 
 
+def bloco_historico() -> str:
+    """Tabular da Tabela 3, da comparacao pareada nas mesmas origens e horizontes."""
+    d = json.loads(HISTORICO.read_text(encoding="utf-8"))
+    (c0, c1), (l0, l1) = d["_meta"]["treino_curta"], d["_meta"]["treino_longa"]
+    rotulo = {"prophet": "Prophet", "sarima": "SARIMA", "timesfm": "TimesFM"}
+    linhas = [
+        f"{rotulo[m]} & {r['smape_curta']:.2f} & {r['smape_longa']:.2f} & {r['ganho']:.2f} & "
+        f"$[{r['ic_low']:+.3f}, {r['ic_high']:+.3f}]$ & {r['p_boot']:.3f} & {r['dm_sig']} of 6 \\\\"
+        for m, r in d["modelos"].items()
+    ]
+    return "\n".join([
+        "\\begin{tabular}{lrrrcrc}", "\\toprule",
+        f"Model & {c0}--{c1} months & {l0}--{l1} months & Gain (pp) & 95\\% CI & $p$ & "
+        "DM cells $p<0.05$ \\\\",
+        "\\midrule", *linhas, "\\bottomrule", "\\end{tabular}",
+    ])
+
+
 def cortar(bloco: str, termos: list[str]) -> str:
     linhas = bloco.splitlines()
     fica = [ln for ln in linhas if not any(t in ln for t in termos)]
@@ -156,12 +178,15 @@ def main() -> None:
     for destino, (origem, label, caption, nota, corte, trocas) in TABELAS.items():
         bruto = (ORIGEM / f"{origem}.tex").read_text(encoding="utf-8")
         bloco, sep = tabular(bruto)
+        fonte = f"paper/tables/{origem}.tex"
+        if destino == "tab3_serie":
+            bloco, fonte = bloco_historico(), "results/revisao/historico_pareado.json"
         if corte:
             bloco = cortar(bloco, corte)
         for velho, novo in trocas.items():
             bloco = bloco.replace(velho, novo)
         saida = (
-            f"% gerado por paper_v1b/build_tables.py a partir de paper/tables/{origem}.tex"
+            f"% gerado por paper_v1b/build_tables.py a partir de {fonte}"
             " -- nao editar a mao\n"
             "\\begin{table}[htbp]\n\\centering\n\\small\n"
             + (sep + "\n" if sep else "")
@@ -170,7 +195,7 @@ def main() -> None:
             f"{rodape(destino, nota)}\n\\end{{minipage}}\n\\end{{table}}\n"
         )
         (DESTINO / f"{destino}.tex").write_text(saida, encoding="utf-8")
-        print(f"{destino}.tex <- {origem}.tex")
+        print(f"{destino}.tex <- {fonte}")
 
 
 if __name__ == "__main__":

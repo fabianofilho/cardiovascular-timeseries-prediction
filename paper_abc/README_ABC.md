@@ -17,6 +17,13 @@ travessões, meias-riscas e aspas tipográficas por hífen e aspas retas.
 - [x] Título em inglês sem a localização; título curto; descritores provisórios
 - [x] Resumo em 5 partes, sem referências
 
+- [x] Tabela 3 refeita (21/12/2026, decisão do Fabiano). Antes: 186 previsões contra 201, sem intervalo,
+      ganho de 1,23 a 1,71 pp. Agora: as mesmas 186 (31 janelas), ganho de 1,19 a 1,55 pp com IC95% e DM;
+      o intervalo do Prophet inclui zero e nenhum ganho cumpre o critério. Saíram "ten times" e
+      "insensitive to history length". Fonte: `scripts/compara_historico.py`, que grava
+      `results/revisao/historico_pareado.json`; `build_tables.py` lê de lá. A v1 (`paper/`) e a
+      `paper_v1b/` ficam com a versão antiga. Total atual: **4.999** palavras (limite 5.000).
+
 ## Falta
 - [x] Título em português (150 caracteres, no limite), título resumido em português e descritores
       MeSH e DeCS (12/12; conferidos em 13/12: os 5 MeSH na API da NLM, D002318, D009026,

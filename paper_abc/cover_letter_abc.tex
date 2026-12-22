@@ -24,12 +24,12 @@ System, using 103 rolling origin windows and paired block bootstrap intervals.
 
 The three leading models, Prophet, SARIMA and TimesFM, reached sMAPE between 4.70\% and 4.83\%,
 and no pairwise difference among them was distinguishable from zero. Neither boosting model
-improved on repeating the same month of the previous year. On identical target months, nine
-additional years of training reduced error by 1.23 to 1.71 percentage points, about ten times
-the spread among the leading models, and the native 95\% intervals of SARIMA and Prophet covered
+improved on repeating the same month of the previous year. On the same 186 forecasts, nine
+additional years of training reduced error by 1.19 to 1.55 percentage points, with an interval that
+included zero for Prophet. The native 95\% intervals of SARIMA and Prophet covered
 only 84.5\% and 77.2\% of observations. For a service that forecasts one indicator with a long
-record, the practical message is to keep the whole series and check interval coverage before
-spending effort on the choice of model.
+record, the practical message is to check interval coverage before spending effort on the choice of model
+and, with SARIMA, to keep more than five years of data.
 
 We chose the \emph{Arquivos} because its readers are the cardiologists and managers who plan
 for the seasonal peak, and because the work continues a line the journal has published: the
