@@ -21,7 +21,7 @@
 | Figuras | também em arquivo separado | gerar na submissão | [1] |
 | Custo | assinatura: sem taxa; acesso aberto: US$ 3.490 | zero se a CAPES aprovar | [2] |
 | Acordo CAPES | aceite entre 01/01/2026 e 31/12/2028; artigo completo coberto; correspondente de instituição participante, e-mail institucional, ORCID vinculado em meusdados.capes.gov.br, licença CC BY; validação só depois do aceite | ORCID vinculado, segundo o Fabiano | [3] |
-| Revista na lista do acordo | sim, por buscador independente de julho de 2026; lista oficial [NÃO VERIFICADO] | conferir antes de submeter | [4] |
+| Revista na lista do acordo | sim, na lista oficial da Elsevier, para a University of São Paulo (22/12/2026) | conferido | ver a seção no fim |
 | Cobrança por cor ou página extra | [NÃO VERIFICADO]; o acordo não cobre | | [3] |
 | Fator de impacto | 3,0 (JCR de 2024) no buscador; a página da revista mostra 3,6 | | [4] [5] |
 
