@@ -9,8 +9,8 @@ fontes em `revista.md`.
 As tabelas e o `.bib` são os de `paper_abc/`. `tests/test_annals.py` garante que o corpo só difere do
 ABC na frase nova das Limitações e nas trocas de `revisao_linguagem.json`.
 
-`revisao_linguagem.md` traz o antes e depois da passada de registro científico (47 trocas), que espera a
-conferência do Fabiano.
+`revisao_linguagem.md` traz o antes e depois da passada de registro científico (47 trocas), aprovada
+pelo Fabiano em 22/12/2026.
 
 ## Decisões do Fabiano em 22/12/2026
 - Revista: Annals of Epidemiology, pelo acordo da CAPES. Substitui o ABC Cardiol (12/12), que fica em `paper_abc/`.
@@ -21,6 +21,10 @@ conferência do Fabiano.
 - Foram ao suplementar a figura do sMAPE com intervalos, que repete a Tabela 1, e a tabela da temperatura, que é análise secundária.
 - A Ilustração Central não entra: era exigência do ABC.
 - A frase "The funder had no role..." entrou porque a revista pede o papel do financiador.
+
+## Enviado aos coautores em 22/12/2026
+- Isa e Victor: grupo Visa Papers, mensagem às 14:28 e cinco arquivos às 14:29.
+- Alexandre: e-mail às 14:31, com os mesmos cinco arquivos.
 
 ## Falta
 - [ ] ORCID de Isa, Victor e Alexandre, contribuições, conflitos e aprovação dos três
