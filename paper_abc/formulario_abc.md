@@ -31,9 +31,14 @@ The authors declare no competing interests. (Conferir com cada autor os últimos
   Os registros individuais não são redistribuídos; o script de extração os baixa do DataSUS.
 
 ## Uso de inteligência artificial
-The authors used an AI assistant (Claude, Anthropic) to write analysis code and to draft and
-revise the manuscript text. The authors chose the questions and design, reviewed every analysis
+The authors used Claude (Anthropic) to write the analysis and figure code (Opus 4.6 to 5.6 and
+Sonnet 4.6) and to draft and revise the manuscript text (Opus 5 to 5.6, Sonnet 4.6 and 5.5). The authors chose the questions and design, reviewed every analysis
 and number, and take full responsibility for the content. The tool is not an author.
+
+Mesma declaração em três lugares (21/12/2026): código nos Métodos (Reproducibility), redação nos
+agradecimentos da página de título, como pede a política de IA do ABC
+(https://abccardiol.org/en/policy-on-the-use-of-artificial-intelligence/), e as duas na carta.
+Versões lidas nos `Co-Authored-By` dos commits; uso fora do repositório não está coberto.
 
 ## Comitê de ética
 Não se aplica (dados públicos sem identificação; Resolução CNS 510/2016). A frase está nos

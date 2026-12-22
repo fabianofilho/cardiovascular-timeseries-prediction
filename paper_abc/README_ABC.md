@@ -24,7 +24,12 @@ travessões, meias-riscas e aspas tipográficas por hífen e aspas retas.
       `results/revisao/historico_pareado.json`; `build_tables.py` lê de lá. A v1 (`paper/`) e a
       `paper_v1b/` ficam com a versão antiga. Total atual: **4.999** palavras (limite 5.000).
 
+- [x] Uso de IA alinhado (21/12/2026, decisão do Fabiano): código nos Métodos, redação nos agradecimentos da
+      página de título, as duas na carta e no formulário, com versões e revisão humana.
+
 ## Falta
+- [ ] **Acima do limite:** com a declaração de IA o total passou de 5.000 palavras. Cortes propostos ao
+      Fabiano em 21/12, ainda sem aprovação.
 - [x] Título em português (150 caracteres, no limite), título resumido em português e descritores
       MeSH e DeCS (12/12; conferidos em 13/12: os 5 MeSH na API da NLM, D002318, D009026,
       D005544, D000069550 e D001938; os 5 DeCS na busca de decs.bvsalud.org, edição 2026, iguais)
