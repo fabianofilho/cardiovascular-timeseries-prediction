@@ -20,7 +20,7 @@ pelo Fabiano em 22/12/2026.
 ## Escolhas técnicas, a confirmar com ele
 - Foram ao suplementar a figura do sMAPE com intervalos, que repete a Tabela 1, e a tabela da temperatura, que é análise secundária.
 - A Ilustração Central não entra: era exigência do ABC.
-- A frase "The funder had no role..." entrou porque a revista pede o papel do financiador.
+- O papel do financiador entrou porque a revista pede. Em 22/12/2026 o Fabiano confirmou que a CAPES só pagou bolsas; a frase foi trocada depois do envio, então os três coautores têm a versão anterior.
 
 ## Enviado aos coautores em 22/12/2026
 - Isa e Victor: grupo Visa Papers, mensagem às 14:28 e cinco arquivos às 14:29.
@@ -30,6 +30,7 @@ pelo Fabiano em 22/12/2026.
 - [ ] ORCID de Isa, Victor e Alexandre, contribuições, conflitos e aprovação dos três
 - [x] Revista na lista oficial do acordo CAPES-Elsevier: conferida em 22/12/2026 (ver `revista.md`)
 - [ ] Cobrança por cor ou página extra, que o acordo não cobre
-- [ ] Fabiano e Alexandre confirmarem a frase de que a CAPES não teve papel no estudo
+- [ ] Confirmar com os coautores se "research group" está certo ou se a bolsa foi de um ou dois autores, junto com as contribuições
+- [ ] Avisar os três da frase nova do financiamento, junto com as correções que pedirem
 - [ ] Data na carta, declarations tool da Elsevier e figura em arquivo separado
 - [ ] Submissão pelo Fabiano, com o e-mail da USP
