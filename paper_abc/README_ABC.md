@@ -75,6 +75,9 @@ travessões, meias-riscas e aspas tipográficas por hífen e aspas retas.
       erro acima do limite. Depois dos cortes aprovados e das Declarações irem ao formulário (12/12), contando título e
       autores: **4.898 palavras**, folga de 102; Introdução com 326 (limite 350).
 - [ ] Preencher o [OPEN] da introdução (interlocutor da vigilância da v2 decidido em 12/12: SES-SP)
+- [ ] Retorno dos coautores (ORCID, contribuições, conflitos, aprovação). Isa e Victor: pacote mandado ao
+      grupo Visa Papers em 21/12 às 21:42, versão do commit cfba943. Alexandre: rascunho de e-mail pronto,
+      ainda não enviado.
 - [ ] Submissão em https://mc04.manuscriptcentral.com/abc-scielo com ORCID vinculado
 
 ## Decisões abertas com F
