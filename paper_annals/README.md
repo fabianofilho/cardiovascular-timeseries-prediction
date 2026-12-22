@@ -28,6 +28,8 @@ pelo Fabiano em 22/12/2026.
 
 ## Falta
 - [ ] ORCID de Isa, Victor e Alexandre, contribuições, conflitos e aprovação dos três
-- [ ] Conferir a revista na lista oficial do acordo e a cobrança por cor ou página
+- [x] Revista na lista oficial do acordo CAPES-Elsevier: conferida em 22/12/2026 (ver `revista.md`)
+- [ ] Cobrança por cor ou página extra, que o acordo não cobre
+- [ ] Fabiano e Alexandre confirmarem a frase de que a CAPES não teve papel no estudo
 - [ ] Data na carta, declarations tool da Elsevier e figura em arquivo separado
 - [ ] Submissão pelo Fabiano, com o e-mail da USP

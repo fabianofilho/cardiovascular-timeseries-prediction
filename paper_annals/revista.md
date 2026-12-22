@@ -40,3 +40,8 @@ contribuição insuficiente, e é a mesma pergunta, numa série só.
 3. https://www.elsevier.com/open-access/agreements/capes
 4. https://toolhub.hylix.app/capesfree/
 5. https://www.sciencedirect.com/journal/annals-of-epidemiology/about/insights
+
+## Acordo CAPES-Elsevier, conferido na lista oficial em 22/12/2026
+- Annals of Epidemiology, ISSN 1047-2797, tipo HYBRID, aparece para a University of São Paulo na lista da Elsevier (atualizada em 21/12/2026): https://agreements.journals.elsevier.com/capes. Substitui a conferência feita no buscador independente.
+- Cobre só a taxa de acesso aberto (APC). Páginas extras, figuras coloridas e material suplementar, se cobrados, ficam com os autores: https://www.elsevier.com/open-access/agreements/capes
+- Vale para aceite entre 01/01/2026 e 31/12/2028, com um único autor correspondente, e-mail institucional e licença CC BY. A CAPES só valida depois do aceite.
