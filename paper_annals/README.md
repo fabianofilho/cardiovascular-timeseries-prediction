@@ -34,7 +34,8 @@ pelo Fabiano em 22/12/2026.
 - [x] ORCID dos três, tirados do registro público do ORCID em 22/12/2026 (nome e USP ou histórico batem; falta só cada um dizer se usa esse): Isabela Venancio da Silva 0000-0003-0156-7837, Victor Hugo Ovani Marchetti 0000-0002-7546-8738 (o registro dele ainda não cita a USP), Alexandre Chiavegatto Filho 0000-0003-3251-9600
 - [x] Methodology e Software de volta às contribuições da Isa em 22/12/2026 (ok do Fabiano): constavam na versão do IJF, pela decisão de 07/10, e saíram na reescrita de 24/10 sem motivo registrado
 - [x] Isa avisada dessa correção no grupo Visa Papers em 23/12/2026
-- [ ] Contribuições, conflitos e aprovação dos três
+- [x] Victor respondeu às seis perguntas no grupo em 23/12/2026: ok para submeter à Annals, sem conflito de interesse, ORCID e contribuições certos, sem bolsa da CAPES, nenhuma IA além do Claude
+- [ ] Contribuições, conflitos e aprovação da Isa e do Alexandre
 - [x] Revista na lista oficial do acordo CAPES-Elsevier: conferida em 22/12/2026 (ver `revista.md`)
 - [ ] Cobrança por página extra ou cor impressa: o guia só diz que a cor online é incluída e não cita taxa; confirmar com a revista só se ela cobrar
 - [ ] Confirmar com os coautores se "research group" está certo ou se a bolsa foi de um ou dois autores, junto com as contribuições
