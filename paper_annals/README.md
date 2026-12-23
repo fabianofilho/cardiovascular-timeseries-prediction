@@ -42,7 +42,7 @@ pelo Fabiano em 22/12/2026.
 - [ ] Cobrança por página extra ou cor impressa: o guia só diz que a cor online é incluída e não cita taxa; confirmar com a revista só se ela cobrar
 - [x] Frase da CAPES cita só a bolsa da Isa (I.V.S.), em 23/12/2026: Fabiano e Victor não tiveram. Rever se o Alexandre apontar outro apoio
 - [x] Isa e Victor avisados da frase do financiamento e do rótulo da Figura 1 em 23/12/2026, com o lembrete do que falta responder
-- [ ] Avisar o Alexandre das três trocas (financiamento, Figura 1 e contribuições da Isa)
+- [x] Alexandre avisado das três trocas (financiamento, Figura 1 e contribuições da Isa) e da FAPESP em 23/12/2026
 - [x] Figura 1 em arquivo separado: `Figure_1.tex`, que gera `../build_annals/Figure_1.pdf`
 - [ ] Com o ok dos três: push, merge do PR #44 na main (ok do Fabiano) e só então submeter, porque o artigo diz que o código está no repositório e `scripts/compara_historico.py` só existe na `abc-cardiol`. O conflito do `TODO.md` já foi resolvido na branch
 - [ ] Data na carta, no dia da submissão, e declarations tool da Elsevier
