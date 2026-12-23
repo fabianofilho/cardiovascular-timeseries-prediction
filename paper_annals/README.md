@@ -37,7 +37,7 @@ pelo Fabiano em 22/12/2026.
 - [x] Victor respondeu às seis perguntas no grupo em 23/12/2026: ok para submeter à Annals, sem conflito de interesse, ORCID e contribuições certos, sem bolsa da CAPES, nenhuma IA além do Claude
 - [x] Isa respondeu às seis perguntas no grupo em 23/12/2026: ok para submeter à Annals, sem conflito de interesse, ORCID e contribuições certos, bolsas da CAPES e da FAPESP
 - [ ] Contribuições, conflitos e aprovação do Alexandre
-- [ ] FAPESP na seção Funding: falta o número do processo da bolsa da Isa e confirmar se a bolsa cobre este trabalho. Atualizar também o item 22 do `checklist_record.md`
+- [x] FAPESP na seção Funding em 23/12/2026, com o processo que a Isa mandou (2026/16346-3) e no modelo em inglês do Termo de Outorga (Portaria CTA 03/2019, cláusula 7.1.1.1)
 - [x] Revista na lista oficial do acordo CAPES-Elsevier: conferida em 22/12/2026 (ver `revista.md`)
 - [ ] Cobrança por página extra ou cor impressa: o guia só diz que a cor online é incluída e não cita taxa; confirmar com a revista só se ela cobrar
 - [x] Frase da CAPES cita só a bolsa da Isa (I.V.S.), em 23/12/2026: Fabiano e Victor não tiveram. Rever se o Alexandre apontar outro apoio

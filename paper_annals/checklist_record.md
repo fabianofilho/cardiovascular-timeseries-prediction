@@ -51,5 +51,5 @@ This is a time series study of an aggregate monthly count. Items written for ind
 | RECORD 19.1 | Implications of using data not collected for the research question (misclassification, missing data, changing eligibility) | Section 4.3: counts rather than rates (population growth and ageing), ill-defined causes not redistributed (cause misclassification and trend change) |
 | 20 | Cautious overall interpretation | Sections 4.1 and 4.2 |
 | 21 | Generalisability | Section 4.3 (single state aggregate, smoother than municipal or regional series) and Section 4.4 |
-| 22 | Funding and role of funders | Funding section (CAPES, Finance Code 001) |
+| 22 | Funding and role of funders | Funding section (CAPES, Finance Code 001; FAPESP, grant #2026/16346-3) |
 | RECORD 22.1 | Access to protocol, raw data and programming code | Section 2.8 (code, aggregated series and all forecasts in the public repository) and Data availability |
