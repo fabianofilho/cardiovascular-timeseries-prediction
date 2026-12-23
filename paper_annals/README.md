@@ -35,10 +35,12 @@ pelo Fabiano em 22/12/2026.
 - [x] Methodology e Software de volta às contribuições da Isa em 22/12/2026 (ok do Fabiano): constavam na versão do IJF, pela decisão de 07/10, e saíram na reescrita de 24/10 sem motivo registrado
 - [x] Isa avisada dessa correção no grupo Visa Papers em 23/12/2026
 - [x] Victor respondeu às seis perguntas no grupo em 23/12/2026: ok para submeter à Annals, sem conflito de interesse, ORCID e contribuições certos, sem bolsa da CAPES, nenhuma IA além do Claude
-- [ ] Contribuições, conflitos e aprovação da Isa e do Alexandre
+- [x] Isa respondeu às seis perguntas no grupo em 23/12/2026: ok para submeter à Annals, sem conflito de interesse, ORCID e contribuições certos, bolsas da CAPES e da FAPESP
+- [ ] Contribuições, conflitos e aprovação do Alexandre
+- [ ] FAPESP na seção Funding: falta o número do processo da bolsa da Isa e confirmar se a bolsa cobre este trabalho. Atualizar também o item 22 do `checklist_record.md`
 - [x] Revista na lista oficial do acordo CAPES-Elsevier: conferida em 22/12/2026 (ver `revista.md`)
 - [ ] Cobrança por página extra ou cor impressa: o guia só diz que a cor online é incluída e não cita taxa; confirmar com a revista só se ela cobrar
-- [ ] Confirmar com os coautores se "research group" está certo ou se a bolsa foi de um ou dois autores, junto com as contribuições
+- [ ] Trocar "research group" na frase da CAPES: o Victor não teve bolsa e a Isa teve. Falta saber se o Fabiano também teve
 - [x] Isa e Victor avisados da frase do financiamento e do rótulo da Figura 1 em 23/12/2026, com o lembrete do que falta responder
 - [ ] Avisar o Alexandre das três trocas (financiamento, Figura 1 e contribuições da Isa)
 - [x] Figura 1 em arquivo separado: `Figure_1.tex`, que gera `../build_annals/Figure_1.pdf`
