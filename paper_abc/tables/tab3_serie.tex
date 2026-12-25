@@ -1,0 +1,23 @@
+% gerado por paper_v1b/build_tables.py a partir de results/revisao/historico_pareado.json -- nao editar a mao
+\begin{table}[htbp]
+\centering
+\small
+\caption{sMAPE of the same 186 forecasts per model with short and long training history, January 2021 to December 2023.}
+\label{tab:serie}
+\begin{tabular}{lrrrcrc}
+\toprule
+Model & 24--54 months & 132--162 months & Gain (pp) & 95\% CI & $p$ & DM cells $p<0.05$ \\
+\midrule
+Prophet & 7.68 & 6.13 & 1.55 & $[-0.209, +3.448]$ & 0.094 & 0 of 6 \\
+SARIMA & 7.45 & 6.26 & 1.20 & $[+0.064, +2.444]$ & 0.036 & 2 of 6 \\
+TimesFM & 7.30 & 6.11 & 1.19 & $[+0.352, +1.966]$ & 0.005 & 1 of 6 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize
+Same origins and horizons (31 windows); bootstrap paired by window. CI: confidence interval; DM: Diebold-Mariano test; pp: percentage points; sMAPE: symmetric mean absolute percentage error.\\
+Source: Mortality Information System (SIM/DATASUS), S\~ao Paulo state, 2010 to 2023.
+\end{minipage}
+\end{table}

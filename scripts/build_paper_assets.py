@@ -712,7 +712,7 @@ this comparison rather than being given an input it would ignore.
 % ancorado a direita e dentro do limite do eixo: centralizado em 2022.5 o rotulo
 % estourava a borda e saia cortado
 \node[anchor=east, font=\scriptsize, text=black]
-  at (axis cs:2023.9,10500) {{test window shared with the earlier round}};
+  at (axis cs:2023.9,10500) {{36 target months}};
 \end{{axis}}
 \end{{tikzpicture}}""")
 

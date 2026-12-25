@@ -1,6 +1,6 @@
 # TODO, Predicao Cardiovascular SP
 
-Previsão de mortalidade cardiovascular (SIM/DataSUS, CID I). A v1 (SP, 168 meses) levou desk reject do IJF em 24/10/2026; a v2 amplia o escopo para as 27 UFs (plano em `docs/plano_v2_escopo_ampliado.md`). A v1b segue em paralelo para o ABC Cardiol. Regra que ficou da rodada de 17/08/2026: o que move o erro é o dado, não a arquitetura.
+Previsão de mortalidade cardiovascular (SIM/DataSUS, CID I). A v1 (SP, 168 meses) levou desk reject do IJF em 24/10/2026; a v2 amplia o escopo para as 27 UFs (plano em `docs/plano_v2_escopo_ampliado.md`). A v1b segue em paralelo para a Annals of Epidemiology. Regra que ficou da rodada de 17/08/2026: o que move o erro é o dado, não a arquitetura.
 
 ---
 
@@ -18,8 +18,8 @@ Previsão de mortalidade cardiovascular (SIM/DataSUS, CID I). A v1 (SP, 168 mese
 - [x] **Rodada de 17/08/2026: série SP 2010-2023, temperatura exógena e README** (detalhe no HISTORICO). Série real de 168 meses `ec79172`; benchmark com incerteza e temperatura sem vazamento `1a54818`; temperatura INMET `0fa3db9`; exógenas com políticas anti-vazamento `ffc4574`; README e paper reescritos (LAB-64) `2d6feb1`.
 
 ### EM PROGRESSO (parado aqui, para retomar)
-- [ ] **paper_v1b no ABC Cardiol**: fechar a lista "Falta" de `paper_abc/README_ABC.md` (existe só na branch `abc-cardiol`, PR #44, ainda não mergeado em main), mandar aos coautores em .docx e submeter. Na branch, restam, entre outros, a Ilustração Central, o formulário obrigatório e os ORCID de Isa, Victor e Alexandre (lido em 15/12/2026, não reconferido).
-  - **Como retomar:** na raiz do repositório, `git switch abc-cardiol && sed -n 1,80p paper_abc/README_ABC.md`
+- [ ] **Artigo da v1b na Annals of Epidemiology** (`paper_annals/`, branch `abc-cardiol`, PR #44). Decisão do Fabiano em 22/12/2026, pelo acordo CAPES-Elsevier; substitui o ABC Cardiol, que fica em `paper_abc/`. Enviado a Isa, Victor e Alexandre em 22/12/2026. Faltam ORCID, contribuições, conflitos e aprovação dos três; cobrar em 05/01/2027. Com os três ok: push, merge do PR #44 (com ok do Fabiano) e submissão por ele.
+  - **Como retomar:** na raiz do repositório, `git switch abc-cardiol && sed -n 1,80p paper_annals/README.md`
 
 ### PROXIMOS PASSOS NA ORDEM
 - [ ] **Identificar a pessoa na SES-SP** (vigilância de óbitos/DCNT) e fazer o primeiro contato. Fonte: `docs/plano_v2_escopo_ampliado.md` e decisão de 12/12/2026.

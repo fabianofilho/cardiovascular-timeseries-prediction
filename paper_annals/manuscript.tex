@@ -1,0 +1,373 @@
+\input{../paper/preamble}
+
+\title{\vspace{-2em}\large\bfseries Training history and model choice in forecasting monthly
+cardiovascular mortality: foundation, classical and boosting models compared}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent Fabiano Novaes Barcellos Filho\textsuperscript{a,*}, Isabela Venancio da Silva\textsuperscript{a},
+Victor Hugo Ovani Marchetti\textsuperscript{a}, Alexandre Chiavegatto Filho\textsuperscript{a}
+
+\noindent\textsuperscript{a}Faculdade de Sa\'ude P\'ublica, Universidade de S\~ao Paulo,
+Av. Dr. Arnaldo 715, S\~ao Paulo, SP, 01246-904, Brazil
+
+\noindent\textsuperscript{*}Corresponding author: Fabiano Novaes Barcellos Filho, fabiano.filho@usp.br,
+ORCID https://orcid.org/0000-0002-1491-2700
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\section*{Abstract}
+
+\textbf{Purpose:} To compare five forecasting models on one long health series and to measure how much training history and interval calibration matter.
+
+\textbf{Methods:} In this retrospective time series study, SARIMA, Prophet, the TimesFM foundation model, XGBoost and CatBoost forecast monthly cardiovascular deaths from the Mortality Information System, S\~ao Paulo state, Brazil, 2010 to 2023 (1{,}217{,}427 deaths), over 103 rolling origin windows with a 6-month horizon and paired block bootstrap intervals.
+
+\textbf{Results:} Prophet, SARIMA and TimesFM reached symmetric mean absolute percentage errors of 4.70\% to 4.83\%, and no pairwise difference was distinguishable from zero ($p$ from 0.171 to 0.768). Neither boosting model improved on repeating the same month of the previous year. On the same 186 forecasts, nine additional years of training reduced error by 1.19 to 1.55 percentage points ($p$ from 0.005 to 0.094), with an interval that included zero for Prophet. With only the last five years, the error of SARIMA and Prophet increased and that of TimesFM did not. The native 95\% intervals of SARIMA and Prophet covered 84.5\% and 77.2\% of observations.
+
+\textbf{Conclusions:} The three leading models were not distinguishable in accuracy, SARIMA benefited from more than five years of history, and native intervals need recalibration.
+
+\noindent\textbf{Keywords:} Cardiovascular Diseases; Mortality; Forecasting; Machine Learning; Time Series; Brazil
+
+\noindent\textbf{Abbreviations:} CI, confidence interval; DM, Diebold-Mariano; ICD-10, International
+Classification of Diseases, 10th revision; MAE, mean absolute error; MASE, mean absolute scaled
+error; MPIW, mean prediction interval width; RMSE, root mean squared error; SARIMA, seasonal
+autoregressive integrated moving average; SIM, Mortality Information System; sMAPE, symmetric
+mean absolute percentage error
+
+\vspace{1em}
+\hrule
+
+\section{Introduction}
+
+Cardiovascular diseases cause about 17.9 million deaths a year worldwide \citep{roth2020}
+and around 30\% of all deaths in Brazil \citep{oliveira2020, brant2017}. Age-standardised
+rates have fallen since the 1990s \citep{ribeiro2016}, but population growth and ageing have increased the absolute number \citep{brant2025}: in S\~ao Paulo, the most populous state,
+annual cardiovascular deaths went from 79{,}933 in 2010 to 95{,}538 in 2023. Mortality also
+peaks in winter \citep{sharovsky2002, ferreira2019}, and coronary and stroke beds, emergency
+staff and drug supply must be arranged before that peak. Monthly forecasts of deaths can support this planning. Issued in March, a six-month forecast would cover the July peak and
+could inform the State Health Department's decisions on temporary beds, staffing and drug
+purchases.
+
+Forecasts of cardiovascular mortality in Brazil have addressed long-range trends, such as
+projections to 2030 in five-year intervals \citep{siqueira2020}. Short-term forecasting, a few months ahead, is a distinct problem. Seasonal ARIMA \citep{box2015} and Prophet \citep{taylor2018}
+estimate a model from the target series; foundation models such as TimesFM \citep{das2024}
+and Chronos \citep{ansari2024} are pre-trained on large collections of series and forecast a
+new one without task-specific training \citep{li2025}; and gradient boosting, which dominated
+the M5 competition \citep{makridakis2022}, treats forecasting as a tabular problem.
+
+Foundation models are ranked on archives of thousands of series \citep{godahewa2021,
+aksu2024}, and an average rank does not indicate which model is suitable for a particular indicator.
+On a single series, backtest windows share training data, so aggregate errors carry wide intervals that can contain differences of a few tenths of a percentage point
+\citep{hewamalage2023}.
+
+The primary objective was to test whether any of five models (SARIMA, Prophet, TimesFM,
+XGBoost and CatBoost) was measurably more accurate than the others and than naive references
+on the monthly series of cardiovascular deaths in S\~ao Paulo state from 2010 to 2023. The
+secondary objectives were to measure the effect of the length of training history with the
+test months held fixed, the coverage of the prediction intervals, and the contribution of
+monthly temperature as a covariate.
+
+\section{Methods}\label{sec:metodos}
+
+\subsection{Data}
+
+We used individual death records from the Mortality Information System (SIM) of the
+Brazilian Ministry of Health, distributed by DataSUS \citep{datasus}, for residents of S\~ao
+Paulo state from January 2010 to December 2023. Of 4{,}317{,}224 records, 1{,}217{,}427 had
+an underlying cause in ICD-10 chapter IX, diseases of the circulatory system (I00--I99)
+\citep{icd10}. None was excluded for an invalid date. Aggregated by month of death, they form a series of 168 points with a mean of
+7{,}247 deaths, a minimum of 5{,}811 in February 2011 and a maximum of
+9{,}582 in January 2022 (Figure~\ref{fig:serie}). Death registration in the state is close
+to complete, estimated at 99.9\% in 2016 by record linkage \citep{costa2020}. We did not
+redistribute ill-defined causes (garbage codes), so counts are not directly comparable with
+Global Burden of Disease estimates.
+
+\begin{figure}[htbp]
+\centering
+\input{../paper/figures/fig1_serie}
+\caption{Monthly cardiovascular deaths (ICD-10 I00--I99) among residents of S\~ao Paulo
+state, January 2010 to December 2023. The shaded region marks the 36 target months used in
+Table~\ref{tab:serie}.}
+\label{fig:serie}
+\end{figure}
+
+\subsection{Models}
+
+SARIMA used order $(1,1,1)$ and seasonal order $(0,1,1,12)$ \citep{box2015}. Prophet used
+yearly seasonality, with weekly and daily components turned off for monthly data
+\citep{taylor2018}. TimesFM used the public \texttt{timesfm-2.5-200m-pytorch} checkpoint with
+a 512-point context, zero-shot, without fine-tuning \citep{das2024}. XGBoost
+\citep{chen2016} and CatBoost \citep{prokhorenkova2018} were each wrapped in a recursive
+multi-step forecaster with lags 1 to 12 of the target as the only inputs. No forecast was
+clipped or otherwise post-processed. Three naive references completed the comparison: the
+last observed value (naive), the same month of the previous year (seasonal naive), and the
+seasonal naive with an annual drift.
+
+XGBoost accuracy on this task varied with library version and number of threads (sMAPE
+6.80\% to 6.98\% across seven versions and five thread counts with code, data and seed
+fixed), so we pinned the version and fitted it on one thread. Across two machines with
+different processors the remaining variation was up to 0.10 percentage points
+(Supplementary Section~\ref{sec:s-repro}).
+
+\subsection{Evaluation}
+
+We used rolling origin evaluation \citep{tashman2000} with an expanding window, a minimum of
+60 months of training, a one-month step and a 6-month horizon. This gives 103 windows and
+618 out-of-sample forecasts per model, on identical test months for every model. We report
+mean absolute error (MAE), root mean squared error (RMSE), symmetric mean absolute percentage
+error (sMAPE) and the mean absolute scaled error (MASE) \citep{hyndman2006}.
+
+Forecasts from overlapping windows are dependent, so intervals were obtained by a block
+bootstrap that resamples whole windows, with the six horizons of a window kept together
+($B=10{,}000$, seed 20260817). In each replicate the same windows were used for every model,
+and differences between models were computed within replicate, which gives an interval for
+the paired difference. We also applied the Diebold-Mariano test \citep{diebold1995} with the
+small-sample correction of \citet{harvey1997} at each horizon, with absolute error as loss.
+A HAC variance gave the same conclusions (Supplementary Material).
+
+Before running the comparisons we set the rule for calling a difference established: the
+95\% interval of the paired difference excludes zero and the Diebold-Mariano test reaches
+$p<0.05$ in at least three of the six horizons. A difference that meets only the first
+condition is reported as suggestive.
+
+\subsection{Training history}
+
+We isolated the effect of history length in two ways. First, we compared forecasts with the
+same origin and horizon (186 per model, January 2021 to December 2023) from a run on 2019--2023 data, where
+training windows held 24 to 54 months, and from the main analysis, where they held 132 to
+162 months. Second, we repeated the main analysis on the same 103 origins with training
+limited to the most recent 60 months.
+
+\subsection{Prediction intervals}
+
+SARIMA and Prophet produce native prediction intervals. For both we computed empirical
+coverage of the nominal 95\% interval, mean interval width and the interval score of
+\citet{gneiting2007} by horizon. TimesFM, XGBoost and CatBoost, as configured, produce point
+forecasts only.
+
+\subsection{Temperature}
+
+Cold is the main candidate driver of the winter excess \citep{analitis2008, phung2016,
+ferreira2019}. We took hourly records from the automatic station A701 of the National
+Institute of Meteorology (S\~ao Paulo, Mirante de Santana) \citep{inmet} and computed the
+monthly mean of daily minimum temperature, discarding days with fewer than 18 valid hours
+and months with fewer than 20 valid days; all 168 months were complete. A forecast cannot
+use future observed temperature, so the future value of the covariate was the month-of-year
+mean computed from data up to the end of each training window. As an upper bound on the contribution of a perfect weather forecast, we also ran the models with the observed future temperature. SARIMA, XGBoost and CatBoost received the covariate as a regressor and Prophet
+through \texttt{add\_regressor}; TimesFM has no covariate interface in the version used.
+
+\subsection{Supplementary analyses}
+
+To check that the boosting results did not depend on a suboptimal configuration, we ran six
+feature engineering variants, a Bayesian hyperparameter search of 40 trials restricted to
+the first 60 months, and TabPFN, a pre-trained tabular transformer, under the same protocol.
+We also repeated the main comparison excluding the COVID-19 period, dropping whole windows
+whose test months overlap March 2020 to December 2021, or January 2020 to December 2022.
+
+\subsection{Reproducibility}\label{sec:repro}
+
+All tables and figures are generated by scripts from the per-forecast files, and every
+number in the text was checked against a file written by these scripts. Code, the
+aggregated series and all forecasts are public (see Data availability). We followed the RECORD checklist. Claude (Opus 4.6 to 5.6 and
+Sonnet 4.6; Anthropic) was used to write the analysis and figure code; the authors reviewed every analysis and number.
+
+\subsection{Ethics}
+
+The study used public, de-identified mortality records. Under Resolution No.~510/2016 of the
+Brazilian National Health Council, research on publicly accessible databases without
+individual identification is exempt from ethics committee review.
+
+\section{Results}
+
+\subsection{Accuracy of the five models}
+
+\input{../paper_abc/tables/tab1_desempenho}
+
+Prophet, SARIMA and TimesFM reached sMAPE of 4.70\%, 4.80\% and 4.83\% (Table~\ref{tab:desempenho},
+Supplementary Figure~\ref{fig:smape}). The three are separated by 0.13 percentage points, while the mean width of
+their individual intervals is 1.07 points. None of the three paired differences excluded
+zero, and none of the 18 Diebold-Mariano cells reached significance (Table~\ref{tab:pares}).
+
+\input{../paper_abc/tables/tab2_pares}
+
+The errors of the two boosting models were at least 1.76 points higher. All 36 Diebold-Mariano
+comparisons of a boosting model with one of the three leading models had $p<0.05$, and the
+bootstrap $p$ for each pooled difference was below 0.001.
+
+The seasonal naive method reached 6.27\% (MASE 1.148) and the drift variant 6.18\%. The
+three leading models reduced the error of the seasonal naive by about a quarter (MASE 0.860
+to 0.887). CatBoost (6.59\%) and XGBoost (6.88\%) did not improve on it. For CatBoost the
+paired interval against the seasonal naive was $[-0.056, +0.716]$, and for XGBoost the
+interval excluded zero but no Diebold-Mariano cell did, so neither is established as worse
+than the reference. The naive method that ignores the annual cycle reached 10.74\%.
+
+\subsection{Boosting configurations and a tabular foundation model}
+
+No configuration of the tabular models we evaluated was established as better than the seasonal
+naive method (Supplementary Tables~\ref{tab:variantes} and~\ref{tab:optuna}). Rolling window
+statistics increased the error of both boosting models. The changes that reduced it were those that represented the annual cycle: calendar terms and forecasting the seasonal difference
+$y_t - y_{t-12}$. The best variant reached 6.09\%, with a paired interval against the
+seasonal naive of $[-0.45, +0.10]$. Hyperparameter search restricted to the training period
+moved CatBoost from 6.59\% to 6.42\% and XGBoost from 6.88\% to 7.02\%.
+
+TabPFN reached 5.85\%, the lowest error among the tabular models. Its advantage over the seasonal
+naive (0.42 points, interval $[-0.698, -0.128]$) was significant only at the one-month
+horizon ($p=0.0012$), so it does not meet the criterion over the six-month horizon. Its error was 1.14 points higher than that of Prophet.
+
+\subsection{Removing the pandemic period}
+
+Excluding the COVID-19 windows lowered the error of all three leading models by about the
+same amount; Prophet went from 4.70\% to 3.60\% and 3.47\% under the two exclusions, which
+remove 27 and 41 of the 103 windows (Supplementary Table~\ref{tab:covid}). No pair among the three was distinguishable in any of the three test periods, and under the wider exclusion the error of SARIMA was 0.06 points lower than that of Prophet.
+
+\subsection{Training history}
+
+\input{../paper_abc/tables/tab3_serie}
+
+On the same 186 forecasts, the longer history lowered sMAPE by 1.19 to 1.55 points
+(Table~\ref{tab:serie}). The interval included zero for Prophet, and
+no gain met the established criterion. With short history, TimesFM ranked first and Prophet last.
+
+\input{../paper_abc/tables/tab4_janela}
+
+Limiting training to the most recent 60 months increased the error of SARIMA by 0.66 points, which met the established criterion, and that of Prophet by 0.69 points, with an interval that excluded zero and no
+significant Diebold-Mariano cell (Table~\ref{tab:janela}, Supplementary Figure~\ref{fig:janela}). The error of TimesFM did not change ($+0.09$, $p=0.42$).
+
+
+\subsection{Prediction intervals}
+
+\input{../paper_abc/tables/tab6_calibracao}
+
+At a nominal 95\%, SARIMA intervals covered 84.5\% of observations and Prophet intervals
+77.2\% (Table~\ref{tab:calibracao}). An interval expected to contain the outcome in nineteen of twenty forecasts contained it in about seventeen with SARIMA and fifteen with Prophet. Prophet had narrower intervals (1{,}045 against 1{,}288 deaths a month) and a higher, less favourable, interval score (4{,}468 against 3{,}500), and its coverage fell from
+0.796 at one month to 0.748 at six; SARIMA stayed between 0.854 and 0.835.
+
+\subsection{Temperature}
+
+Temperature reduced the error of SARIMA (0.136 points), CatBoost (0.258) and XGBoost
+(0.368), with intervals excluding zero, and increased the error of Prophet by 0.035 points,
+within its interval (Supplementary Table~\ref{tab:temperatura}). Only XGBoost met the established
+criterion, with 3 of 6 significant horizons, and this verdict depended on the computing
+environment (Supplementary Section~\ref{sec:s-repro}). When calendar terms and seasonal differencing were added to the boosting
+models, the gain from temperature fell to 0.076 points for CatBoost and was no longer observed for XGBoost ($-0.010$) (Supplementary Table~\ref{tab:tempdiffcal}). Replacing the climatological
+covariate with the observed future temperature improved SARIMA by a further 0.03 points.
+
+The series peaks in July, with a mean of 8{,}247 deaths, and reaches its trough in February,
+with 6{,}273, an amplitude of 27.2\% around the mean. The seasonal shape was stable over the
+fourteen years, including the pandemic period (Figure~\ref{fig:serie}).
+
+\section{Discussion}
+
+On a 14-year monthly series of cardiovascular deaths in S\~ao Paulo state, three models of
+different families, a seasonal ARIMA, Prophet and a pre-trained foundation model, were not distinguishable in accuracy. Their error was lower with nine more years of training history, but no gain met
+the established criterion. When history was limited to five years, the accuracy of SARIMA decreased, the decrease for Prophet was suggestive, and that of TimesFM did not change. The coverage of the intervals produced by two of the models was well below the nominal level.
+
+\subsection{Comparison with other studies}
+
+The order of the model families agrees with the large forecasting competitions. In M4,
+combinations of statistical methods were among the most accurate and no pure machine learning method outperformed the combination benchmark \citep{makridakis2018, makridakis2020}. In M5 the
+winners were built on LightGBM \citep{makridakis2022}, but on 42{,}840 related series with
+calendar and price information, where a single model learns across series. Our boosting models used one series and twelve lags, and their error decreased when the calendar was represented through calendar
+terms, seasonal differencing or temperature. The similarity between TimesFM and the classical models also fits evidence that
+simple models remain competitive with transformer architectures on standard forecasting
+benchmarks \citep{zeng2023}.
+
+Foundation model benchmarks summarise performance across archives of many series
+\citep{godahewa2021, aksu2024}. Our result does not contradict them, because a single series does not support that inference. It shows that the difference between models on one series can be much
+smaller than the uncertainty of the comparison, one of the ways in which, as
+\citet{hewamalage2023} show, evaluation practice produces spurious conclusions about
+forecasting methods.
+
+The July peak agrees with the winter excess in myocardial infarction mortality reported for
+the city of S\~ao Paulo \citep{sharovsky2002}, and the stability of the seasonal shape over
+fourteen years, the pandemic included, is consistent with the adequacy of a seasonal model for this series.
+
+\subsection{Interpretation}
+
+Most of the predictable structure of this series is the annual cycle: the seasonal naive method reached 6.27\% sMAPE, and the naive method that ignores the cycle reached 10.74\%. Models that represent the cycle adequately are therefore likely to reach similar accuracy, and the remaining error is dominated by events that no model can anticipate, such as the pandemic, which raised the
+error of all three leading models alike. This may also explain why longer history helped:
+more years give a better estimate of the seasonal shape and of the trend, which for
+absolute counts includes population growth and ageing.
+
+TimesFM does not estimate its parameters from the target series, which may explain why data
+older than five years did not change its accuracy. Its error was still 1.19 points higher with 24 to 54 months than with 132 to 162.
+
+Temperature at monthly resolution added little beyond the calendar: the gain was 0.076 points or less when the boosting models had calendar terms, and a perfect future temperature improved
+SARIMA by 0.03 points. The cardiovascular effect of cold acts over days \citep{analitis2008,
+ferreira2019}, and averaging to monthly minima removes most of that signal. Weekly or daily
+series would be needed to test it.
+
+\subsection{Limitations}
+
+We modelled counts, not rates. Part of what the long history adds is therefore population
+growth and ageing, and this probably overstates the benefit of long history for
+epidemiological change. The series is a single state aggregate, longer and smoother than
+any municipal or regional series, which probably results in lower errors for all models than would be observed in subunits. We did not stratify by age, sex or cause subgroup, which have different
+seasonal patterns. TimesFM was used zero-shot; fine-tuning could change its relative
+position. The comparison with 24 to 54 months rests on 31 windows, which include the pandemic. Death records are consolidated with a delay, so a
+forecast issued in March would rest on preliminary counts. Only two models produced prediction intervals, and both undercovered by 10 to 18
+percentage points, so none of these forecasts provides a reliable interval for planning. Ill-defined causes were not redistributed; a change in their share
+over time would appear in the series as a change in trend.
+
+\subsection{Implications}
+
+For a team forecasting one well-recorded indicator with more than a decade of data, the
+choice among SARIMA, Prophet and a foundation model can be based on cost, transparency and maintenance; SARIMA is the least costly and had the better calibrated intervals. With SARIMA, more than five
+years of history should be kept.
+A foundation model is a candidate where series are short, as for new indicators,
+municipalities or strata, though this needs testing on such series. In either case the
+intervals should be recalibrated before use; conformal prediction can be applied to any point forecaster and offers finite-sample coverage under exchangeability \citep{angelopoulos2023}.
+
+\section{Conclusions}
+
+For monthly cardiovascular mortality in S\~ao Paulo state, the three best models from three
+different families were statistically indistinguishable, and the available prediction
+intervals undercovered. Limiting training to five years reduced the accuracy of SARIMA and did not
+change that of TimesFM; the gain over histories of 24 to 54 months was not established.
+
+\section*{CRediT authorship contribution statement}
+
+\textbf{Fabiano Novaes Barcellos Filho:} Conceptualization, Methodology, Software, Formal analysis,
+Data curation, Writing: original draft, Visualization. \textbf{Isabela Venancio da Silva:}
+Methodology, Software, Validation, Formal analysis, Investigation, Writing: review and editing,
+Visualization.
+\textbf{Victor Hugo Ovani Marchetti:} Investigation, Validation, Writing: review and editing.
+\textbf{Alexandre Chiavegatto Filho:} Conceptualization, Resources, Supervision, Writing: review
+and editing.
+
+\section*{Declaration of competing interests}
+
+The authors declare no competing interests.
+
+\section*{Funding}
+
+This study was financed in part by the Coordena\c{c}\~ao de Aperfei\c{c}oamento de Pessoal de
+N\'ivel Superior, Brazil (CAPES), Finance Code 001. I.V.S. was
+supported by scholarships from CAPES and from the S\~ao Paulo Research Foundation (FAPESP), grant
+\#2026/16346-3. The funders had no role in the study design, analysis, writing or decision to
+submit.
+
+\section*{Data availability}
+
+The aggregated monthly series, the temperature series, every forecast and the code are at
+\url{https://github.com/fabianofilho/cardiovascular-timeseries-prediction}. Individual death
+records are public and distributed by DataSUS.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+
+During the preparation of this work the authors used Claude (Opus 5 to 5.6, Sonnet 4.6 and 5.5;
+Anthropic) to draft and revise the text. After using this tool, the authors reviewed and edited the
+content as needed and take full responsibility for the content of the published article. Use of
+Claude in the analysis and figure code is described in the Methods.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../paper_abc/refs/references}
+
+\input{supplement}
+
+\end{document}
