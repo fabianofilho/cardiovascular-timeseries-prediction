@@ -1,0 +1,245 @@
+{
+ "manuscript.tex": [
+  [
+   "Abstract",
+   "With only the last five years, SARIMA and Prophet lost accuracy and TimesFM did not.",
+   "With only the last five years, the error of SARIMA and Prophet increased and that of TimesFM did not."
+  ],
+  [
+   "Abstract",
+   "Accuracy did not separate the three leading models, SARIMA",
+   "The three leading models were not distinguishable in accuracy, SARIMA"
+  ],
+  [
+   "Introdução",
+   "ageing keep the absolute number rising",
+   "ageing have increased the absolute number"
+  ],
+  [
+   "Introdução",
+   "have to be arranged before that peak, which is the use a monthly forecast of deaths serves.",
+   "must be arranged before that peak. Monthly forecasts of deaths can support this planning."
+  ],
+  [
+   "Introdução",
+   "Forecasting a few months ahead is a different problem.",
+   "Short-term forecasting, a few months ahead, is a distinct problem."
+  ],
+  [
+   "Introdução",
+   "does not say which model to use for a particular indicator",
+   "does not indicate which model is suitable for a particular indicator"
+  ],
+  [
+   "Introdução",
+   "wide intervals that easily contain differences",
+   "wide intervals that can contain differences"
+  ],
+  [
+   "Métodos",
+   "As a ceiling, we also ran the models with the observed future temperature, which bounds what a perfect weather forecast could add.",
+   "As an upper bound on the contribution of a perfect weather forecast, we also ran the models with the observed future temperature."
+  ],
+  [
+   "Métodos",
+   "did not depend on a weak configuration",
+   "did not depend on a suboptimal configuration"
+  ],
+  [
+   "Resultados",
+   "The two boosting models were at least 1.76 points behind.",
+   "The errors of the two boosting models were at least 1.76 points higher."
+  ],
+  [
+   "Resultados",
+   "No configuration of the tabular models we tried was",
+   "No configuration of the tabular models we evaluated was"
+  ],
+  [
+   "Resultados",
+   "made both boosting models worse. The changes that helped were those that gave them the annual cycle:",
+   "increased the error of both boosting models. The changes that reduced it were those that represented the annual cycle:"
+  ],
+  [
+   "Resultados",
+   "the best of the tabular models.",
+   "the lowest error among the tabular models."
+  ],
+  [
+   "Resultados",
+   "It remained 1.14 points behind Prophet.",
+   "Its error was 1.14 points higher than that of Prophet."
+  ],
+  [
+   "Resultados",
+   "No pair among the three separated in any",
+   "No pair among the three was distinguishable in any"
+  ],
+  [
+   "Resultados",
+   "under the wider exclusion SARIMA moved ahead of Prophet by 0.06 points",
+   "under the wider exclusion the error of SARIMA was 0.06 points lower than that of Prophet"
+  ],
+  [
+   "Resultados",
+   "cost SARIMA 0.66 points, meeting the established criterion, and Prophet 0.69 points, with an interval",
+   "increased the error of SARIMA by 0.66 points, which met the established criterion, and that of Prophet by 0.69 points, with an interval"
+  ],
+  [
+   "Resultados",
+   "TimesFM did not change ($+0.09$, $p=0.42$).",
+   "The error of TimesFM did not change ($+0.09$, $p=0.42$)."
+  ],
+  [
+   "Resultados",
+   "A manager told the outcome would fall inside the interval nineteen times in twenty would see it fall inside about seventeen times with SARIMA and fifteen with Prophet.",
+   "An interval expected to contain the outcome in nineteen of twenty forecasts contained it in about seventeen with SARIMA and fifteen with Prophet."
+  ],
+  [
+   "Resultados",
+   "Prophet had the narrower intervals (1{,}045 against 1{,}288 deaths a month) and the worse interval score (4{,}468 against 3{,}500)",
+   "Prophet had narrower intervals (1{,}045 against 1{,}288 deaths a month) and a higher, less favourable, interval score (4{,}468 against 3{,}500)"
+  ],
+  [
+   "Resultados",
+   "and disappeared for XGBoost",
+   "and was no longer observed for XGBoost"
+  ],
+  [
+   "Discussão",
+   "could not be told apart.",
+   "were not distinguishable in accuracy."
+  ],
+  [
+   "Discussão",
+   "When history was cut to five years, SARIMA lost accuracy, the loss for Prophet was suggestive, and TimesFM did not change.",
+   "When history was limited to five years, the accuracy of SARIMA decreased, the decrease for Prophet was suggestive, and that of TimesFM did not change."
+  ],
+  [
+   "Discussão",
+   "The intervals that two of the models produce covered far less than their nominal level.",
+   "The coverage of the intervals produced by two of the models was well below the nominal level."
+  ],
+  [
+   "Discussão",
+   "no pure machine learning method beat the combination benchmark",
+   "no pure machine learning method outperformed the combination benchmark"
+  ],
+  [
+   "Discussão",
+   "Our boosting models had one series and twelve lags, and improved when given the calendar through",
+   "Our boosting models used one series and twelve lags, and their error decreased when the calendar was represented through"
+  ],
+  [
+   "Discussão",
+   "because a single series cannot. It shows that",
+   "because a single series does not support that inference. It shows that"
+  ],
+  [
+   "Discussão",
+   "is what makes a seasonal model sufficient here.",
+   "is consistent with the adequacy of a seasonal model for this series."
+  ],
+  [
+   "Discussão",
+   "repeating last year already gives 6.27\\% sMAPE, and the naive method that ignores the cycle gives 10.74\\%.",
+   "the seasonal naive method reached 6.27\\% sMAPE, and the naive method that ignores the cycle reached 10.74\\%."
+  ],
+  [
+   "Discussão",
+   "Any model that represents the cycle well reaches about the same accuracy, and the remaining error is dominated by events no model sees coming, such as the pandemic,",
+   "Models that represent the cycle adequately are therefore likely to reach similar accuracy, and the remaining error is dominated by events that no model can anticipate, such as the pandemic,"
+  ],
+  [
+   "Discussão",
+   "added little beyond the calendar: the gain disappeared once the boosting models had calendar terms",
+   "added little beyond the calendar: the gain was 0.076 points or less when the boosting models had calendar terms"
+  ],
+  [
+   "Limitações",
+   "which probably makes all models look better than they would on subunits.",
+   "which probably results in lower errors for all models than would be observed in subunits."
+  ],
+  [
+   "Limitações",
+   "so none of the forecasts here can be given to a planner with a reliable interval.",
+   "so none of these forecasts provides a reliable interval for planning."
+  ],
+  [
+   "Implicações",
+   "can rest on cost, transparency and maintenance; SARIMA is the cheapest and had the better intervals.",
+   "can be based on cost, transparency and maintenance; SARIMA is the least costly and had the better calibrated intervals."
+  ],
+  [
+   "Implicações",
+   "conformal prediction wraps any point forecaster and offers",
+   "conformal prediction can be applied to any point forecaster and offers"
+  ]
+ ],
+ "supplement.tex": [
+  [
+   "Suplementar",
+   "CatBoost did not move by more than a tenth of a basis point under the same variation.",
+   "The sMAPE of CatBoost varied by no more than a tenth of a basis point under the same conditions."
+  ],
+  [
+   "Suplementar",
+   "Rolling window statistics made both models worse.",
+   "Rolling window statistics increased the error of both models."
+  ],
+  [
+   "Suplementar",
+   "the search restricted to the training period improved CatBoost by 0.17 points and made XGBoost 0.13 points worse.",
+   "the search restricted to the training period reduced the error of CatBoost by 0.17 points and increased that of XGBoost by 0.13 points."
+  ],
+  [
+   "Suplementar",
+   "0.02 points ahead of the seasonal naive method;",
+   "0.02 points below the seasonal naive method;"
+  ],
+  [
+   "Suplementar",
+   "The best feature engineering variant also lost accuracy under the 60-month sliding window: 0.50 points for CatBoost and 0.41 for XGBoost.",
+   "The error of the best feature engineering variant also increased under the 60-month sliding window, by 0.50 points for CatBoost and 0.41 for XGBoost."
+  ],
+  [
+   "Suplementar",
+   "was 0.74 points ahead of CatBoost and 1.03 ahead of XGBoost.",
+   "was 0.74 points below that of CatBoost and 1.03 below that of XGBoost."
+  ],
+  [
+   "Suplementar",
+   "SARIMA was ahead of TabPFN in four of six horizons.",
+   "SARIMA had a lower error than TabPFN in four of six horizons."
+  ]
+ ],
+ "cover_letter.tex": [
+  [
+   "Carta",
+   "covered only 84.5\\% and 77.2\\% of observations.",
+   "covered 84.5\\% and 77.2\\% of observations."
+  ],
+  [
+   "Carta",
+   "the message is to check interval coverage before spending effort on the choice of model and, with SARIMA, to keep more than five years of data.",
+   "the results support assessing interval coverage before choosing among these models and, with SARIMA, retaining more than five years of data."
+  ]
+ ],
+ "highlights.txt": [
+  [
+   "Highlights",
+   "Prophet, SARIMA and TimesFM could not be told apart on accuracy",
+   "Prophet, SARIMA and TimesFM were not distinguishable in accuracy"
+  ],
+  [
+   "Highlights",
+   "Neither boosting model beat repeating the same month of the previous year",
+   "Neither boosting model outperformed the seasonal naive reference"
+  ],
+  [
+   "Highlights",
+   "SARIMA lost accuracy when trained on only the last five years",
+   "The error of SARIMA increased when training was limited to the last five years"
+  ]
+ ]
+}

@@ -1,0 +1,55 @@
+% Carta de apresentação ao ABC Cardiol. Números copiados do resumo de manuscript.tex, que vêm
+% do gerador de tabelas; se o resumo mudar, esta carta muda junto.
+\documentclass[11pt]{article}
+\begin{document}
+
+Faculdade de Sa\'ude P\'ublica, Universidade de S\~ao Paulo, S\~ao Paulo, Brazil
+
+\aberto{date of submission}
+
+To the Editor-in-Chief, \emph{Arquivos Brasileiros de Cardiologia}
+
+Dear Editor,
+
+We submit for your consideration the manuscript \emph{Training history and model choice in
+forecasting monthly cardiovascular mortality: foundation, classical and boosting models
+compared}, as an Original Article.
+
+Health services that prepare coronary and stroke beds, emergency staff and drug supply for the
+winter rise in cardiovascular deaths need monthly forecasts, and a growing number of studies
+propose pre-trained foundation models for this task. We compared five models (SARIMA, Prophet,
+the TimesFM foundation model, XGBoost and CatBoost) on the monthly count of cardiovascular
+deaths in S\~ao Paulo state from 2010 to 2023, 1,217,427 deaths from the Mortality Information
+System, using 103 rolling origin windows and paired block bootstrap intervals.
+
+The three leading models, Prophet, SARIMA and TimesFM, reached sMAPE between 4.70\% and 4.83\%,
+and no pairwise difference among them was distinguishable from zero. Neither boosting model
+improved on repeating the same month of the previous year. On the same 186 forecasts, nine
+additional years of training reduced error by 1.19 to 1.55 percentage points, with an interval that
+included zero for Prophet. The native 95\% intervals of SARIMA and Prophet covered
+only 84.5\% and 77.2\% of observations. For a service that forecasts one indicator with a long
+record, the practical message is to check interval coverage before spending effort on the choice of model
+and, with SARIMA, to keep more than five years of data.
+
+We chose the \emph{Arquivos} because its readers are the cardiologists and managers who plan
+for the seasonal peak, and because the work continues a line the journal has published: the
+winter increase in myocardial infarction deaths in the city of S\~ao Paulo and the Brazilian
+cardiovascular statistics that frame the burden we forecast.
+
+The manuscript is original, has not been published and is not under consideration elsewhere.
+All authors approved the submission and declare no competing interests. The study used only
+public, de-identified secondary data, exempt from ethics committee review under Resolution
+No. 510/2016 of the Brazilian National Health Council. The authors used Claude (Anthropic) to write
+the analysis and figure code, as described in the Methods, and to draft and revise the text, as stated
+on the title page and in the Mandatory Publication Form. The aggregated
+series, every forecast and all code are public; the repository address is in the Mandatory
+Publication Form, kept out of the manuscript for blind review. The work was financed in part by CAPES, Brazil
+(Finance Code 001).
+
+Sincerely,
+
+Fabiano Novaes Barcellos Filho, on behalf of the authors
+
+fabiano.filho@usp.br, ORCID https://orcid.org/0000-0002-1491-2700
+
+\end{document}

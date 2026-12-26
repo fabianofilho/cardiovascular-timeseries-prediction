@@ -1,0 +1,23 @@
+% gerado por paper_v1b/build_tables.py a partir de paper/tables/tab2_pares.tex -- nao editar a mao
+\begin{table}[htbp]
+\centering
+\small
+\caption{Paired differences in sMAPE among the three most accurate models. A positive difference means the first model has the larger error.}
+\label{tab:pares}
+\begin{tabular}{lrcrc}
+\toprule
+Comparison & Difference (pp) & 95\% CI & $p$ (bootstrap) & DM cells $p<0.05$ \\
+\midrule
+Prophet $-$ SARIMA & $-0.095$ & $[-0.367, +0.157]$ & 0.512 & 0 of 6 \\
+Prophet $-$ TimesFM & $-0.132$ & $[-0.319, +0.056]$ & 0.171 & 0 of 6 \\
+SARIMA $-$ TimesFM & $-0.037$ & $[-0.303, +0.262]$ & 0.768 & 0 of 6 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize
+Differences computed within each bootstrap replicate on the same windows. DM column: horizons with $p<0.05$ out of six. CI: confidence interval; DM: Diebold-Mariano test; pp: percentage points; sMAPE: symmetric mean absolute percentage error.\\
+Source: Mortality Information System (SIM/DATASUS), S\~ao Paulo state, 2010 to 2023.
+\end{minipage}
+\end{table}

@@ -7,7 +7,7 @@
 - Segredo, .env e dado de paciente nunca entram em TODO, BACKLOG, CLAUDE.md ou relatório.
 
 ## Sobre o projeto
-Previsão de mortalidade cardiovascular (CID-10 capítulo I) com dados do SIM/DataSUS. A v1 usa uma série estadual de SP, 2010 a 2023 (168 meses); a v2 amplia para as 27 UFs (plano em `docs/plano_v2_escopo_ampliado.md`). A v1 levou desk reject do IJF em 24/10/2026 e está na tag `ijf-v1-2026-10-24`; a v1b (`paper_v1b/`) segue para o ABC Cardiol.
+Previsão de mortalidade cardiovascular (CID-10 capítulo I) com dados do SIM/DataSUS. A v1 usa uma série estadual de SP, 2010 a 2023 (168 meses); a v2 amplia para as 27 UFs (plano em `docs/plano_v2_escopo_ampliado.md`). A v1 levou desk reject do IJF em 24/10/2026 e está na tag `ijf-v1-2026-10-24`; a v1b segue para a Annals of Epidemiology (`paper_annals/`).
 
 ## Estrutura
 - `src/cv_timeseries/`: pacote (data, evaluate, exog, models, uncertainty).

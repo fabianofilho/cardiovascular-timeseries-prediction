@@ -1,6 +1,6 @@
 # Rodada de revisão
 
-Autoria: **Victor Ovani Marchetti** (victorovanimarchetti@usp.br), agosto de 2026.
+Autoria: **Victor Ovani Marchetti**, agosto de 2026.
 
 Este material existia apenas numa pasta do Drive de uma pessoa. Está aqui para deixar de
 depender disso. Os resultados correspondentes estão em `results/revisao/`.

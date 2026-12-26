@@ -1,7 +1,7 @@
 {
   "_meta": {
     "gerado_por": "tabpfn_benchmark.ipynb",
-    "autoria": "Isabella Saade (isasaade23@gmail.com)",
+    "autoria": "Isabella Saade",
     "protocolo": "103 janelas, horizonte 6, minimo de treino 60, janela expansiva",
     "thinking_mode": false,
     "versoes": {
