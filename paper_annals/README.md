@@ -6,7 +6,7 @@ fontes em `revista.md`.
     cd paper_annals && python build_docx.py                         # .docx em ../build_annals/
     cd paper_annals && tectonic -X compile manuscript.tex --outdir ../build_annals
 
-As tabelas e o `.bib` são os de `paper_abc/`. Desde 26/12/2026 o texto segue a revisão de coautor
+As tabelas com intervalo vêm de `tables/`; as outras e o `.bib`, de `paper_abc/`. Desde 26/12/2026 o texto segue a revisão de coautor
 recebida nesse dia e não é mais derivado do ABC. `tests/test_annals.py` confere os números do texto com
 as tabelas geradas e se cada tabela é citada antes de aparecer.
 
@@ -28,6 +28,11 @@ pelo Fabiano em 22/12/2026. É o registro daquela data: a revisão de 26/12 mudo
 - Todas as edições rastreadas entraram. As tabelas passaram para depois do parágrafo que as cita e as legendas do Word saem numeradas.
 - Diferenças em relação ao arquivo recebido: concordância ("treat", "it shows"), verbo que faltava ("changed sMAPE"), "First" nas limitações, endereço na afiliação (a revista pede) e resumo em 200 palavras.
 - Foram ao suplementar, porque o RECORD ou a Discussão dependem deles: datas inválidas, causas mal definidas, ausência de estratificação e o perfil sazonal.
+
+## Regra de decisão trocada em 26/12/2026
+- A regra inicial tratava janelas sobrepostas como independentes. `scripts/criterio_v3.py` refaz todas as comparações com um teste para séries dependentes e correção de Holm, e gera `tables/`, `figures/` e `results/revisao/criterio_v3.json`. `scripts/simula_criterio.py` mede os falsos positivos das duas regras.
+- As tabelas do ABC ficam como estavam, com a regra inicial.
+- O texto declara a troca e mostra as duas regras (Tabela S6). Aprovações anteriores valem para a versão antiga.
 
 ## Falta
 - [x] Trechos do PR da revisão decididos em 26/12/2026: "no detectable change for TimesFM" no lugar de "without affecting TimesFM"; a frase de que os autores verificaram código, saídas e valores fica

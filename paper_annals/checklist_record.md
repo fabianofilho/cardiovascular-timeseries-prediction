@@ -14,7 +14,7 @@ This is a time series study of an aggregate monthly count. Items written for ind
 | RECORD 1.2 | Geographic region and timeframe in title or abstract | Abstract, Methods: São Paulo state, 2010 to 2023 |
 | RECORD 1.3 | Linkage stated in title or abstract | Not applicable: no linkage |
 | 2 | Scientific background and rationale | Introduction |
-| 3 | Specific objectives and prespecified hypotheses | Introduction, last paragraph; decision rule set before the comparisons in Methods, Evaluation |
+| 3 | Specific objectives and prespecified hypotheses | Introduction, last paragraph; decision rule, revised after the initial results, in Methods, Evaluation |
 | 4 | Key elements of study design early in the paper | Methods, Data to Evaluation |
 | 5 | Setting, locations and relevant dates | Methods, Data (residents of São Paulo state, January 2010 to December 2023) |
 | 6a | Eligibility criteria, sources and methods of selection | Methods, Data: all deaths of residents with underlying cause in ICD-10 I00 to I99 |
@@ -25,7 +25,7 @@ This is a time series study of an aggregate monthly count. Items written for ind
 | 7 | Define outcomes, exposures, predictors, confounders | Methods, Data (outcome), Methods, Models (model inputs), Methods, Temperature (temperature covariate) |
 | RECORD 7.1 | Complete list of codes and algorithms | Methods, Data (I00 to I99); Suppl., Boosting configurations and TabPFN |
 | 8 | Data sources and measurement | Methods, Data (SIM/DATASUS) and Methods, Temperature (INMET station A701, completeness rules) |
-| 9 | Efforts to address bias | Methods, Evaluation and Suppl., Diebold-Mariano variance (identical test months for all models, paired comparisons, decision rule fixed in advance); Methods, Models (library version and threads pinned) |
+| 9 | Efforts to address bias | Methods, Evaluation and Suppl., Decision rules (identical test months for all models, paired comparisons, both decision rules reported); Methods, Models (library version and threads pinned) |
 | 10 | How the study size was arrived at | Methods, Evaluation: 168 monthly points, 103 rolling origins, 618 forecasts per model |
 | 11 | Handling of quantitative variables | Methods, Data (monthly aggregation) and Methods, Temperature (monthly mean of daily minimum temperature) |
 | 12a | Statistical methods | Methods, Models, Methods, Evaluation and Methods, Prediction intervals |
@@ -42,7 +42,7 @@ This is a time series study of an aggregate monthly count. Items written for ind
 | 14b | Missing data per variable | Methods, Temperature (temperature); see RECORD 12.2 (deaths) |
 | 14c | Follow-up time | Not applicable |
 | 15 | Outcome events or summary measures over time | Methods, Data; Figure 1 |
-| 16a | Estimates and their precision | Results, all subsections; Tables 1 to 5 and Table S4 (95% bootstrap intervals and p values) |
+| 16a | Estimates and their precision | Results, all subsections; Tables 1 to 5 and Table S6 (95% intervals and p values) |
 | 16b | Category boundaries | Not applicable |
 | 16c | Relative into absolute risk | Not applicable: absolute errors (deaths per month) are reported in Tables 1 and 5 |
 | 17 | Other analyses (subgroups, sensitivity) | Results, Boosting configurations, Removing the pandemic period and Training history; Suppl., all sections after Computing environment |

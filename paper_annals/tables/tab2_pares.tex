@@ -1,0 +1,23 @@
+% gerado por scripts/criterio_v3.py -- nao editar a mao
+\begin{table}[htbp]
+\centering
+\small
+\caption{Paired differences in sMAPE among the three most accurate models. A positive difference means the first model has the larger error.}
+\label{tab:pares}
+\begin{tabular}{lrcrc}
+\toprule
+Comparison & Difference (pp) & 95\% CI & $p$ & Holm $p$ \\
+\midrule
+Prophet $-$ SARIMA & $-0.095$ & $[-0.551, +0.361]$ & 0.629 & 1.000 \\
+Prophet $-$ TimesFM & $-0.132$ & $[-0.501, +0.238]$ & 0.418 & 1.000 \\
+SARIMA $-$ TimesFM & $-0.037$ & $[-0.413, +0.339]$ & 0.818 & 1.000 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize
+95\% CI and $p$ from a $t$ test for dependent forecasts (equal-weighted cosine estimator, 6 degrees of freedom). Holm $p$: larger of the $p$ values for sMAPE and MAE, adjusted for the 10 pairs of the five models. CI: confidence interval; pp: percentage points; sMAPE: symmetric mean absolute percentage error.\\
+Source: Mortality Information System (SIM/DATASUS), S\~ao Paulo state, 2010 to 2023.
+\end{minipage}
+\end{table}

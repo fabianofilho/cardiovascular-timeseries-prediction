@@ -19,18 +19,18 @@ Health services that prepare beds, staff and drug supply for the winter rise in 
 deaths need monthly forecasts, and a growing number of studies propose pre-trained foundation
 models for this task. We compared SARIMA, Prophet, the TimesFM foundation model, XGBoost and
 CatBoost on the monthly count of cardiovascular deaths in S\~ao Paulo state, Brazil, from 2010 to
-2023: 1,217,427 deaths, 103 rolling origin windows and paired block bootstrap intervals.
+2023: 1,217,427 deaths, 103 rolling origin windows and tests that account for overlapping windows and multiple comparisons.
 
-The three leading models, Prophet, SARIMA and TimesFM, had errors between 4.70\% and 4.83\%, and no
-pairwise difference among them was distinguishable from zero. On the same 186 forecasts, nine
-additional years of training reduced error by 1.19 to 1.55 percentage points, but no gain met the
-criterion we had set for an established difference. The native 95\% intervals of SARIMA and Prophet
+The three leading models, Prophet, SARIMA and TimesFM, had errors between 4.70\% and 4.83\%, and the
+boosting models 6.59\% and 6.88\%. No difference between models was established after adjustment. On the same 186 forecasts, nine
+additional years of training reduced error by 1.19 to 1.55 percentage points, with intervals that included zero. The native 95\% intervals of SARIMA and Prophet
 covered 84.5\% and 77.2\% of observations.
 
 The study fits the interest of the \emph{Annals} in methods and in the assessment of state public
-health data. It tests recent forecasting models on a statewide death registry and reports the
-uncertainty of every comparison. For a health department that forecasts one
-indicator with a long record, the results support assessing interval coverage before choosing among these models and, with SARIMA, retaining more than five years of data.
+health data. It tests recent forecasting models on a statewide death registry and shows that a common way of
+computing uncertainty, which treats overlapping windows as independent, would have declared eleven differences
+that a valid test does not support. For a health department that forecasts one indicator, the results support
+assessing interval coverage and cost before choosing among these models.
 
 Sincerely,
 

@@ -1,0 +1,26 @@
+% gerado por scripts/criterio_v3.py -- nao editar a mao
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.78\textwidth, height=4.6cm,
+  xlabel={Reduction in sMAPE from the temperature covariate (pp)},
+  xmin=-0.40, xmax=0.80,
+  % com valores pequenos o pgfplots gera tick automatico em notacao cientifica
+  % (-5 \cdot 10^-2) e os rotulos colidem. Tick e formato explicitos.
+  xtick={-0.4,-0.2,0.0,0.2,0.4,0.6,0.8},
+  scaled x ticks=false,
+  xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1},
+  ymin=0.4, ymax=4.6, ytick={4,3,2,1}, yticklabels={Prophet,SARIMA,CatBoost,XGBoost},
+  axis lines=left, tick align=outside, tick pos=left,
+]
+\draw[black!45, dashed, line width=0.6pt]
+  (axis cs:0,0.4) -- (axis cs:0,4.6);
+\addplot[draw=cprophet, line width=2.0pt, mark=none] coordinates {(-0.1464,4) (0.0771,4)};
+\addplot[only marks, mark=*, mark size=2.2pt, draw=cprophet, fill=cprophet] coordinates {(-0.0346,4)};
+\addplot[draw=csarima, line width=2.0pt, mark=none] coordinates {(-0.1413,3) (0.4130,3)};
+\addplot[only marks, mark=*, mark size=2.2pt, draw=csarima, fill=csarima] coordinates {(0.1358,3)};
+\addplot[draw=ccatboost, line width=2.0pt, mark=none] coordinates {(-0.2453,2) (0.7616,2)};
+\addplot[only marks, mark=*, mark size=2.2pt, draw=ccatboost, fill=ccatboost] coordinates {(0.2581,2)};
+\addplot[draw=cxgboost, line width=2.0pt, mark=none] coordinates {(0.0788,1) (0.6578,1)};
+\addplot[only marks, mark=*, mark size=2.2pt, draw=cxgboost, fill=cxgboost] coordinates {(0.3683,1)};
+\end{axis}
+\end{tikzpicture}

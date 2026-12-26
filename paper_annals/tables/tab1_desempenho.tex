@@ -1,0 +1,30 @@
+% gerado por scripts/criterio_v3.py -- nao editar a mao
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{Accuracy of five forecasting models and three naive references for monthly cardiovascular deaths in S\~ao Paulo state, 618 out-of-sample forecasts from 103 rolling origin windows with a 6-month horizon.}
+\label{tab:desempenho}
+\begin{tabular}{lrrrcrr}
+\toprule
+Model & MAE & RMSE & sMAPE (\%) & 95\% CI of sMAPE & Width & MASE \\
+\midrule
+Prophet & \textbf{355.2} & 515.8 & \textbf{4.70} & $[2.89, 6.51]$ & 3.61 & \textbf{0.860} \\
+SARIMA & 363.3 & \textbf{508.1} & 4.80 & $[2.96, 6.63]$ & 3.67 & 0.880 \\
+TimesFM & 366.0 & 513.4 & 4.83 & $[3.07, 6.60]$ & 3.53 & 0.887 \\
+CatBoost & 500.9 & 673.6 & 6.59 & $[3.83, 9.35]$ & 5.52 & 1.213 \\
+XGBoost & 521.3 & 691.6 & 6.88 & $[4.11, 9.65]$ & 5.54 & 1.263 \\
+\midrule
+Seasonal naive + drift & 468.1 & 637.9 & 6.18 & $[3.71, 8.64]$ & 4.93 & 1.134 \\
+Seasonal naive & 474.0 & 654.4 & 6.27 & $[3.35, 9.19]$ & 5.84 & 1.148 \\
+Naive & 810.7 & 1003.0 & 10.74 & $[9.90, 11.58]$ & 1.68 & 1.964 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize
+MAE and RMSE in deaths per month. MASE is scaled by the in-sample one-step MAE of the seasonal naive method, so the benchmark is the seasonal naive row (1.148), not 1. Bold, best among the five models. 95\% CI, from a standard error for dependent forecasts (equal-weighted cosine estimator, 6 degrees of freedom); Width, its span in pp. CI: confidence interval; MAE: mean absolute error; MASE: mean absolute scaled error; RMSE: root mean squared error; sMAPE: symmetric mean absolute percentage error.\\
+Source: Mortality Information System (SIM/DATASUS), S\~ao Paulo state, 2010 to 2023.
+\end{minipage}
+\end{table}

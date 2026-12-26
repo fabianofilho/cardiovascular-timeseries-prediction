@@ -1,0 +1,55 @@
+% gerado por scripts/criterio_v3.py -- nao editar a mao
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Paired differences in sMAPE under the initial and the revised decision rules.}
+\label{tab:regras}
+\begin{tabular}{lrccccr}
+\toprule
+& & \multicolumn{3}{c}{Initial rule} & \multicolumn{2}{c}{Revised rule} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-7}
+Comparison & Difference (pp) & 95\% CI & DM cells $p<0.05$ & Met & 95\% CI & Holm $p$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Between models}} \\
+Prophet $-$ SARIMA & $-0.095$ & $[-0.367, +0.157]$ & 0 of 6 & no & $[-0.551, +0.361]$ & 1.000 \\
+Prophet $-$ TimesFM & $-0.132$ & $[-0.319, +0.056]$ & 0 of 6 & no & $[-0.501, +0.238]$ & 1.000 \\
+Prophet $-$ CatBoost & $-1.888$ & $[-2.403, -1.397]$ & 6 of 6 & yes & $[-3.573, -0.203]$ & 0.265 \\
+Prophet $-$ XGBoost & $-2.179$ & $[-2.743, -1.637]$ & 6 of 6 & yes & $[-3.836, -0.523]$ & 0.223 \\
+SARIMA $-$ TimesFM & $-0.037$ & $[-0.303, +0.262]$ & 0 of 6 & no & $[-0.413, +0.339]$ & 1.000 \\
+SARIMA $-$ CatBoost & $-1.794$ & $[-2.269, -1.316]$ & 6 of 6 & yes & $[-3.280, -0.307]$ & 0.235 \\
+SARIMA $-$ XGBoost & $-2.085$ & $[-2.625, -1.549]$ & 6 of 6 & yes & $[-3.574, -0.595]$ & 0.173 \\
+TimesFM $-$ CatBoost & $-1.757$ & $[-2.254, -1.283]$ & 6 of 6 & yes & $[-3.525, +0.012]$ & 0.302 \\
+TimesFM $-$ XGBoost & $-2.048$ & $[-2.607, -1.514]$ & 6 of 6 & yes & $[-3.820, -0.276]$ & 0.265 \\
+CatBoost $-$ XGBoost & $-0.291$ & $[-0.471, -0.110]$ & 1 of 6 & no & $[-0.601, +0.019]$ & 0.302 \\
+\multicolumn{7}{l}{\textit{Against the seasonal naive}} \\
+Prophet & $-1.568$ & $[-1.941, -1.203]$ & 6 of 6 & yes & $[-2.784, -0.353]$ & 0.098 \\
+SARIMA & $-1.474$ & $[-1.927, -1.033]$ & 6 of 6 & yes & $[-2.703, -0.245]$ & 0.105 \\
+TimesFM & $-1.437$ & $[-1.817, -1.062]$ & 6 of 6 & yes & $[-2.797, -0.077]$ & 0.124 \\
+CatBoost & $+0.320$ & $[-0.056, +0.716]$ & 0 of 6 & no & $[-0.981, +1.621]$ & 0.569 \\
+XGBoost & $+0.611$ & $[+0.183, +1.072]$ & 0 of 6 & no & $[-0.637, +1.860]$ & 0.552 \\
+\multicolumn{7}{l}{\textit{Short $-$ long history (31 windows)}} \\
+Prophet & $+1.554$ & $[-0.209, +3.448]$ & 0 of 6 & no & $[-5.992, +9.099]$ & 0.729 \\
+SARIMA & $+1.197$ & $[+0.064, +2.444]$ & 2 of 6 & no & $[-2.374, +4.768]$ & 0.729 \\
+TimesFM & $+1.191$ & $[+0.352, +1.966]$ & 1 of 6 & no & $[-1.180, +3.562]$ & 0.625 \\
+\multicolumn{7}{l}{\textit{Expanding $-$ last 60 months}} \\
+Prophet & $-0.690$ & $[-1.159, -0.219]$ & 0 of 6 & no & $[-1.883, +0.504]$ & 0.828 \\
+SARIMA & $-0.663$ & $[-1.008, -0.346]$ & 3 of 6 & yes & $[-1.285, -0.041]$ & 0.201 \\
+TimesFM & $+0.088$ & $[-0.125, +0.307]$ & 0 of 6 & no & $[-0.622, +0.798]$ & 1.000 \\
+CatBoost & $-0.053$ & $[-0.288, +0.176]$ & 0 of 6 & no & $[-0.672, +0.566]$ & 1.000 \\
+XGBoost & $+0.024$ & $[-0.258, +0.303]$ & 0 of 6 & no & $[-0.478, +0.525]$ & 1.000 \\
+\multicolumn{7}{l}{\textit{Without $-$ with temperature}} \\
+Prophet & $-0.035$ & $[-0.081, +0.013]$ & 0 of 6 & no & $[-0.146, +0.077]$ & 0.769 \\
+SARIMA & $+0.136$ & $[+0.034, +0.257]$ & 1 of 6 & no & $[-0.141, +0.413]$ & 0.769 \\
+CatBoost & $+0.258$ & $[+0.073, +0.452]$ & 1 of 6 & no & $[-0.245, +0.762]$ & 0.769 \\
+XGBoost & $+0.368$ & $[+0.190, +0.548]$ & 3 of 6 & yes & $[+0.079, +0.658]$ & 0.105 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize
+Initial rule: percentile bootstrap of whole windows drawn independently, with the interval excluding zero and the DM test below 0.05 in at least three of six horizons. Revised rule: $t$ test with the equal-weighted cosine estimator (6 degrees of freedom; 3 for the 31 windows), largest $p$ of sMAPE and MAE, Holm adjustment within each block. No comparison meets the revised rule. CI: confidence interval; DM: Diebold-Mariano test; MAE: mean absolute error; pp: percentage points; sMAPE: symmetric mean absolute percentage error.\\
+Source: Mortality Information System (SIM/DATASUS), S\~ao Paulo state, 2010 to 2023.
+\end{minipage}
+\end{table}

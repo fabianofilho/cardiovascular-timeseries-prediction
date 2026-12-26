@@ -23,7 +23,7 @@ environment. On a second machine with a different processor architecture, the sa
 and one thread gave 6.83\% for XGBoost and 6.41\% for its temperature variant (6.51\% in
 the pinned environment). This
 difference is small against every comparison between models in the paper, but it changes
-the count of significant horizons for the temperature gain of XGBoost (main text, Temperature):
+the count of significant Diebold-Mariano horizons for the temperature gain of XGBoost (Table~\ref{tab:regras}):
 3 of 6 in the pinned environment, 4 of 6 on the second machine, and 2 of 6 with an earlier,
 unpinned library version.
 
@@ -42,9 +42,8 @@ Figure~\ref{fig:smape} shows the errors and intervals of Table~\ref{tab:desempen
 
 \begin{figure}[htbp]
 \centering
-\input{../paper/figures/fig2_smape_ic}
-\caption{sMAPE by model with 95\% block bootstrap intervals over the 103 rolling origin
-windows. The grey band spans the point estimates of the three most accurate models.}
+\input{figures/fig2_smape_ic}
+\caption{sMAPE by model over the 103 rolling origin windows, with 95\% intervals that account for overlapping windows. The grey band spans the point estimates of the three most accurate models.}
 \label{fig:smape}
 \end{figure}
 
@@ -53,11 +52,11 @@ windows. The grey band spans the point estimates of the three most accurate mode
 Table~\ref{tab:variantes} changes one element of the boosting feature set at a time. Rolling window statistics increased the error of both models. Fourier calendar terms and forecasting the
 seasonal difference helped, and the best combination with one model per horizon reached
 6.09\% for CatBoost against 6.27\% for the seasonal naive method, with a paired interval
-containing zero and no significant horizon. In Table~\ref{tab:optuna}, the search restricted to the training period reduced the error of CatBoost by 0.17 points and increased that of XGBoost by 0.13 points.
+containing zero. In Table~\ref{tab:optuna}, the search restricted to the training period reduced the error of CatBoost by 0.17 points and increased that of XGBoost by 0.13 points.
 With the test windows exposed, CatBoost reached 6.35\% and XGBoost 6.25\%, 0.02 points below the seasonal naive method; these values come from configurations selected on the test set
 and bound what tuning could achieve.
 
-\input{../paper_abc/tables/s1_variantes}
+\input{tables/s1_variantes}
 
 \input{../paper_abc/tables/s2_optuna}
 
@@ -67,17 +66,16 @@ kept, so it has no paired interval.
 \section{TabPFN}
 
 TabPFN received the same twelve lags as the boosting models. Its sMAPE of 5.85\% was 0.74 points below that of CatBoost and 1.03 below that of XGBoost. Against the seasonal naive method its
-advantage was 0.42 points (interval $[-0.698, -0.128]$), and against the drift variant 0.33
-points ($[-0.622, -0.031]$). The Diebold-Mariano test was significant only at the one-month
-horizon ($p=0.0012$ and $p=0.0044$), with $p$ above 0.35 from the third horizon onward, so
-the advantage is confined to the first month. SARIMA had a lower error than TabPFN in four of six horizons.
+advantage was 0.42 points (95\% CI, $-1.185$ to $+0.338$), and against the drift variant 0.33
+points ($-0.871$ to $+0.209$). None of the four differences was established after adjustment (adjusted $p$ of 0.368 against each naive method,
+0.159 against CatBoost and 0.064 against XGBoost). SARIMA had a lower error than TabPFN in four of six horizons.
 
 \section{COVID-19 period}
 
 Table~\ref{tab:covid} repeats the comparison of the three leading models without the windows that
 overlap each pandemic period.
 
-\input{../paper_abc/tables/s3_covid}
+\input{tables/s3_covid}
 
 \section{Temperature and the calendar}
 
@@ -85,15 +83,15 @@ Table~\ref{tab:temperatura} and Figure~\ref{fig:temp} show the accuracy of each 
 temperature, and Table~\ref{tab:tempdiffcal} shows the gain of the boosting models once the calendar is
 represented.
 
-\input{../paper_abc/tables/tab5_temperatura}
+\input{tables/tab5_temperatura}
 
 \input{../paper_abc/tables/s4_temp_calendario}
 
 \begin{figure}[htbp]
 \centering
-\input{../paper/figures/fig6_temperatura}
+\input{figures/fig6_temperatura}
 \caption{Reduction in sMAPE from adding monthly minimum temperature under the climatology
-policy, with 95\% paired bootstrap intervals. Positive values favour the model with
+policy, with 95\% intervals that account for overlapping windows. Positive values favour the model with
 temperature.}
 \label{fig:temp}
 \end{figure}
@@ -111,10 +109,20 @@ positive value is the accuracy lost by discarding older history.}
 \label{fig:janela}
 \end{figure}
 
-\section{Diebold-Mariano variance}
+\section{Decision rules}\label{sec:s-regras}
+
+The initial rule resampled whole windows as if they were independent. Neighbouring windows share up to five
+of their six test months, so these intervals were too narrow. We simulated models of equal accuracy, with errors made of a
+component common to all models, a component of each model in each month, both with autocorrelation of 0, 0.5 or 0.8, and
+noise. Over 2{,}000 runs per scenario with 103 windows and five models, the bootstrap interval of a pair excluded zero in 37\% to 51\% of cases
+instead of 5\%, and the initial rule declared at least one false difference in 28\% to 54\% of runs, against 4\% to 5\% for the revised rule. With 31 windows and three
+contrasts, the proportions were 13\% to 30\% and 4\% to 5\%. The degrees of freedom were chosen by
+simulation, without using the data. Table~\ref{tab:regras} shows both rules for every main comparison.
+
+\input{tables/s5_regras}
 
 A HAC variance with a Bartlett kernel and Newey-West bandwidth left all 90 pairwise cells of
-the Diebold-Mariano test on the same side of the 5\% threshold as the main analysis.
+the Diebold-Mariano test on the same side of the 5\% threshold as the initial analysis.
 
 \section{Error by horizon and seasonal profile}
 
