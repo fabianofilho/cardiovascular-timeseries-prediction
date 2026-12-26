@@ -37,7 +37,8 @@ pelo Fabiano em 22/12/2026. É o registro daquela data: a revisão de 26/12 mudo
 - Foram ao suplementar, porque o RECORD ou a Discussão dependem deles: datas inválidas, causas mal definidas, ausência de estratificação e o perfil sazonal.
 
 ## Falta
-- [ ] Fabiano confere os trechos listados no PR da revisão
+- [x] Trechos do PR da revisão decididos em 26/12/2026: "no detectable change for TimesFM" no lugar de "without affecting TimesFM"; a frase de que os autores verificaram código, saídas e valores fica
+- [ ] No ok final, cada coautor confirma que verificou código, saídas e valores, como diz o Methods. Quem não verificou verifica ou pede a troca da frase
 - [x] ORCID dos três, tirados do registro público do ORCID em 22/12/2026 (nome e USP ou histórico batem; falta só cada um dizer se usa esse): Isabela Venancio da Silva 0000-0003-0156-7837, Victor Hugo Ovani Marchetti 0000-0002-7546-8738 (o registro dele ainda não cita a USP), Alexandre Chiavegatto Filho 0000-0003-3251-9600
 - [x] Methodology e Software de volta às contribuições da Isa em 22/12/2026 (ok do Fabiano): constavam na versão do IJF, pela decisão de 07/10, e saíram na reescrita de 24/10 sem motivo registrado
 - [x] Isa avisada dessa correção no grupo Visa Papers em 23/12/2026

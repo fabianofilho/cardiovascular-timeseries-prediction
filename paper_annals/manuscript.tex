@@ -28,7 +28,7 @@ ORCID https://orcid.org/0000-0002-1491-2700
 
 \textbf{Methods:} In this retrospective time series study, SARIMA, Prophet, TimesFM foundation model, XGBoost and CatBoost were used to forecast monthly cardiovascular deaths from the Mortality Information System, S\~ao Paulo state, Brazil, 2010 to 2023 (1{,}217{,}427 deaths), over 103 rolling origin windows with a 6-month horizon and paired block bootstrap intervals.
 
-\textbf{Results:} Prophet, SARIMA and TimesFM had symmetric mean absolute percentage errors of 4.70\% to 4.83\%, and no pairwise difference was distinguishable from zero ($p$ from 0.171 to 0.768). Neither boosting model improved on repeating the same month of the previous year. On the same 186 forecasts, nine additional years of training reduced error by 1.19 to 1.55 percentage points ($p$ from 0.005 to 0.094), with the Prophet interval including zero. With only the last five years, the error of SARIMA and Prophet increased and that of TimesFM did not. The native 95\% intervals of SARIMA and Prophet covered 84.5\% and 77.2\% of observations, respectively.
+\textbf{Results:} Prophet, SARIMA and TimesFM had symmetric mean absolute percentage errors of 4.70\% to 4.83\%, and no pairwise difference was distinguishable from zero ($p$ from 0.171 to 0.768). Neither boosting model improved on repeating the same month of the previous year. On the same 186 forecasts, nine additional years of training reduced error by 1.19 to 1.55 percentage points ($p$ from 0.005 to 0.094), with the Prophet interval including zero. With only the last five years, the error of SARIMA and Prophet increased, with no detectable change for TimesFM. The native 95\% intervals of SARIMA and Prophet covered 84.5\% and 77.2\% of observations, respectively.
 
 \textbf{Conclusions:} The three leading models were not distinguishable in accuracy, SARIMA benefited from more than five years of history, and native intervals need recalibration.
 
@@ -282,7 +282,8 @@ covariate with the observed future temperature improved SARIMA by a further 0.03
 On a 14-year monthly series of cardiovascular deaths in S\~ao Paulo state, three models of
 different families, a seasonal ARIMA, Prophet and a pre-trained foundation model, were
 indistinguishable in accuracy. Their error was lower with nine additional years of training history, but no gain met
-the established criterion. When history was limited to five years, the accuracy of SARIMA decreased, the decrease for Prophet was suggestive, and that of TimesFM did not change. The empirical coverage of
+the established criterion. When history was limited to five years, the accuracy of SARIMA decreased, the
+decrease for Prophet was suggestive, and there was no detectable change for TimesFM. The empirical coverage of
 the intervals produced by SARIMA and Prophet was well below the nominal level.
 
 The ranking of model families agrees with major forecasting competitions. In M4,
@@ -306,7 +307,7 @@ error of all three leading models alike. This may also explain why longer histor
 absolute counts includes population growth and ageing.
 
 TimesFM does not estimate its parameters from the target series, which may explain why data
-older than five years did not change its accuracy. Its error was still 1.19 points higher with 24 to 54 months than with 132 to 162.
+older than five years did not detectably change its accuracy. Its error was still 1.19 points higher with 24 to 54 months than with 132 to 162.
 
 Temperature at monthly resolution added little beyond the calendar. The gain was 0.076 points or less when the boosting models had calendar terms, and a perfect future temperature improved
 SARIMA by 0.03 points. The cardiovascular effect of cold acts over days \citep{analitis2008,
@@ -335,7 +336,7 @@ intervals should be recalibrated before use; conformal prediction can be applied
 
 For monthly cardiovascular mortality in S\~ao Paulo state, Prophet, SARIMA, and TimesFM, representing
 three distinct model families, were statistically indistinguishable in accuracy. Limiting training to
-five years reduced the accuracy of SARIMA without affecting TimesFM, whereas gains over 24- to 54-month
+five years reduced the accuracy of SARIMA, with no detectable change for TimesFM, whereas gains over 24- to 54-month
 histories did not meet the pre-specified criterion. Because available native prediction intervals
 substantially undercovered, recalibration is required before these forecasts can reliably inform health
 system planning.
