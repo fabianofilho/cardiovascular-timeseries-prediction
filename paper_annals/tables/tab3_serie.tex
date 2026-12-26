@@ -1,0 +1,23 @@
+% gerado por scripts/criterio_v3.py -- nao editar a mao
+\begin{table}[htbp]
+\centering
+\small
+\caption{sMAPE of the same 186 forecasts per model with short and long training history, January 2021 to December 2023.}
+\label{tab:serie}
+\begin{tabular}{lrrrcrc}
+\toprule
+Model & 24--54 months & 132--162 months & Gain (pp) & 95\% CI & $p$ & Holm $p$ \\
+\midrule
+Prophet & 7.68 & 6.13 & 1.55 & $[-5.992, +9.099]$ & 0.559 & 0.729 \\
+SARIMA & 7.45 & 6.26 & 1.20 & $[-2.374, +4.768]$ & 0.364 & 0.729 \\
+TimesFM & 7.30 & 6.11 & 1.19 & $[-1.180, +3.562]$ & 0.208 & 0.625 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize
+Same origins and horizons (31 windows). 95\% CI and $p$ from a $t$ test for dependent forecasts (equal-weighted cosine estimator, 3 degrees of freedom). Holm $p$: larger of the $p$ values for sMAPE and MAE, adjusted for the three comparisons of the table. CI: confidence interval; pp: percentage points; sMAPE: symmetric mean absolute percentage error.\\
+Source: Mortality Information System (SIM/DATASUS), S\~ao Paulo state, 2010 to 2023.
+\end{minipage}
+\end{table}

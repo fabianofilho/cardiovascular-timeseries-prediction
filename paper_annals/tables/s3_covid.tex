@@ -1,0 +1,26 @@
+% gerado por scripts/criterio_v3.py -- nao editar a mao
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{sMAPE of the three most accurate models with and without the COVID-19 period in the test set.}
+\label{tab:covid}
+\begin{tabular}{lrrrrcc}
+\toprule
+& & \multicolumn{3}{c}{sMAPE (\%)} & \multicolumn{2}{c}{Leading three} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-7}
+Test period & Windows & Prophet & SARIMA & TimesFM & Pairs separated & Lowest $p$ \\
+\midrule
+Full test period & 103 & 4.70 & 4.80 & 4.83 & 0 of 3 & 0.418 \\
+Excluding 2020-03 to 2021-12 & 76 & 3.60 & 3.74 & 3.66 & 0 of 3 & 0.510 \\
+Excluding 2020-01 to 2022-12 & 62 & 3.47 & 3.41 & 3.59 & 0 of 3 & 0.226 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize
+Windows whose test months overlap the excluded range are dropped whole, so the pairing is kept; no model is refitted. Pairs separated: paired comparisons among the three that meet the rule for an established difference. Lowest $p$: smallest unadjusted $p$ for sMAPE among the three pairs. After exclusion, the remaining windows were treated as consecutive. sMAPE: symmetric mean absolute percentage error.\\
+Source: Mortality Information System (SIM/DATASUS), S\~ao Paulo state, 2010 to 2023.
+\end{minipage}
+\end{table}

@@ -2,7 +2,7 @@
 
 Rodar de dentro de paper_annals/:  python build_docx.py
 
-Reaproveita o pré-processamento de paper_abc/build_docx.py e as tabelas de paper_abc/tables.
+Reaproveita o pré-processamento de paper_abc/build_docx.py e as tabelas de tables/ (criterio_v3.py) e de paper_abc/tables.
 Muda o que a Annals pede: revisão não cega, referência entre colchetes, 3.000 palavras no texto,
 resumo de 200, 6 tabelas e figuras e highlights de 85 caracteres. Sai com erro se passar.
 """
@@ -26,6 +26,7 @@ LIMITES = {"texto": 3000, "resumo": 200, "tabelas e figuras": 6, "maior highligh
 def ler(nome: str) -> str:
     """Lê o .tex com as tabelas já dentro, porque o pré-processamento do ABC só acha tables/."""
     tex = Path(nome).read_text(encoding="utf-8")
+    tex = re.sub(r"\\input\{figures/(\w+)\}", r"\\includegraphics[width=\\textwidth]{figures/\1.png}", tex)
     return re.sub(r"\\input\{(\.\./paper_abc/tables/\w+)\}",
                   lambda m: Path(m.group(1) + ".tex").read_text(encoding="utf-8"), tex)
 

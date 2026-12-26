@@ -80,3 +80,33 @@ def dm_test(d: np.ndarray, h: int) -> tuple[float, float]:
     dm_corrigido = dm * correcao
     p = 2 * (1 - stats.t.cdf(abs(dm_corrigido), df=n - 1))
     return float(dm_corrigido), float(p)
+
+
+def ewc_teste(x: np.ndarray, nu: int = 6, nivel: float = 0.95) -> dict[str, np.ndarray]:
+    """Teste t para a media de series dependentes, uma por coluna de `x` (janela x comparacao).
+
+    Variancia de longo prazo por `nu` cossenos de peso igual (EWC, Lazarus et al. 2018), com t
+    de `nu` graus de liberdade. O bootstrap de janelas soltas trata como independentes janelas
+    que compartilham meses de teste e da intervalo estreito demais.
+    """
+    n = len(x)
+    if not 1 <= nu < n:
+        raise ValueError(f"nu {nu} fora de 1..{n - 1}")
+    if (np.ptp(x, axis=0) == 0).any():
+        raise ValueError("serie constante: o teste nao se aplica")
+    tempo = (np.arange(n) + 0.5) / n
+    base = np.sqrt(2.0 / n) * np.cos(np.pi * np.outer(np.arange(1, nu + 1), tempo))
+    media = x.mean(axis=0)
+    ep = np.sqrt((np.einsum("kt,tj->kj", base, x) ** 2).mean(axis=0) / n)
+    q = stats.t.ppf(0.5 + nivel / 2, nu)
+    return {"media": media, "low": media - q * ep, "high": media + q * ep,
+            "p": 2.0 * stats.t.sf(np.abs(media / ep), nu)}
+
+
+def holm(p) -> np.ndarray:
+    """p ajustado de Holm, na ordem de entrada."""
+    p = np.asarray(p, dtype=float)
+    ordem = np.argsort(p, kind="stable")
+    ajustado = np.empty_like(p)
+    ajustado[ordem] = np.minimum(np.maximum.accumulate(p[ordem] * np.arange(len(p), 0, -1)), 1.0)
+    return ajustado

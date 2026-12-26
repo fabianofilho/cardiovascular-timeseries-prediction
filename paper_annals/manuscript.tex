@@ -26,16 +26,15 @@ ORCID https://orcid.org/0000-0002-1491-2700
 
 \textbf{Purpose:} To compare five forecasting models on one long health series and to measure how much training history and interval calibration matter.
 
-\textbf{Methods:} In this retrospective time series study, SARIMA, Prophet, TimesFM foundation model, XGBoost and CatBoost were used to forecast monthly cardiovascular deaths from the Mortality Information System, S\~ao Paulo state, Brazil, 2010 to 2023 (1{,}217{,}427 deaths), over 103 rolling origin windows with a 6-month horizon and paired block bootstrap intervals.
+\textbf{Methods:} In this retrospective time series study, SARIMA, Prophet, TimesFM foundation model, XGBoost and CatBoost were used to forecast monthly cardiovascular deaths from the Mortality Information System, S\~ao Paulo state, Brazil, 2010 to 2023 (1{,}217{,}427 deaths), over 103 rolling origin windows with a 6-month horizon. Paired tests accounted for dependent forecasts, with Holm adjustment.
 
-\textbf{Results:} Prophet, SARIMA and TimesFM had symmetric mean absolute percentage errors of 4.70\% to 4.83\%, and no pairwise difference was distinguishable from zero ($p$ from 0.171 to 0.768). Neither boosting model improved on repeating the same month of the previous year. On the same 186 forecasts, nine additional years of training reduced error by 1.19 to 1.55 percentage points ($p$ from 0.005 to 0.094), with the Prophet interval including zero. With only the last five years, the error of SARIMA and Prophet increased, with no detectable change for TimesFM. The native 95\% intervals of SARIMA and Prophet covered 84.5\% and 77.2\% of observations, respectively.
+\textbf{Results:} Prophet, SARIMA and TimesFM had symmetric mean absolute percentage errors of 4.70\% to 4.83\%, CatBoost 6.59\% and XGBoost 6.88\%, against 6.27\% for the seasonal naive method. No difference between models was established after adjustment (smallest adjusted $p=0.173$). On the same 186 forecasts, nine additional years of training reduced error by 1.19 to 1.55 percentage points, with intervals including zero ($p$ from 0.208 to 0.559). Limiting training to five years increased the error of SARIMA by 0.66 points (adjusted $p=0.201$). The native 95\% intervals of SARIMA and Prophet covered 84.5\% and 77.2\% of observations.
 
-\textbf{Conclusions:} The three leading models were not distinguishable in accuracy, SARIMA benefited from more than five years of history, and native intervals need recalibration.
+\textbf{Conclusions:} Fourteen years of monthly data did not establish a difference in accuracy between models or a benefit of longer training history. Native intervals need recalibration.
 
 \noindent\textbf{Keywords:} Cardiovascular Diseases; Mortality; Forecasting; Machine Learning; Time Series; Brazil
 
-\noindent\textbf{Abbreviations:} CI, confidence interval; DM, Diebold-Mariano; HAC, heteroskedasticity and
-autocorrelation consistent; ICD-10, International
+\noindent\textbf{Abbreviations:} CI, confidence interval; ICD-10, International
 Classification of Diseases, 10th revision; MAE, mean absolute error; MASE, mean absolute scaled
 error; MPIW, mean prediction interval width; RMSE, root mean squared error; SARIMA, seasonal
 autoregressive integrated moving average; SIM, Mortality Information System; sMAPE, symmetric
@@ -124,18 +123,20 @@ We used rolling origin evaluation \citep{tashman2000} with an expanding window, 
 mean absolute error (MAE), root mean squared error (RMSE), symmetric mean absolute percentage
 error (sMAPE) and the mean absolute scaled error (MASE) \citep{hyndman2006}.
 
-Forecasts from overlapping windows are dependent, so intervals were obtained by a block
-bootstrap that resamples whole windows, with the six horizons of a window kept together
-($B=10{,}000$, seed 20260817). In each replicate, the same windows were used for every model,
-and differences between models were computed within replicate, yielding an interval for the paired difference. We also applied the Diebold-Mariano test \citep{diebold1995} with the
-small-sample correction of \citet{harvey1997} at each horizon, with absolute error as loss.
-Using a heteroskedasticity and autocorrelation consistent (HAC) variance estimator led to the
-same conclusions (Supplementary Material).
+Forecasts from overlapping windows are dependent, because neighbouring windows share test
+months. For each comparison, we averaged the error over the six horizons of each window and
+tested the mean paired difference with a $t$ test based on the equal-weighted cosine estimator of
+the long-run variance \citep{lazarus2018}, with 6 degrees of freedom (3 for the comparison with 31
+windows). The same standard error gave the 95\% confidence intervals. A difference was considered
+established when sMAPE and MAE had the same sign and the larger of their two $p$-values was below
+0.05 after Holm adjustment \citep{holm1979} within each set of comparisons.
 
-Before running the comparisons, we pre-specified the rule for considering a difference established: the
-95\% interval of the paired difference excludes zero and the Diebold-Mariano test reaches
-$p<0.05$ in at least three of the six horizons. A difference that meets only the first
-condition is reported as suggestive.
+This rule replaced our initial one after the initial results were known. The initial rule required
+a bootstrap interval, from windows resampled independently, that excluded zero, and a
+Diebold-Mariano test \citep{diebold1995, harvey1997} with $p<0.05$ in at least three of the six
+horizons. In simulations with five equally accurate models, it declared at least one false difference
+in 28\% to 54\% of runs, against 4\% to 5\% for the revised rule. Both are reported in
+Supplementary Table~\ref{tab:regras}.
 
 \subsection*{Training history}
 
@@ -189,31 +190,29 @@ individual identification is exempt from ethics committee review.
 \subsection*{Accuracy of the five models}
 
 Across the 618 out-of-sample forecasts (103 rolling-origin windows), Prophet, SARIMA, and TimesFM
-had comparable accuracy, with sMAPE values of 4.70\% (95\% CI, 4.17\% to 5.27\%), 4.80\% (95\% CI,
-4.29\% to 5.33\%), and 4.83\% (95\% CI, 4.32\% to 5.39\%), respectively (Table~\ref{tab:desempenho};
+had comparable accuracy, with sMAPE values of 4.70\% (95\% CI, 2.89\% to 6.51\%), 4.80\% (95\% CI,
+2.96\% to 6.63\%), and 4.83\% (95\% CI, 3.07\% to 6.60\%), respectively (Table~\ref{tab:desempenho};
 Supplementary Figure~\ref{fig:smape}). Prophet had the lowest MAE (355.2 deaths per month) and MASE
 (0.860), whereas SARIMA had the lowest RMSE (508.1 deaths per month).
 
-\input{../paper_abc/tables/tab1_desempenho}
+\input{tables/tab1_desempenho}
 
 The three leading models were separated by 0.13 percentage points in sMAPE, whereas the mean width of
-their individual 95\% confidence intervals was 1.07 percentage points. In pairwise comparisons,
+their individual 95\% confidence intervals was 3.61 percentage points. In pairwise comparisons,
 absolute differences ranged from 0.037 to 0.132 percentage points. None of the three paired 95\%
-confidence intervals excluded zero (bootstrap p-values from 0.171 to 0.768), and none of the 18
-horizon-specific Diebold-Mariano tests had a p-value below 0.05 (Table~\ref{tab:pares}).
+confidence intervals excluded zero (unadjusted $p$ from 0.418 to 0.818; Table~\ref{tab:pares}).
 
-\input{../paper_abc/tables/tab2_pares}
+\input{tables/tab2_pares}
 
-The errors of the two boosting models were at least 1.76 points higher. All 36 Diebold-Mariano
-comparisons of a boosting model with one of the three leading models had $p<0.05$, and the
-bootstrap $p$ for each pooled difference was below 0.001.
+The errors of the two boosting models were at least 1.76 points higher. Five of these six
+intervals excluded zero, but no difference was established after adjustment (adjusted $p$ from 0.173
+to 0.302; Supplementary Table~\ref{tab:regras}).
 
 The seasonal naive method reached 6.27\% (MASE 1.148) and the drift variant 6.18\%. The
-three leading models reduced the error of the seasonal naive by about a quarter (MASE 0.860
-to 0.887). CatBoost (6.59\%) and XGBoost (6.88\%) did not improve on it. For CatBoost the
-paired interval against the seasonal naive was $[-0.056, +0.716]$, and for XGBoost the
-interval excluded zero but no Diebold-Mariano cell did, so neither is established as worse
-than the reference. The naive method that ignores the annual cycle reached 10.74\%.
+three leading models had errors about a quarter lower than the seasonal naive (MASE 0.860
+to 0.887), with intervals excluding zero, but these differences were not established either
+(adjusted $p$ from 0.098 to 0.124). CatBoost (6.59\%) and XGBoost (6.88\%) did not improve on the
+seasonal naive. The naive method that ignores the annual cycle reached 10.74\%.
 
 \subsection*{Boosting configurations and a tabular foundation model}
 
@@ -221,12 +220,11 @@ No configuration of the tabular models we evaluated was established as better th
 naive method (Supplementary Tables~\ref{tab:variantes} and~\ref{tab:optuna}). Rolling window
 statistics increased the error of both boosting models. The changes that reduced it were those that represented the annual cycle: calendar terms and forecasting the seasonal difference
 $y_t - y_{t-12}$. The best variant reached 6.09\%, with a paired interval against the
-seasonal naive of $[-0.45, +0.10]$. Hyperparameter search restricted to the training period
+seasonal naive of $[-0.69, +0.34]$. Hyperparameter search restricted to the training period
 changed sMAPE from 6.59\% to 6.42\% for CatBoost and from 6.88\% to 7.02\% for XGBoost.
 
 TabPFN reached 5.85\%, the lowest error among the tabular models. Its advantage over the seasonal
-naive (0.42 points, interval $[-0.698, -0.128]$) was significant only at the one-month
-horizon ($p=0.0012$), so it does not meet the criterion over the six-month horizon. Its error was 1.14 points higher than that of Prophet.
+naive (0.42 points, 95\% CI, $-1.185$ to $+0.338$) was not established. Its error was 1.14 points higher than that of Prophet.
 
 \subsection*{Removing the pandemic period}
 
@@ -238,22 +236,21 @@ remove 27 and 41 of the 103 windows (Supplementary Table~\ref{tab:covid}). No pa
 
 On the same 186 forecasts (January 2021 to December 2023), the longer training history (132 to 162
 months vs. 24 to 54 months) lowered sMAPE by 1.19 to 1.55 percentage points across the three leading
-models (Table~\ref{tab:serie}). The paired 95\% confidence interval excluded zero for SARIMA (1.20
-percentage points; p = 0.036) and TimesFM (1.19 percentage points; p = 0.005), but included zero for
-Prophet (1.55 percentage points; p = 0.094), and no gain met the established criterion. With the
+models (Table~\ref{tab:serie}). All three paired 95\% confidence intervals included zero: Prophet (1.55
+percentage points; p = 0.559), SARIMA (1.20 percentage points; p = 0.364) and TimesFM (1.19
+percentage points; p = 0.208). With the
 shorter history, TimesFM ranked first (7.30\%) and Prophet ranked last (7.68\%).
 
-\input{../paper_abc/tables/tab3_serie}
+\input{tables/tab3_serie}
 
 Limiting training to the most recent 60 months increased the sMAPE of SARIMA by 0.66 percentage points
-(from 4.80\% to 5.46\%; bootstrap p-value below 0.001; three of six Diebold-Mariano horizons with
-p-values below 0.05), which met the established criterion, and increased that of Prophet by 0.69
-percentage points (from 4.70\% to 5.39\%; p = 0.005), a suggestive difference with no significant
-Diebold-Mariano horizon (Table~\ref{tab:janela}; Supplementary Figure~\ref{fig:janela}). The error of
-TimesFM did not change considerably (difference of $+0.09$ percentage points; p = 0.424), nor did that of
-CatBoost ($-0.05$ percentage points; p = 0.661) or XGBoost ($+0.02$ percentage points; p = 0.879).
+(from 4.80\% to 5.46\%; p = 0.040; adjusted p = 0.201) and that of Prophet by 0.69 percentage points
+(from 4.70\% to 5.39\%; p = 0.207); neither increase was established
+(Table~\ref{tab:janela}; Supplementary Figure~\ref{fig:janela}). The error of
+TimesFM did not change considerably (difference of $+0.09$ percentage points; p = 0.772), nor did that of
+CatBoost ($-0.05$ percentage points; p = 0.841) or XGBoost ($+0.02$ percentage points; p = 0.912).
 
-\input{../paper_abc/tables/tab4_janela}
+\input{tables/tab4_janela}
 
 \subsection*{Prediction intervals}
 
@@ -270,23 +267,21 @@ intervals (1{,}045 vs. 1{,}288 deaths per month) and a higher (less favourable) 
 \subsection*{Temperature}
 
 Adding monthly minimum temperature as a covariate reduced the sMAPE of SARIMA (by 0.136 points), CatBoost (0.258) and XGBoost
-(0.368), with intervals excluding zero, and increased the error of Prophet by 0.035 points, with a
-confidence interval including zero (Supplementary Table~\ref{tab:temperatura}). Only XGBoost met the established
-criterion, with 3 of 6 significant horizons, although this verdict depended on the computing
-environment (Supplementary Section~\ref{sec:s-repro}). When calendar terms and seasonal differencing were added to the boosting
+(0.368) and increased that of Prophet by 0.035 points. Only the interval for XGBoost excluded zero, and no gain was
+established after adjustment (Supplementary Table~\ref{tab:temperatura}). When calendar terms and seasonal differencing were added to the boosting
 models, the gain from temperature fell to 0.076 points for CatBoost and was no longer observed for XGBoost ($-0.010$) (Supplementary Table~\ref{tab:tempdiffcal}). Replacing the climatological
 covariate with the observed future temperature improved SARIMA by a further 0.03 points.
 
 \section*{Discussion}
 
 On a 14-year monthly series of cardiovascular deaths in S\~ao Paulo state, three models of
-different families, a seasonal ARIMA, Prophet and a pre-trained foundation model, were
-indistinguishable in accuracy. Their error was lower with nine additional years of training history, but no gain met
-the established criterion. When history was limited to five years, the accuracy of SARIMA decreased, the
-decrease for Prophet was suggestive, and there was no detectable change for TimesFM. The empirical coverage of
+different families, a seasonal ARIMA, Prophet and a pre-trained foundation model, had errors within 0.13 percentage
+points of each other. The errors of the boosting models were about two points higher, errors were lower with nine additional years of training
+history, and SARIMA was less accurate when limited to five years, but none of these differences was
+established once the dependence between overlapping windows and the number of comparisons were considered. The empirical coverage of
 the intervals produced by SARIMA and Prophet was well below the nominal level.
 
-The ranking of model families agrees with major forecasting competitions. In M4,
+The observed ranking of model families agrees with major forecasting competitions. In M4,
 combinations of statistical methods were among the most accurate and no pure machine learning method outperformed the combination benchmark \citep{makridakis2018, makridakis2020}. In M5 the winning models were built on LightGBM \citep{makridakis2022}, but on 42{,}840 related series with
 calendar and price information, where a single model learns across series. Our boosting models used one series and twelve lags, and their error decreased when the calendar was represented through calendar
 terms, seasonal differencing or temperature. The similarity between TimesFM and the classical models is also consistent with evidence that
@@ -294,8 +289,9 @@ simple models remain competitive with transformer architectures on standard fore
 benchmarks \citep{zeng2023}.
 
 Foundation model benchmarks summarise performance across archives of many series
-\citep{godahewa2021, aksu2024}. Our result does not contradict them, because a single series does not support that inference. Rather, it shows that the difference between models on one series can be much smaller than
-the uncertainty of the comparison, illustrating one of the ways in which evaluation practices can
+\citep{godahewa2021, aksu2024}. Our result does not contradict them, because a single series does not support that inference. Rather, it shows that the uncertainty of a comparison on one series can exceed differences of
+about two percentage points. Our initial rule, which treated overlapping windows as independent, would have declared eleven
+differences established, an example of how evaluation practices can
 produce spurious conclusions about forecasting methods \citep{hewamalage2023}.
 
 The July peak (Supplementary Figure~\ref{fig:sazonal}) agrees with the winter excess in myocardial infarction mortality reported for
@@ -303,11 +299,12 @@ the city of S\~ao Paulo \citep{sharovsky2002}, and the stability of the seasonal
 fourteen years, the pandemic included, is consistent with the adequacy of a seasonal model for this series.
 
 Most of the predictable structure of this series is the annual cycle. The seasonal naive method reached 6.27\% sMAPE, and the naive method that ignores the cycle reached 10.74\%. Models that represent the cycle adequately are therefore likely to reach similar accuracy, and the remaining error is dominated by events that no model can anticipate, such as the pandemic, which raised the
-error of all three leading models alike. This may also explain why longer history helped, as more years give a better estimate of the seasonal shape and of the trend, which for
+error of all three leading models alike. A longer history could still help, as more years give a better estimate of the seasonal shape and of the trend, which for
 absolute counts includes population growth and ageing.
 
-TimesFM does not estimate its parameters from the target series, which may explain why data
-older than five years did not detectably change its accuracy. Its error was still 1.19 points higher with 24 to 54 months than with 132 to 162.
+TimesFM does not estimate its parameters from the target series, which could make it less dependent on
+older data. The estimates point in that direction for the five-year window, but not for the comparison with 24 to 54 months,
+and neither is precise enough to support a conclusion.
 
 Temperature at monthly resolution added little beyond the calendar. The gain was 0.076 points or less when the boosting models had calendar terms, and a perfect future temperature improved
 SARIMA by 0.03 points. The cardiovascular effect of cold acts over days \citep{analitis2008,
@@ -315,19 +312,18 @@ ferreira2019}, and averaging daily minimum temperatures to monthly means removes
 series would be needed to evaluate this effect.
 
 Several limitations should be noted. First, we modelled counts rather than rates. Part of what a long
-history adds is therefore population growth and ageing, and this probably overstates the benefit of
-long history for capturing epidemiological change. The series is a single state aggregate, longer and
+history may add is therefore population growth and ageing rather than epidemiological change. The series is a single state aggregate, longer and
 smoother than any municipal or regional series, which probably results in lower errors for all models
 than would be observed in smaller geographic units. Second, with respect to modelling and evaluation,
 TimesFM was applied zero-shot, and task-specific fine-tuning could alter its relative position. Also,
-the comparison with 24 to 54 months relied on 31 windows, which include the pandemic, and only SARIMA
+the tests had limited power, particularly the comparison with 24 to 54 months, which relied on 31 windows that include
+the pandemic, so the absence of an established difference is not evidence of equal accuracy, and the decision rule was revised after the initial results were known. Only SARIMA
 and Prophet produced native prediction intervals as configured. Finally, from an operational
 standpoint, mortality records are consolidated with a reporting delay, so a forecast issued in March
 would rely on preliminary counts rather than finalised data.
 
 For a team forecasting one well-recorded indicator with more than a decade of data, the
-choice among SARIMA, Prophet and a foundation model can be based on cost, transparency and maintenance; SARIMA is the least costly and had the better calibrated intervals. With SARIMA, more than five
-years of history should be kept.
+choice among SARIMA, Prophet and a foundation model can be based on cost, transparency and maintenance; SARIMA is the least costly and had the better calibrated intervals. Our estimates favour keeping the longer history, which costs little, but do not establish its benefit.
 A foundation model is a candidate where series are short, as for new indicators,
 municipalities or strata, though this needs testing on such series. In either case the
 intervals should be recalibrated before use; conformal prediction can be applied to any point forecaster and offers finite-sample coverage under exchangeability \citep{angelopoulos2023}.
@@ -335,9 +331,9 @@ intervals should be recalibrated before use; conformal prediction can be applied
 \section*{Conclusion}
 
 For monthly cardiovascular mortality in S\~ao Paulo state, Prophet, SARIMA, and TimesFM, representing
-three distinct model families, were statistically indistinguishable in accuracy. Limiting training to
-five years reduced the accuracy of SARIMA, with no detectable change for TimesFM, whereas gains over 24- to 54-month
-histories did not meet the pre-specified criterion. Because available native prediction intervals
+three distinct model families, had similar errors, and 14 years of data did not establish a difference
+between any of the five models or a benefit of longer training history. Comparisons on a single series
+should account for overlapping windows and multiple testing before a model is preferred. Because available native prediction intervals
 substantially undercovered, recalibration is required before these forecasts can reliably inform health
 system planning.
 

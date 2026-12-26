@@ -1,7 +1,7 @@
 Highlights
 
 - Five models forecast monthly cardiovascular deaths in São Paulo, 2010 to 2023
-- Prophet, SARIMA and TimesFM were not distinguishable in accuracy
-- Neither boosting model outperformed the seasonal naive reference
-- The error of SARIMA increased when training was limited to the last five years
+- No difference between models was established after adjusting for multiple tests
+- Nine more years of training lowered error, but the intervals included zero
+- Treating overlapping windows as independent produced false differences
 - Native 95% intervals covered 84.5% (SARIMA) and 77.2% (Prophet) of months

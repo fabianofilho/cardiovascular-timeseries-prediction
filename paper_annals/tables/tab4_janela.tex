@@ -1,0 +1,26 @@
+% gerado por scripts/criterio_v3.py -- nao editar a mao
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{sMAPE with an expanding training window and with a window limited to the most recent 60 months, on identical test origins. A negative difference means the expanding window is more accurate.}
+\label{tab:janela}
+\begin{tabular}{lrrrcrc}
+\toprule
+Model & Expanding & Sliding 60 & Expanding $-$ Sliding (pp) & 95\% CI & $p$ & Holm $p$ \\
+\midrule
+Prophet & 4.70 & 5.39 & $-0.69$ & $[-1.883, +0.504]$ & 0.207 & 0.828 \\
+SARIMA & 4.80 & 5.46 & $-0.66$ & $[-1.285, -0.041]$ & 0.040 & 0.201 \\
+TimesFM & 4.83 & 4.74 & $+0.09$ & $[-0.622, +0.798]$ & 0.772 & 1.000 \\
+CatBoost & 6.59 & 6.64 & $-0.05$ & $[-0.672, +0.566]$ & 0.841 & 1.000 \\
+XGBoost & 6.88 & 6.86 & $+0.02$ & $[-0.478, +0.525]$ & 0.912 & 1.000 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize
+Expanding window: 60 to 162 training months; sliding window: the last 60. 95\% CI and $p$ from a $t$ test for dependent forecasts (equal-weighted cosine estimator, 6 degrees of freedom). Holm $p$: larger of the $p$ values for sMAPE and MAE, adjusted for the five comparisons of the table. CI: confidence interval; pp: percentage points; sMAPE: symmetric mean absolute percentage error.\\
+Source: Mortality Information System (SIM/DATASUS), S\~ao Paulo state, 2010 to 2023.
+\end{minipage}
+\end{table}
