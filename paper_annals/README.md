@@ -6,11 +6,12 @@ fontes em `revista.md`.
     cd paper_annals && python build_docx.py                         # .docx em ../build_annals/
     cd paper_annals && tectonic -X compile manuscript.tex --outdir ../build_annals
 
-As tabelas e o `.bib` são os de `paper_abc/`. `tests/test_annals.py` garante que o corpo só difere do
-ABC na frase nova das Limitações e nas trocas de `revisao_linguagem.json`.
+As tabelas e o `.bib` são os de `paper_abc/`. Desde 26/12/2026 o texto segue a revisão de coautor
+recebida nesse dia e não é mais derivado do ABC. `tests/test_annals.py` confere os números do texto com
+as tabelas geradas e se cada tabela é citada antes de aparecer.
 
 `revisao_linguagem.md` traz o antes e depois da passada de registro científico (47 trocas), aprovada
-pelo Fabiano em 22/12/2026.
+pelo Fabiano em 22/12/2026. É o registro daquela data: a revisão de 26/12 mudou parte das frases.
 
 ## Decisões do Fabiano em 22/12/2026
 - Revista: Annals of Epidemiology, pelo acordo da CAPES. Substitui o ABC Cardiol (12/12), que fica em `paper_abc/`.
@@ -30,7 +31,13 @@ pelo Fabiano em 22/12/2026.
 - Isa e Victor: grupo Visa Papers, mensagem às 14:28 e cinco arquivos às 14:29.
 - Alexandre: e-mail às 14:31, com os mesmos cinco arquivos.
 
+## Revisão de coautor aplicada em 26/12/2026
+- Todas as edições rastreadas entraram. As tabelas passaram para depois do parágrafo que as cita e as legendas do Word saem numeradas.
+- Diferenças em relação ao arquivo dele: concordância ("treat", "it shows"), verbo que faltava ("changed sMAPE"), "First" nas limitações, endereço na afiliação (a revista pede) e resumo em 200 palavras.
+- Foram ao suplementar, porque o RECORD ou a Discussão dependem deles: datas inválidas, causas mal definidas, ausência de estratificação e o perfil sazonal.
+
 ## Falta
+- [ ] Fabiano confere os trechos listados no PR da revisão
 - [x] ORCID dos três, tirados do registro público do ORCID em 22/12/2026 (nome e USP ou histórico batem; falta só cada um dizer se usa esse): Isabela Venancio da Silva 0000-0003-0156-7837, Victor Hugo Ovani Marchetti 0000-0002-7546-8738 (o registro dele ainda não cita a USP), Alexandre Chiavegatto Filho 0000-0003-3251-9600
 - [x] Methodology e Software de volta às contribuições da Isa em 22/12/2026 (ok do Fabiano): constavam na versão do IJF, pela decisão de 07/10, e saíram na reescrita de 24/10 sem motivo registrado
 - [x] Isa avisada dessa correção no grupo Visa Papers em 23/12/2026

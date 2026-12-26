@@ -1,4 +1,4 @@
-"""A versão da Annals of Epidemiology diz o mesmo que a do ABC, fora o que a revista pede."""
+"""Números, tabelas e referências cruzadas da versão da Annals of Epidemiology."""
 import json
 import re
 from pathlib import Path
@@ -9,31 +9,57 @@ MS = (RAIZ / "paper_annals/manuscript.tex").read_text(encoding="utf-8")
 SUPL = (RAIZ / "paper_annals/supplement.tex").read_text(encoding="utf-8")
 CARTA = (RAIZ / "paper_annals/cover_letter.tex").read_text(encoding="utf-8")
 
-SO_NA_ANNALS = {
-    "Death records are consolidated with a delay, so a forecast issued in March would rest on "
-    "preliminary counts.",
-}
+
+def linhas(nome: str) -> dict[str, list[str]]:
+    """Linhas de uma tabela gerada, por modelo, com as celulas sem marcacao."""
+    tex = (RAIZ / f"paper_abc/tables/{nome}.tex").read_text(encoding="utf-8")
+    saida = {}
+    for ln in tex.splitlines():
+        if ln.count("&") >= 3 and not ln.startswith("&"):
+            c = [re.sub(r"\\textbf\{([^}]*)\}|[$\[\]]", r"\1", x).strip(" \\") for x in ln.split("&")]
+            saida[c[0]] = c[1:]
+    return saida
 
 
-def frases(tex: str) -> set[str]:
-    corpo = tex[tex.index(r"\section{Introduction}"):]
-    corpo = re.split(r"\\section\*\{CRediT|\\bibliographystyle", corpo)[0]
-    corpo = re.sub(r"\\begin\{figure\}.*?\\end\{figure\}|\\input\{[^}]*\}", " ", corpo, flags=re.S)
-    corpo = corpo.replace("Supplementary Figure~\\ref{fig:smape}", "Figure~\\ref{fig:smape}")
-    corpo = corpo.replace("Supplementary Table~\\ref{tab:temperatura}", "Table~\\ref{tab:temperatura}")
-    corpo = corpo.replace("are public (see Data availability)", "are in the study repository")
-    return {" ".join(f.split()) for f in re.split(r"(?<=[.?])\s+", corpo) if f.strip()}
+def test_numeros_dos_resultados_sao_os_das_tabelas():
+    """O texto passou a repetir valores das tabelas: se elas mudarem, a frase tem de mudar junto."""
+    ms = " ".join(MS.replace("\\%", "%").replace("{,}", "").replace("$", "").split())
+    t1, t2, t3, t4, t6 = map(linhas, ("tab1_desempenho", "tab2_pares", "tab3_serie", "tab4_janela",
+                                      "tab6_calibracao"))
+    for m in ("Prophet", "SARIMA", "TimesFM"):
+        lo, hi = t1[m][3].split(", ")
+        assert f"{t1[m][2]}% (95% CI, {lo}% to {hi}%)" in ms, m
+        assert f"{t3[m][2]} percentage points; p = {t3[m][4]}" in ms, m
+    assert f"lowest MAE ({t1['Prophet'][0]} deaths per month) and MASE ({t1['Prophet'][5]})" in ms
+    assert f"lowest RMSE ({t1['SARIMA'][1]} deaths per month)" in ms
+    dif = sorted(v[0].lstrip("-+") for v in t2.values() if "0." in v[0])
+    assert f"ranged from {dif[0]} to {dif[-1]} percentage points" in ms
+    assert f"first ({t3['TimesFM'][0]}%) and Prophet ranked last ({t3['Prophet'][0]}%)" in ms
+    for m in ("SARIMA", "Prophet"):
+        assert f"by {t4[m][2].lstrip('-')} percentage points (from {t4[m][0]}% to {t4[m][1]}%" in ms, m
+    for m in ("TimesFM", "CatBoost", "XGBoost"):
+        assert f"{t4[m][2]} percentage points; p = {t4[m][4]}" in ms, m
+    s, p = t6["SARIMA, coverage"], t6["Prophet, coverage"]
+    assert f"from {p[0]} at 1 month to {p[5]} at 6 months (reaching {min(p[:6])} at 5 months)" in ms
+    assert p[4] == min(p[:6])
+    assert (f"between {min(s[:6])} and {max(s[:6])} across horizons ({s[0]} at 1 month and {s[5]} at "
+            "6 months)") in ms
 
 
-def test_o_corpo_so_difere_do_abc_na_limitacao_do_sim_e_na_revisao_de_linguagem():
-    """Desfazendo as trocas registradas, sobra o texto do ABC mais a frase do SIM."""
-    pares = json.loads((RAIZ / "paper_annals/revisao_linguagem.json").read_text("utf-8"))
-    tex = MS
-    for secao, antes, depois in pares["manuscript.tex"]:
-        tex, n = re.subn(r"\s+".join(map(re.escape, depois.split())), lambda _: antes, tex)
-        assert n == 1, depois
-    assert frases(tex) - frases(ABC) == SO_NA_ANNALS
-    assert frases(ABC) - frases(tex) == set()
+def test_tabela_e_citada_antes_de_aparecer():
+    corpo = MS[MS.index(r"\section*{Introduction}"):]
+    tabelas = re.findall(r"\\input\{\.\./paper_abc/tables/(\w+)\}", corpo)
+    assert len(tabelas) == 5
+    for nome in tabelas:
+        rotulo = re.search(r"\\label\{([^}]+)\}",
+                           (RAIZ / f"paper_abc/tables/{nome}.tex").read_text("utf-8"))[1]
+        assert corpo.index(f"\\ref{{{rotulo}}}") < corpo.index(f"tables/{nome}}}"), nome
+
+
+def test_o_que_o_record_cita_no_suplementar_esta_la():
+    supl = " ".join(SUPL.split())
+    for trecho in ("invalid date", "Ill-defined causes", "not stratified by age, sex or cause subgroup"):
+        assert trecho in supl
 
 
 def test_todo_ref_tem_label_e_nada_sumiu_na_mudanca_para_o_suplementar():
