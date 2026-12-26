@@ -76,11 +76,8 @@ travessões, meias-riscas e aspas tipográficas por hífen e aspas retas.
       autores: **4.898 palavras**, folga de 102; Introdução com 326 (limite 350).
 - [x] Frase da Introdução sobre planejamento estadual (22/12), escolhida pelo Fabiano: previsão emitida em
       março cobre o pico de julho; uso possível ("could"), não uso real. Total de **4.998** palavras
-      (limite 5.000), Introdução com 316 (limite 350). A versão que Isa e Victor receberam em 21/12
-      ainda tem o marcador [OPEN]; os dois foram avisados da frase no grupo em 22/12 às 13:21.
-- [ ] Retorno dos coautores (ORCID, contribuições, conflitos, aprovação). Isa e Victor: pacote mandado ao
-      grupo Visa Papers em 21/12 às 21:42, versão do commit cfba943. Alexandre: rascunho de e-mail pronto,
-      ainda não enviado.
+      (limite 5.000), Introdução com 316 (limite 350).
+- [encerrado] Retorno dos coautores: a revista mudou em 22/12, ver `paper_annals/`.
 - [ ] Submissão em https://mc04.manuscriptcentral.com/abc-scielo com ORCID vinculado
 
 ## Decisões abertas com F
