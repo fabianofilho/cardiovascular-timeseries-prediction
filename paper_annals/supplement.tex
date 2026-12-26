@@ -50,16 +50,16 @@ windows. The grey band spans the point estimates of the three most accurate mode
 
 \section{Boosting configurations}
 
-\input{../paper_abc/tables/s1_variantes}
-
-\input{../paper_abc/tables/s2_optuna}
-
 Table~\ref{tab:variantes} changes one element of the boosting feature set at a time. Rolling window statistics increased the error of both models. Fourier calendar terms and forecasting the
 seasonal difference helped, and the best combination with one model per horizon reached
 6.09\% for CatBoost against 6.27\% for the seasonal naive method, with a paired interval
 containing zero and no significant horizon. In Table~\ref{tab:optuna}, the search restricted to the training period reduced the error of CatBoost by 0.17 points and increased that of XGBoost by 0.13 points.
 With the test windows exposed, CatBoost reached 6.35\% and XGBoost 6.25\%, 0.02 points below the seasonal naive method; these values come from configurations selected on the test set
 and bound what tuning could achieve.
+
+\input{../paper_abc/tables/s1_variantes}
+
+\input{../paper_abc/tables/s2_optuna}
 
 The error of the best feature engineering variant also increased under the 60-month sliding window, by 0.50 points for CatBoost and 0.41 for XGBoost. Only the aggregate metrics of that run were
 kept, so it has no paired interval.
@@ -74,9 +74,16 @@ the advantage is confined to the first month. SARIMA had a lower error than TabP
 
 \section{COVID-19 period}
 
+Table~\ref{tab:covid} repeats the comparison of the three leading models without the windows that
+overlap each pandemic period.
+
 \input{../paper_abc/tables/s3_covid}
 
 \section{Temperature and the calendar}
+
+Table~\ref{tab:temperatura} and Figure~\ref{fig:temp} show the accuracy of each model with and without
+temperature, and Table~\ref{tab:tempdiffcal} shows the gain of the boosting models once the calendar is
+represented.
 
 \input{../paper_abc/tables/tab5_temperatura}
 
@@ -111,6 +118,11 @@ the Diebold-Mariano test on the same side of the 5\% threshold as the main analy
 
 \section{Error by horizon and seasonal profile}
 
+Figure~\ref{fig:horizonte} shows the error of each model at each horizon. The series peaks in July, with a
+mean of 8{,}247 deaths, and reaches its trough in February, with 6{,}273, an amplitude of 27.2\% around
+the mean (Figure~\ref{fig:sazonal}). The seasonal shape was stable over the fourteen years, including the
+pandemic period.
+
 \begin{figure}[htbp]
 \centering
 \input{../paper/figures/fig3_horizonte}
@@ -125,3 +137,10 @@ the Diebold-Mariano test on the same side of the 5\% threshold as the main analy
 temperature at station A701 (right axis), 2010--2023.}
 \label{fig:sazonal}
 \end{figure}
+
+\section{Data selection and coding}\label{sec:s-dados}
+
+No death record was excluded for an invalid date. Ill-defined causes (garbage codes) were not
+redistributed, so counts are not directly comparable with Global Burden of Disease estimates, and a
+change in their share over time would appear in the series as a change in trend. The analysis was not
+stratified by age, sex or cause subgroup, which have different seasonal patterns.

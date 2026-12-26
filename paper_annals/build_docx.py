@@ -23,13 +23,11 @@ spec.loader.exec_module(abc)
 SAIDA = Path("../build_annals")
 LIMITES = {"texto": 3000, "resumo": 200, "tabelas e figuras": 6, "maior highlight": 85}
 
-
 def ler(nome: str) -> str:
     """Lê o .tex com as tabelas já dentro, porque o pré-processamento do ABC só acha tables/."""
     tex = Path(nome).read_text(encoding="utf-8")
     return re.sub(r"\\input\{(\.\./paper_abc/tables/\w+)\}",
                   lambda m: Path(m.group(1) + ".tex").read_text(encoding="utf-8"), tex)
-
 
 def pandoc(tex: str, nome: str, extra: list[str] | None = None) -> None:
     src = SAIDA / f"_{nome}.tex"
@@ -42,6 +40,18 @@ def pandoc(tex: str, nome: str, extra: list[str] | None = None) -> None:
     if r.returncode or r.stderr.strip():
         raise SystemExit(f"pandoc em {nome}: {r.stderr.strip()[:2000]}")
     abc.limpar_tipografia(SAIDA / f"{nome}.docx")
+
+def rotular(tex: str, prefixo: str = "") -> str:
+    """Escreve "Table 1." na legenda: o pandoc descarta a numeracao automatica do LaTeX, e o Word
+    ia para os coautores com as legendas sem numero. No suplementar numera tambem as secoes."""
+    for env, nome in (("table", "Table"), ("figure", "Figure")):
+        conta = iter(range(1, 100))
+        tex = re.sub(rf"\\begin\{{{env}\}}.*?\\caption\{{",
+                     lambda m: f"{m.group(0)}\\textbf{{{nome} {prefixo}{next(conta)}.}} ", tex, flags=re.S)
+    if prefixo:
+        conta = iter(range(1, 100))
+        tex = re.sub(r"\\section\{", lambda m: f"{m.group(0)}{prefixo}{next(conta)}. ", tex)
+    return tex
 
 
 def texto(no) -> str:
@@ -56,7 +66,6 @@ def texto(no) -> str:
     if no["t"] in ("Math", "Code"):
         return no["c"][1]
     return texto(no.get("c", []))
-
 
 def medir(docx: Path) -> dict[str, int]:
     """Conta no .docx: texto da Introdução às Conclusões, sem títulos, tabelas, legendas e notas de tabela
@@ -74,21 +83,20 @@ def medir(docx: Path) -> dict[str, int]:
         if secao == "Abstract":
             if re.match(r"(Purpose|Methods|Results|Conclusions):", texto(b)):
                 conta["resumo"] += palavras
-        elif re.search(r"(Introduction|Methods|Results|Discussion|Conclusions)$", secao):
+        elif re.search(r"(Introduction|Methods|Results|Discussion|Conclusions?)$", secao):
             conta["texto"] += palavras
     _, tabelas, figuras = abc.contar(docx)
     itens = [x[2:] for x in Path("highlights.txt").read_text(encoding="utf-8").splitlines()
              if x.startswith("- ")]
     return {**conta, "tabelas e figuras": tabelas + figuras, "maior highlight": max(map(len, itens))}
 
-
 def main() -> int:
     SAIDA.mkdir(exist_ok=True)
     principal, supl = ler("manuscript.tex").replace("\\input{supplement}", ""), ler("supplement.tex")
     n_p, n_s = abc.numerar(principal), abc.numerar(supl, "S")
-    pandoc(abc.resolver_refs_externas(abc.preprocessar(principal), n_s), "manuscript",
-           ["--number-sections"])
-    pandoc(abc.resolver_refs_externas(abc.preprocessar(supl), {**n_p, **n_s}), "supplement")
+    pandoc(rotular(abc.resolver_refs_externas(abc.preprocessar(principal), n_s)), "manuscript",
+           ["--metadata=reference-section-title:References"])
+    pandoc(rotular(abc.resolver_refs_externas(abc.preprocessar(supl), {**n_p, **n_s}), "S"), "supplement")
     pandoc(abc.preprocessar(ler("cover_letter.tex")), "cover_letter")
     shutil.copy("highlights.txt", SAIDA / "highlights.txt")
     subprocess.run(["pandoc", "--from=markdown-smart", "checklist_record.md", "-o",
@@ -100,7 +108,6 @@ def main() -> int:
     ok = all(0 < v <= LIMITES[k] for k, v in medidas.items())
     print("dentro dos limites" if ok else "ACIMA DO LIMITE")
     return 0 if ok else 1
-
 
 if __name__ == "__main__":
     sys.exit(main())
